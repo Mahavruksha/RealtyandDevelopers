@@ -49,3 +49,10 @@ Keep each photo to one per property.
 - Free Firebase limits (50,000 reads and 20,000 writes per day) are far above what a property site needs.
 - If you forget the password, use "Forgot password?" on the admin login.
 - Never share the admin password in chat or email.
+
+## Group deals (added later)
+- When you add a property, tick "Enable group deal" and set the group size (default 3).
+- Visitors join from the main page. You see names and phone numbers only in the admin page (Group deals section) and can download a CSV.
+- IMPORTANT: after adding this feature, open Firestore Database > Rules, paste the new content of firestore.rules and click Publish again. Without this, visitors cannot join and counts stay at zero.
+- Always call the buyers to confirm before sharing their details with a builder.
+- Keep firebase-config.js as it is. Only index.html and firestore.rules change when you update the site.

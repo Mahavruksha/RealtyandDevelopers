@@ -1,10 +1,44 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.token.email == 'mahavruksha.contact@gmail.com';
+    }
+
+    // Properties: everyone can read, only the admin can write
     match /properties/{id} {
       allow read: if true;
-      allow write: if request.auth != null
-                   && request.auth.token.email == 'mahavruksha.contact@gmail.com';
+      allow write: if isAdmin();
+    }
+
+    // Group deal sign-ups (private: name and phone). Anyone can join once; only the admin can read.
+    match /interests/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['campaignId','name','phone','email','note','consent','createdAt'])
+        && request.resource.data.keys().hasAll(['campaignId','name','phone','consent','createdAt'])
+        && request.resource.data.campaignId is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[0-9]{10}$')
+        && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 100))
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 300))
+        && request.resource.data.consent == true
+        && request.resource.data.createdAt is number
+        && id == request.resource.data.campaignId + '_' + request.resource.data.phone
+        && get(/databases/$(database)/documents/properties/$(request.resource.data.campaignId)).data.group == true;
+    }
+
+    // Public join counter (masked label only, no phone). Created together with the matching interest.
+    match /members/{id} {
+      allow read: if true;
+      allow update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['campaignId','label','createdAt'])
+        && request.resource.data.label is string && request.resource.data.label.size() <= 24
+        && existsAfter(/databases/$(database)/documents/interests/$(id))
+        && getAfter(/databases/$(database)/documents/interests/$(id)).data.campaignId == request.resource.data.campaignId;
     }
   }
 }
