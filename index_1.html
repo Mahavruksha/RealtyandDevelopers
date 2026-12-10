@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MahaVruksha Realty and Developers</title>
+<meta name="description" content="MahaVruksha Realty and Developers. Your Trust, Our Commitment. Apartments, villas, plots and farmland for sale and rent.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--soft:#f0f7fd;--ink:#16263a;--mut:#62758a;--g:#2f80c8;--g2:#1f64a3;--gold:#c99a4b;--line:#e1ebf5;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e151d;--soft:#142030;--ink:#e8f0f8;--mut:#9ab0c6;--g:#5aa9e6;--g2:#3d8ccb;--gold:#d3ab62;--line:#243548;--card:#142030;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e151d;--soft:#142030;--ink:#e8f0f8;--mut:#9ab0c6;--g:#5aa9e6;--g2:#3d8ccb;--gold:#d3ab62;--line:#243548;--card:#142030;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Georgia,'Times New Roman',serif}
+h1,h2,h3,.logo{font-family:Georgia,serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.sans,button,input,select,textarea,.chip,.meta{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{display:inline-block;font-size:22px;color:var(--ink);letter-spacing:.3px;text-decoration:none;font-weight:600}.logo small{display:block;text-align:right;font:italic 400 12px Georgia,serif;letter-spacing:.8px;color:var(--mut);margin-top:1px}@media(max-width:700px){.logo small{font-size:10px}.logo{font-size:15px}nav a{margin-left:10px}}
+nav a{font-family:system-ui,sans-serif;font-size:14px;color:var(--ink);text-decoration:none;margin-left:20px}
+.hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:48px 5vw 28px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);color:var(--g2)}.hero p{color:var(--mut);margin:8px 0 24px}
+.box{max-width:1000px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(47,128,200,.12);padding:14px;text-align:left}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{border:0;background:none;padding:8px 18px;border-radius:20px;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:var(--g);color:#fff}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px}
+@media(max-width:800px){.row{grid-template-columns:1fr 1fr}.row .q{grid-column:1/-1}}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.btn{background:var(--g);color:#fff;border:0;padding:11px 22px;border-radius:10px;cursor:pointer}.btn:hover{background:var(--g2)}
+.btn.o{background:none;color:var(--g);border:1px solid var(--g)}.btn.d{background:#a33;}
+.wrap{max-width:1180px;margin:auto;padding:26px 5vw}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.09)}
+.img{height:170px;background:linear-gradient(135deg,#e1f1fc,#b5d9f5);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;background-size:cover;background-position:center}
+.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#fff;font:600 11px system-ui;padding:3px 9px;border-radius:12px}
+.cb{padding:14px}.price{font:600 19px Georgia,serif;color:var(--g)}.meta{color:var(--mut);font-size:13px}
+.partners{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 0;text-align:center}
+.pt{font:600 12px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.mq{overflow:hidden;white-space:nowrap}
+.track{display:flex;width:max-content;animation:mv 30s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+.track span{cursor:pointer;font:600 22px Georgia,serif;color:var(--g2);padding:0 38px;position:relative}.track span:hover{color:var(--g)}
+.track span:after{content:"◆";position:absolute;right:-6px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--gold)}
+@keyframes mv{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+dialog{border:0;border-radius:16px;max-width:560px;width:92%;padding:0;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.5)}
+.dp{padding:20px}.empty{text-align:center;color:var(--mut);padding:50px 0}
+footer{background:var(--g2);color:#e6f2fc;padding:28px 5vw;text-align:center;font:13px system-ui,sans-serif}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:800px}.form .w{grid-column:1/-1}
+label{font:600 12px system-ui;color:var(--mut);display:block;margin-bottom:4px}
+.li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.note{background:var(--soft);border:1px solid var(--line);padding:10px 14px;border-radius:10px;font:13px system-ui;color:var(--mut);margin-bottom:14px}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></a><nav><a href="#" id="navp">Properties</a><a href="#contact">Contact</a><a href="#admin" id="adm">Admin</a></nav></header>
+
+<section id="home">
+<div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
+<div class="box"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button></div>
+<div class="row"><div class="q"><input id="q" placeholder="Search city, locality or project"></div>
+<select id="type"></select><select id="bud"></select><select id="beds"><option value="0">Bedrooms</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<button class="btn" id="go">Search</button></div></div></div>
+<div class="partners"><div class="pt">Our Partner Developers</div><div class="mq"><div class="track" id="trk"></div></div></div>
+<div class="wrap"><div class="bar"><h2 id="count"></h2><select id="sort" style="width:auto"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+<div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
+<div class="grid" id="grid"></div></div></section>
+
+<section id="admin" hidden><div class="wrap"><h2 id="ahead">Admin: manage properties</h2><div id="abody"></div></div></section>
+
+<footer id="contact">MahaVruksha Realty and Developers · Call <a style="color:#fff" href="tel:+919980802017">+91-9980802017</a> · <a style="color:#fff" href="mailto:mahavruksha.contact@gmail.com">mahavruksha.contact@gmail.com</a><br><a style="color:#fff" href="https://www.mahavruksha.com">www.mahavruksha.com</a> · © MahaVruksha Realty and Developers. All rights reserved.</footer>
+<dialog id="dlg"><div class="dp" id="dbody"></div></dialog>
+
+<script>
+// ====== STEP 1: PASTE YOUR FIREBASE CONFIG HERE (see FIREBASE-SETUP.md) ======
+const firebaseConfig={
+  apiKey:"PASTE_API_KEY",
+  authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
+  projectId:"PASTE_PROJECT_ID",
+  storageBucket:"PASTE_PROJECT_ID.appspot.com",
+  messagingSenderId:"PASTE_SENDER_ID",
+  appId:"PASTE_APP_ID"
+};
+// Only this email can add, edit and delete properties (must match firestore.rules)
+const ADMIN_EMAIL="mahavruksha.contact@gmail.com";
+const configured=!String(firebaseConfig.apiKey).startsWith("PASTE");
+// ===========================================================================
+const PHONE="919980802017";
+const TYPES=["Apartment","Villa","Plot","Farmland","Commercial"],ICON={Apartment:"🏢",Villa:"🏡",Plot:"🌳",Farmland:"🌾",Commercial:"🏬"};
+const SAMPLE=[
+{id:"s1",dev:"Sobha",title:"3 BHK Skyline Residency",listing:"Buy",type:"Apartment",city:"Bengaluru",loc:"Whitefield",price:9500000,area:1650,beds:3,desc:"Spacious apartment with club house and covered parking.",feat:true,t:6},
+{id:"s2",dev:"Casagrand",title:"Green Acre Villa",listing:"Buy",type:"Villa",city:"Bengaluru",loc:"Sarjapur Road",price:21500000,area:3200,beds:4,desc:"Independent villa with private garden.",feat:true,t:5},
+{id:"s3",dev:"Nambiar Builders",title:"DTCP Approved Plot",listing:"Buy",type:"Plot",city:"Hosur",loc:"Bagalur",price:3600000,area:1200,beds:0,desc:"East facing corner plot, clear title.",t:4},
+{id:"s4",title:"Mango Farmland",listing:"Buy",type:"Farmland",city:"Chikkaballapur",loc:"Nandi Hills",price:7500000,area:43560,beds:0,desc:"One acre farmland with borewell and fencing.",t:3},
+{id:"s5",dev:"Mana Homes",title:"2 BHK Furnished Flat",listing:"Rent",type:"Apartment",city:"Bengaluru",loc:"HSR Layout",price:32000,area:1100,beds:2,desc:"Fully furnished, near metro and IT parks.",t:2},
+{id:"s6",title:"Corner Retail Shop",listing:"Rent",type:"Commercial",city:"Bengaluru",loc:"Indiranagar",price:85000,area:900,beds:0,desc:"Ground floor shop on a main road.",t:1}];
+const imgSrc=p=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.img||"")?p.img:"";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=p=>p>=1e7?"₹"+ +(p/1e7).toFixed(2)+" Cr":p>=1e5?"₹"+ +(p/1e5).toFixed(2)+" Lakh":"₹"+Number(p).toLocaleString("en-IN");
+let props=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",type:"",bud:"",beds:0,q:"",sort:"new",city:"",dev:""};
+const BUD={Buy:[["","Budget"],["0-2500000","Under ₹25 Lakh"],["2500000-5000000","₹25–50 Lakh"],["5000000-10000000","₹50 Lakh–1 Cr"],["10000000-1e12","Above ₹1 Cr"]],
+Rent:[["","Budget"],["0-15000","Under ₹15,000"],["15000-30000","₹15–30,000"],["30000-60000","₹30–60,000"],["60000-1e12","Above ₹60,000"]]};
+function setup(){$("#type").innerHTML='<option value="">Property type</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
+$("#bud").innerHTML=(BUD[F.listing]||[["","Budget"]]).map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("")}
+function list(){let a=(demo?SAMPLE:props).filter(p=>F.dev||F.listing==="All"||p.listing===F.listing);
+const q=F.q.toLowerCase();if(q)a=a.filter(p=>[p.title,p.city,p.loc].join(" ").toLowerCase().includes(q));
+if(F.type)a=a.filter(p=>p.type===F.type);if(F.dev)a=a.filter(p=>p.dev===F.dev);if(F.city)a=a.filter(p=>p.city===F.city);
+if(F.beds)a=a.filter(p=>p.beds>=F.beds);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>p.price>=l&&p.price<=h)}
+a.sort((x,y)=>F.sort==="lo"?x.price-y.price:F.sort==="hi"?y.price-x.price:(y.t||0)-(x.t||0));return a}
+function render(){const base=(demo?SAMPLE:props).filter(p=>F.dev||F.listing==="All"||p.listing===F.listing),cities=[...new Set(base.map(p=>p.city))];
+$("#chips").innerHTML=[""].concat(cities).map(c=>`<span class="chip ${F.city===c?"on":""}" data-c="${esc(c)}">${c||"All cities"}</span>`).join("");
+const a=list();$("#count").textContent=a.length+" propert"+(a.length==1?"y":"ies")+(F.dev?" by "+F.dev:F.listing==="All"?" available":" for "+F.listing.toLowerCase());$("#devbar").hidden=!F.dev;$("#devbar").innerHTML=F.dev?`Showing all projects by <b>${esc(F.dev)}</b> · <a href="#" id="devclr">Show all</a>`:"";$("#demo").hidden=!demo;
+$("#grid").innerHTML=a.length?a.map(p=>`<div class="card" data-id="${esc(p.id)}"><div class="img" style="${imgSrc(p)?`background-image:url('${imgSrc(p)}')`:""}">${imgSrc(p)?"":ICON[p.type]||"🏠"}${p.feat?'<span class="tag">FEATURED</span>':""}</div>
+<div class="cb"><div class="price">${fmt(p.price)}${p.listing==="Rent"?" /mo":""}</div><h3 style="font-size:16px;margin:2px 0">${esc(p.title)}</h3>
+<div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · by "+esc(p.dev):""}</div><div class="meta">${p.beds?p.beds+" BHK · ":""}${esc(p.type)} · ${Number(p.area).toLocaleString("en-IN")} sq.ft</div></div></div>`).join(""):'<div class="empty" style="grid-column:1/-1">No properties match your filters. Try widening your search.</div>'}
+function open(id){const p=(demo?SAMPLE:props).find(x=>x.id===id);if(!p)return;
+$("#dbody").innerHTML=`<h2>${esc(p.title)}</h2><div class="price" style="margin:6px 0">${fmt(p.price)}${p.listing==="Rent"?" /mo":""}</div>
+<div class="meta">${esc(p.loc)}, ${esc(p.city)} · ${esc(p.type)} · ${Number(p.area).toLocaleString("en-IN")} sq.ft${p.beds?" · "+p.beds+" BHK":""}</div>
+${imgSrc(p)?`<img src="${imgSrc(p)}" alt="" style="width:100%;border-radius:10px;margin-top:12px">`:""}<p>${esc(p.desc)}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Hi, I am interested in: "+p.title)}">WhatsApp enquiry</a><a class="btn o" style="text-decoration:none" href="tel:+${PHONE}">Call</a><button class="btn o" onclick="dlg.close()">Close</button></div>`;$("#dlg").showModal()}
+function adminView(){const b=$("#abody");if(!configured){b.innerHTML='<div class="note">Firebase is not set up yet. Open index.html, paste your firebaseConfig near the top of the script and upload again. See FIREBASE-SETUP.md.</div>';return}
+if(!user){b.innerHTML='<div class="note">Admin login. Use the admin email and password created in Firebase.</div><div style="max-width:340px"><input id="em" type="email" placeholder="Admin email" value="'+ADMIN_EMAIL+'" autocomplete="username" style="margin-bottom:10px"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><div style="margin:10px 0"><button class="btn" id="lg">Login</button> <a href="#admin" id="fp" class="meta">Forgot password?</a></div><span class="meta" id="pm"></span></div>';return}
+if(user.email!==ADMIN_EMAIL){b.innerHTML='<div class="note">Signed in as '+esc(user.email)+'. This account is not allowed to manage properties. <a href="#admin" id="lg2">Log out</a></div>';return}
+b.innerHTML=`<div class="note">Signed in as ${esc(user.email)}. Saved properties appear on the home page for all visitors. <a href="#admin" id="lg2">Log out</a></div>
+<form id="f" class="form" onsubmit="return false"><input type="hidden" id="id"><div class="w"><label>Title</label><input id="t" required></div>
+<div><label>Listing for</label><select id="l"><option>Buy</option><option>Rent</option></select></div><div><label>Type</label><select id="ty">${TYPES.map(t=>`<option>${t}</option>`).join("")}</select></div>
+<div><label>City</label><input id="c" required></div><div><label>Locality</label><input id="lo"></div>
+<div><label>Price (₹, rent per month)</label><input id="pr" type="number" required></div><div><label>Area (sq.ft)</label><input id="ar" type="number"></div>
+<div><label>Bedrooms (0 if none)</label><input id="bd" type="number" value="0"></div><div><label>Featured</label><select id="fe"><option value="0">No</option><option value="1">Yes</option></select></div>
+<div class="w"><label>Developer / Builder</label><select id="dv"><option value="">Own project / Other</option>${DEV.map(d=>`<option>${d}</option>`).join("")}</select></div>
+<div class="w"><label>Description</label><textarea id="de" rows="3"></textarea></div>
+<div class="w"><label>Photo (auto-resized)</label><input id="ph" type="file" accept="image/*"><div class="meta" id="pn"></div></div>
+<div class="w"><button class="btn" id="sv">Save property</button> <button class="btn o" id="cl">Clear</button> <span class="meta" id="msg"></span></div></form>
+<h3 style="margin:26px 0 6px">Your properties (${props.length})</h3><div id="al">${props.map(p=>`<div class="li"><span>${esc(p.title)} <span class="meta">· ${p.listing} · ${fmt(p.price)}</span></span><span><button class="btn o" data-e="${esc(p.id)}">Edit</button> <button class="btn d" data-x="${esc(p.id)}">Delete</button></span></div>`).join("")||'<div class="meta">Nothing added yet.</div>'}</div>`}
+let curImg="";
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw")$("#lg").click()});
+document.addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);
+if(g("#navp")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));F={listing:"All",type:"",bud:"",beds:0,q:"",sort:"new",city:"",dev:""};setup();$("#q").value="";$("#beds").value="0";$("#sort").value="new";$("#home").hidden=false;$("#admin").hidden=true;render();scrollTo({top:0,behavior:"smooth"})}
+else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));t.classList.add("on");F.listing=t.dataset.l;F.dev="";F.bud="";F.city="";setup();render()}
+else if(g("#go")){F.dev="";F.q=$("#q").value;F.type=$("#type").value;F.bud=$("#bud").value;F.beds=+$("#beds").value;render();$("#grid").scrollIntoView({behavior:"smooth"})}
+else if(g(".track span")){F.dev=g(".track span").dataset.d;F.city="";render();$("#count").scrollIntoView({behavior:"smooth"})}
+else if(g("#devclr")){e.preventDefault();F.dev="";render()}
+else if(g(".chip")){F.city=g(".chip").dataset.c;render()}
+else if(g(".card"))open(g(".card").dataset.id);
+else if(g("#lg")){if(!auth){$("#pm").textContent="Still loading, try again in a moment.";return}$("#pm").textContent="Signing in...";try{await FB.U.signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(x){$("#pm").textContent="Login failed. Check email and password."}}
+else if(g("#fp")){e.preventDefault();const em=$("#em").value.trim();if(!auth||!em){$("#pm").textContent="Enter your email first.";return}try{await FB.U.sendPasswordResetEmail(auth,em);$("#pm").textContent="Password reset email sent."}catch(x){$("#pm").textContent="Could not send reset email."}}
+else if(g("#lg2")){e.preventDefault();if(auth)FB.U.signOut(auth)}
+else if(g("#cl")){adminView();curImg=""}
+else if(g("#sv")){const v=i=>$("#"+i).value;if(!v("t")||!v("c")||!v("pr")){$("#msg").textContent="Title, city and price are required.";return}
+if(!db||!user){$("#msg").textContent="Please log in first.";return}
+const id=v("id")||"p"+Date.now(),old=props.find(p=>p.id===id);
+const d={id,title:v("t"),listing:v("l"),type:v("ty"),city:v("c").trim(),loc:v("lo"),price:+v("pr"),area:+v("ar")||0,beds:+v("bd")||0,feat:v("fe")==="1",dev:v("dv"),desc:v("de"),img:curImg||old?.img||"",t:old?.t||Date.now()};
+try{$("#msg").textContent="Saving...";await FB.S.setDoc(FB.S.doc(db,"properties",id),d);curImg="";adminView();$("#msg").textContent="Saved ✓"}catch(x){$("#msg").textContent=x.code==="permission-denied"?"Not allowed. Log in with the admin account.":"Could not save: "+(x.message||x.code)}}
+else if(g("[data-e]")){const p=props.find(x=>x.id===t.dataset.e);const set=(i,v)=>$("#"+i).value=v;
+set("id",p.id);set("t",p.title);set("l",p.listing);set("ty",p.type);set("c",p.city);set("lo",p.loc);set("pr",p.price);set("ar",p.area);set("bd",p.beds);set("fe",p.feat?"1":"0");set("dv",p.dev||"");set("de",p.desc);curImg="";scrollTo(0,0)}
+else if(g("[data-x]")){if(t.dataset.x&&t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Confirm?";return}try{await FB.S.deleteDoc(FB.S.doc(db,"properties",t.dataset.x))}catch(x){alert("Could not delete. Log in with the admin account.")}}});
+function shrink(file,max=900,q=.72){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);let out=c.toDataURL("image/jpeg",q);if(out.length>700000)out=c.toDataURL("image/jpeg",.5);res(out)};im.src=r.result};r.readAsDataURL(file)})}
+document.addEventListener("change",async e=>{if(e.target.id==="ph"&&e.target.files[0]){
+try{$("#pn").textContent="Processing photo...";curImg=await shrink(e.target.files[0]);$("#pn").textContent=curImg.length>900000?"Photo too large, choose a smaller one.":"Photo ready ✓";if(curImg.length>900000)curImg=""}catch(x){$("#pn").textContent="Could not read that photo."}}
+if(e.target.id==="sort"){F.sort=e.target.value;render()}});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
+function route(){const a=location.hash==="#admin";$("#home").hidden=a;$("#admin").hidden=!a;if(a)adminView()}
+addEventListener("hashchange",route);
+const DEV=["Sobha","Casagrand","Nambiar Builders","Mana Homes"];
+const half=Array(4).fill(DEV).flat().map(n=>`<span data-d="${n}">${n}</span>`).join("");$("#trk").innerHTML=half+half;
+setup();render();route();
+(async()=>{if(!configured)return;try{
+const B="https://www.gstatic.com/firebasejs/10.12.2/";
+const [A,S,U]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js"),import(B+"firebase-auth.js")]);
+const app=A.initializeApp(firebaseConfig);db=S.getFirestore(app);auth=U.getAuth(app);FB={S,U};
+S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>d.data());demo=!props.length;render();if(location.hash==="#admin"&&!document.activeElement?.closest("#f"))adminView()},()=>{});
+U.onAuthStateChanged(auth,u=>{user=u;if(location.hash==="#admin"&&!document.activeElement?.closest("#f"))adminView()});
+}catch(x){console.error("Firebase failed to load",x)}})();
+</script>
+</body>
+</html>
