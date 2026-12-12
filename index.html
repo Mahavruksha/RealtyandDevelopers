@@ -710,7 +710,9 @@ const a=(r.response.text()||"").trim();if(!a)throw new Error("empty answer");
 AI.hist.push(q,{role:"model",parts:[{text:a}]});AI.hist=AI.hist.slice(-8);return a}
 function aiHtml(a){const ids=new Map((demo?[]:props).map(p=>[String(p.id),p])),hit=[];
 let h=kbHtml(a.replace(/^\s*[*•]\s+/gm,"- ")).replace(/(^|<br>)- /g,"$1• ");
-h=h.replace(/\[\[([\w-]{1,60})\]\]/g,(m,id)=>{const p=ids.get(id);if(!p)return"";if(!hit.includes(p))hit.push(p);return"<b>"+esc(p.title)+"</b>"});
+h=h.replace(/\[\[([\w-]{1,60})\]\]\s*/g,(m,id,at,all)=>{const p=ids.get(id);if(!p)return"";if(!hit.includes(p))hit.push(p);
+// The AI often writes the name right after the code; then the code alone is dropped so the name doesn't show twice
+const rest=all.slice(at+m.length).replace(/^(<\/?b>|\*\*)+/,"");return rest.toLowerCase().startsWith(esc(p.title).toLowerCase())?"":"<b>"+esc(p.title)+"</b> "});
 if(hit.length)h+=`<div class="vm-r">${hit.slice(0,3).map(p=>`<div class="vm-l"><span>${esc(p.title)}<br><span class="meta">${esc(p.loc)}, ${esc(p.city)} · ${fmtP(p)}</span></span><button class="vm-o" data-vmopen="${esc(p.id)}">View</button></div>`).join("")}</div>`;
 return h}
 async function vmAI(t){const gen=VM.gen;VM.busy=true;const d=vmBubble('<span class="vm-dots"><i></i><i></i><i></i></span>',"b");
