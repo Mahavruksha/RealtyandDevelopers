@@ -87,18 +87,19 @@ If the AI is off, busy or over Google's free daily limit, the old built-in answe
 One-time setup (about 15 minutes):
 1. Firebase console > Build > **AI Logic** > Get started. Choose **Gemini Developer API** (the free one,
    "no billing required"). Do NOT choose the Vertex / Agent Platform option (that one needs billing).
-2. Make a reCAPTCHA v3 key: open https://www.google.com/recaptcha/admin/create
-   - Label: MahaVruksha. Type: **Score based (v3)**.
+2. Make a **Fraud Defense** key (formerly reCAPTCHA Enterprise; plain reCAPTCHA v3 is deprecated).
+   Free up to 10,000 checks a month with no billing account; the AI uses one check only when a visitor
+   asks their first AI question, so this is plenty.
+   - Open https://console.cloud.google.com/security/recaptcha?project=mahavruksha-5e73d
+     (if asked, click **Enable** for the API; do not add a billing account).
+   - **Create key**. Name: MahaVruksha website. Platform: **Website**.
    - Domains: `mahavruksha.com` and `www.mahavruksha.com`.
-   - Submit. Keep the page open: it shows a **Site key** and a **Secret key**.
-   - If Google sends you to the Google Cloud console instead, follow its steps and create a
-     "score-based / v3 (legacy keys)" website key; you still need the site key and secret key.
-3. Firebase console > Build > **App Check** > Apps > your web app > **reCAPTCHA** (not reCAPTCHA Enterprise)
-   > paste the **Secret key** > Save.
+   - Do NOT turn on "checkbox challenge". Create. Copy the **Key ID** (this is the site key).
+3. Firebase console > **App Check** > Apps > MahaVruksha Web > **Fraud Defense (formerly reCAPTCHA Enterprise)**
+   > paste the site key > Save. The status changes from "Unregistered" to registered.
    App Check for AI Logic is already enforced on every project (Google switched it on on 2 Nov 2026). Leave it enforced:
    it stops other people from using up your free AI quota.
-4. Open `firebase-config.js` and paste the **Site key** between the quotes of `recaptchaSiteKey`.
-   Never paste the Secret key into any website file.
+4. Open `firebase-config.js` and paste the same site key between the quotes of `recaptchaSiteKey`.
 5. Upload `index.html` and `firebase-config.js` to GitHub.
 6. Publish the new `firestore.rules` (Firestore Database > Rules > paste > Publish). It adds the AI on/off switch.
 7. Admin page > "Vruksha Mitra AI answers" > **Turn AI on**.

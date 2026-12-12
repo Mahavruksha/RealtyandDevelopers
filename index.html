@@ -640,7 +640,7 @@ function vmTopics(echo){if(echo!==false){vmClearOpts();vmUser("Costs & rules")}c
 return vmBot(`📚 What would you like to know${t?" about buying "+(t==="Apartment"?"an apartment":t==="Farmland"?"farmland":"a "+t.toLowerCase()):" about buying property in Bengaluru"}?`,vmTopicOpts())}
 function vmRedo(k,l){vmClearOpts();vmUser(l);VM.s[k]=null;if(k==="zone")VM.s.area=null;VM.step="";vmNext()}
 
-// ----- AI answers: free Gemini through Firebase AI Logic, protected by App Check (reCAPTCHA v3).
+// ----- AI answers: free Gemini through Firebase AI Logic, protected by App Check (Fraud Defense, formerly reCAPTCHA Enterprise).
 // Answers customers' own questions (any language) from the Costs & rules answers, area guide and listings.
 // If the AI is off, not set up, slow, failing or over its daily limit, the built-in answers are used, so the chat always works.
 const AIV="13.5.0",AI_DAY=30; // Firebase JS SDK version for the AI; AI questions per visitor per day
@@ -660,7 +660,7 @@ if(!AI.loading)AI.loading=(async()=>{const B="https://www.gstatic.com/firebasejs
  const [A,C,G]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-app-check.js"),import(B+"firebase-ai.js")]);
  const app=A.getApps().find(a=>a.name==="mitra")||A.initializeApp(firebaseConfig,"mitra");
  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))self.FIREBASE_APPCHECK_DEBUG_TOKEN=true; // testing on your own computer
- C.initializeAppCheck(app,{provider:new C.ReCaptchaV3Provider(aiKey()),isTokenAutoRefreshEnabled:true});
+ C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(aiKey()),isTokenAutoRefreshEnabled:false}); // new token only when a question needs one: saves the free 10,000 checks a month
  AI.G=G;AI.ai=G.getAI(app,{backend:new G.GoogleAIBackend()})})().catch(e=>{AI.loading=null;throw e});
 return AI.loading}
 function aiListings(){if(demo||!props.length)return"(No listings on the website right now.)";
@@ -711,7 +711,7 @@ const L=vmLog();L.scrollTop=d.offsetHeight>L.clientHeight*.6?d.offsetTop-10:L.sc
 if(VM.step==="done")return vmOpts(vmEnd());
 if(VMQ[VM.step])return vmAsk(VM.step,"Shall we continue?");
 return vmOpts([{l:"🌳 Suggest areas for my budget",a:()=>{vmClearOpts();vmUser("Suggest areas for my budget");vmNext()}},{l:"📚 Costs & rules",a:vmTopics},{l:"💬 WhatsApp us",href:"https://wa.me/"+PHONE},{l:"📞 Call us",href:"tel:+"+PHONE}])}
-function aiAdminHtml(){return `<h3 style="margin:30px 0 6px">🤖 Vruksha Mitra AI answers (free Gemini)</h3><div class="meta" style="margin-bottom:8px">When on, Vruksha Mitra uses Google's free Gemini AI to answer customers' own questions, in any language, using only your Costs &amp; rules answers, the area guide and your listings. It does not search the internet. If the AI is busy or reaches Google's free daily limit, the built-in answers are used. Each visitor can ask up to ${AI_DAY} AI questions a day.${aiKey()?"":` <b>Setup needed first:</b> paste the reCAPTCHA site key into firebase-config.js (see FIREBASE-SETUP.md, "AI answers").`}</div><div><button class="btn${aiOn?" o":""}" id="aitog">${aiOn?"Turn AI off":"Turn AI on"}</button> <span class="meta" id="aimsg">Now: <b>${aiOn?"On":"Off"}</b></span></div>`}
+function aiAdminHtml(){return `<h3 style="margin:30px 0 6px">🤖 Vruksha Mitra AI answers (free Gemini)</h3><div class="meta" style="margin-bottom:8px">When on, Vruksha Mitra uses Google's free Gemini AI to answer customers' own questions, in any language, using only your Costs &amp; rules answers, the area guide and your listings. It does not search the internet. If the AI is busy or reaches Google's free daily limit, the built-in answers are used. Each visitor can ask up to ${AI_DAY} AI questions a day.${aiKey()?"":` <b>Setup needed first:</b> paste the Fraud Defense (reCAPTCHA) site key into firebase-config.js (see FIREBASE-SETUP.md, "AI answers").`}</div><div><button class="btn${aiOn?" o":""}" id="aitog">${aiOn?"Turn AI off":"Turn AI on"}</button> <span class="meta" id="aimsg">Now: <b>${aiOn?"On":"Off"}</b></span></div>`}
 
 const VM_HELLO="Namaste 🙏 I'm <b>Vruksha Mitra</b>, MahaVruksha's property guide. Answer a few quick questions and I'll suggest the best growth areas in Bengaluru for your budget.";
 async function vmOpen(topic){$("#vm").hidden=false;vmFab();

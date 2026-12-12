@@ -10,8 +10,8 @@ const firebaseConfig={
 };
 
 // Vruksha Mitra AI answers (free Gemini through Firebase AI Logic). Setup steps: FIREBASE-SETUP.md, "AI answers".
-// Paste the reCAPTCHA v3 SITE key here (not the secret key). While it is empty, the AI stays off.
+// Paste the Fraud Defense (formerly reCAPTCHA Enterprise) SITE key here. It is public by design. While it is empty, the AI stays off.
 const aiSettings={
-  recaptchaSiteKey: "",
+  recaptchaSiteKey: "6LfIr0UuAAAAALHTld9aeedwMWpt9ts9nSPjyT4m",
   model: "gemini-3.5-flash-lite"
 };

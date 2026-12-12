@@ -50,6 +50,15 @@ service cloud.firestore {
         && request.resource.data.updated is number;
     }
 
+    // Vruksha Mitra AI answers on/off switch: everyone can read, only the admin can change it
+    match /settings/ai {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['on','updated'])
+        && request.resource.data.on is bool
+        && request.resource.data.updated is number;
+    }
+
     // Vruksha Mitra call-back requests (private: name and phone). Anyone can create one per number per day;
     // only the admin can read, mark as contacted or delete. Document id = phone + '_' + YYYYMMDD.
     match /leads/{id} {
