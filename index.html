@@ -85,9 +85,11 @@ label{font:600 12px system-ui;color:var(--mut);display:block;margin-bottom:4px}
 .pol{font:15px/1.65 system-ui,sans-serif;color:var(--ink)}.pol h3{margin:24px 0 6px;font:600 19px Georgia,serif;color:var(--g2)}.pol p{margin:6px 0}.pol ul{margin:6px 0 6px 20px;padding:0}.pol .upd{color:var(--mut);font-size:13px}
 footer a{color:#fff}
 /* ===== Vruksha Mitra (property guide) ===== */
-.vmbox{max-width:1220px;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:18px;align-items:center}
-@media(min-width:1251px){.vmbox .row{grid-template-columns:1.4fr 1.15fr 1fr 1fr 1fr auto}}
-.vmh{border-left:1px solid var(--line);padding-left:18px;display:flex;flex-direction:column;gap:10px}
+.hgrid{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:center}
+.hgrid>.box{max-width:none;margin:0}
+.hgrid>.sx{display:flex;flex-direction:column;justify-content:center}
+@media(min-width:1251px){.hgrid .row{grid-template-columns:1.4fr 1.15fr 1fr 1fr 1fr auto}}
+.vmh{background:var(--soft);padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .vmh .btn{width:100%}
 .vm-hd{display:flex;align-items:center;gap:10px}
 .vm-av{width:40px;height:40px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
@@ -99,7 +101,9 @@ footer a{color:#fff}
 .vm-tp .vm-more{background:none;border-style:dashed}
 .vm-tp button{border:1px solid var(--line);background:var(--soft);color:var(--g2);border-radius:12px;padding:2px 8px;font:500 11.5px system-ui,sans-serif;cursor:pointer;line-height:1.5}
 .vm-tp button:hover{border-color:var(--g);background:var(--g);color:#fff}
-@media(max-width:1250px){.vmbox{max-width:1000px;grid-template-columns:minmax(0,1fr);gap:12px}.vmh{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;flex-direction:row;align-items:center;justify-content:space-between}.vmh .btn{width:auto;flex:none}}
+.vmh .vm-tp button:not(.vm-more){background:var(--card)}.vmh .vm-tp button:not(.vm-more):hover{background:var(--g)}
+.vmh .vm-kb{border-top-color:rgba(47,128,200,.25)}
+@media(max-width:1250px){.hgrid{max-width:1000px;grid-template-columns:minmax(0,1fr);gap:14px}.vmh{flex-direction:row;align-items:center;justify-content:space-between}.vmh .btn{width:auto;flex:none}}
 @media(max-width:560px){.vmh{flex-direction:column;align-items:stretch}.vmh .btn{width:100%}}
 @media(max-width:800px){.row #go{grid-column:1/-1}}
 #vm{position:fixed;right:20px;bottom:20px;width:410px;max-width:calc(100vw - 24px);height:min(660px,calc(100vh - 40px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(10,40,80,.28);display:flex;flex-direction:column;z-index:50;overflow:hidden}
@@ -133,12 +137,12 @@ footer a{color:#fff}
 
 <section id="home">
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
-<div class="box vmbox"><div class="sx"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button></div>
+<div class="hgrid"><div class="box sx"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button></div>
 <div class="row"><div class="q"><input id="q" placeholder="Search city, locality or project"></div>
 <select id="type"></select><select id="bud"></select><select id="beds"><option value="0">Bedrooms</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
 <details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details>
 <button class="btn" id="go">Search</button></div></div>
-<div class="vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div>
+<div class="box vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div>
 <div class="vm-kb"><div class="vm-kbl">Know before you buy:</div><div class="vm-tp"><button data-vmt="approvals">Approvals</button><button data-vmt="khata">e-Khata</button><button data-vmt="stamp">Stamp duty</button><button data-vmt="loan">Home loans</button><button data-vmt="more" class="vm-more">More…</button></div></div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
 <div class="partners"><div class="pt">Our Partner Developers</div><div class="mq"><div class="track" id="trk"></div></div></div>
 <div class="wrap"><div class="gban" id="gban" hidden></div><div class="cols"><div class="main"><div class="bar"><h2 id="count"></h2><select id="sort" style="width:auto"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
