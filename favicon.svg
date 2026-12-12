@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="MahaVruksha">
+<title>MahaVruksha</title>
+<g transform="scale(0.5333333333333333)"><circle cx="60" cy="60" r="59" fill="#0d3b73"/><g transform="translate(60 61) scale(0.86) translate(-60 -62)"><mask id="b64" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/>
+<path d="M60 27.5 L78.5 44 L73 44 L73 63 L47 63 L47 44 L41.5 44 Z" fill="#000"/></mask>
+<g fill="#fff" mask="url(#b64)">
+<circle cx="60" cy="42" r="27"/><circle cx="37" cy="55" r="19.5"/><circle cx="83" cy="55" r="19.5"/>
+<circle cx="45.5" cy="32" r="16"/><circle cx="74.5" cy="32" r="16"/><circle cx="60" cy="58" r="19"/>
+<path d="M54.5 74 L65.5 74 C65 84 67 92 79 99.5 L41 99.5 C53 92 55 84 54.5 74 Z"/></g>
+<path d="M56.2 63 L56.2 55.2 A3.8 3.8 0 0 1 63.8 55.2 L63.8 63 Z" fill="#c99a4b"/>
+<path d="M14 103.5 Q60 99.8 106 103.5 Q60 107.2 14 103.5 Z" fill="#c99a4b"/></g></g>
+</svg>
