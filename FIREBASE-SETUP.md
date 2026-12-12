@@ -66,3 +66,14 @@ Keep each photo to one per property.
   then click "Mark contacted". "Download CSV" gives you the full list for Excel.
 - One request per mobile number per day is accepted, to keep out duplicates and spam.
 - Delete leads you no longer need (the privacy policy promises at most 12 months).
+
+## Vruksha Mitra answers: Costs & rules (added later)
+- In the chat, customers tap "Costs & rules" to read about stamp duty, GST, khata, approvals, loans,
+  RERA, metro lines, TDS and farmland rules. The topics shown match what they are buying
+  (for example plot buyers see Approvals and Khata; flat buyers see GST and RERA).
+- Keep these answers current: admin page > "Vruksha Mitra answers". Edit any box and click "Save answers".
+  Customers see the new text straight away; no file upload needed. The chat shows the "Updated" date.
+- Good moments to update: state budget (stamp duty, guidance values), RBI rate changes (home loans),
+  new metro line openings, GST council changes.
+- IMPORTANT: publish the new firestore.rules again (Firestore Database > Rules > paste > Publish).
+- Area prices and growth scores are still in index.html (the AREAS list near "VRUKSHA MITRA"). Review them every few months.

@@ -67,8 +67,8 @@ label{font:600 12px system-ui;color:var(--mut);display:block;margin-bottom:4px}
 .side{position:sticky;top:96px;max-height:calc(100vh - 106px);overflow-y:auto;scrollbar-width:thin}
 .gp{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px;overflow:hidden}
 .gh{font:600 18px Georgia,serif;color:var(--g2)}.gs{font:13px system-ui,sans-serif;color:var(--mut);margin:4px 0 10px}
-.vt{max-height:clamp(150px,calc(100vh - 520px),380px);overflow:hidden;position:relative}
-.vt.sc{height:clamp(150px,calc(100vh - 520px),380px);-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.vt{max-height:clamp(180px,calc(100vh - 300px),430px);overflow:hidden;position:relative}
+.vt.sc{height:clamp(180px,calc(100vh - 300px),430px);-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
 .vt.sc .vtr{animation:vt 30s linear infinite}.vt:hover .vtr{animation-play-state:paused}
 @keyframes vt{to{transform:translateY(-50%)}}
 .gi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer;background:var(--soft)}
@@ -85,13 +85,16 @@ label{font:600 12px system-ui;color:var(--mut);display:block;margin-bottom:4px}
 .pol{font:15px/1.65 system-ui,sans-serif;color:var(--ink)}.pol h3{margin:24px 0 6px;font:600 19px Georgia,serif;color:var(--g2)}.pol p{margin:6px 0}.pol ul{margin:6px 0 6px 20px;padding:0}.pol .upd{color:var(--mut);font-size:13px}
 footer a{color:#fff}
 /* ===== Vruksha Mitra (property guide) ===== */
-.vm-card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--soft),var(--card));padding:14px;margin-bottom:16px}
+.vmbox{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:18px;align-items:center}
+@media(min-width:1251px){.vmbox .row{grid-template-columns:1.4fr 1.15fr 1fr 1fr 1fr auto}}
+.vmh{border-left:1px solid var(--line);padding-left:18px;display:flex;flex-direction:column;gap:10px}
+.vmh .btn{width:100%}
 .vm-hd{display:flex;align-items:center;gap:10px}
 .vm-av{width:40px;height:40px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
-.vm-nm{font:600 17px Georgia,serif;color:var(--navy)}.vm-sub{font:12px system-ui,sans-serif;color:var(--mut)}
-.vm-qs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.vm-q{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:5px 10px;font:12.5px system-ui,sans-serif;cursor:pointer;color:var(--ink)}.vm-q:hover{border-color:var(--g);color:var(--g)}
-.vm-ask{display:flex;gap:6px}.vm-ask input{padding:9px 10px;font-size:13.5px}.vm-ask .btn{padding:9px 14px}
+.vm-nm{font:600 17px Georgia,serif;color:var(--navy);line-height:1.2}.vm-sub{font:12.5px/1.35 system-ui,sans-serif;color:var(--mut);margin-top:2px}
+@media(max-width:1250px){.vmbox{max-width:1000px;grid-template-columns:minmax(0,1fr);gap:12px}.vmh{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;flex-direction:row;align-items:center;justify-content:space-between}.vmh .btn{width:auto;flex:none}}
+@media(max-width:560px){.vmh{flex-direction:column;align-items:stretch}.vmh .btn{width:100%}}
+@media(max-width:800px){.row #go{grid-column:1/-1}}
 #vm{position:fixed;right:20px;bottom:20px;width:410px;max-width:calc(100vw - 24px);height:min(660px,calc(100vh - 40px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(10,40,80,.28);display:flex;flex-direction:column;z-index:50;overflow:hidden}
 #vm[hidden],#vmfab[hidden]{display:none!important}
 .vm-top{background:var(--g2);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.vm-top .vm-av{background:rgba(255,255,255,.18)}
@@ -114,8 +117,8 @@ footer a{color:#fff}
 .vm-dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mut);animation:vmd 1s infinite}.vm-dots i:nth-child(2){animation-delay:.15s}.vm-dots i:nth-child(3){animation-delay:.3s}
 @keyframes vmd{0%,80%,100%{opacity:.25}40%{opacity:1}}
 #vmfab{position:fixed;right:16px;bottom:16px;z-index:49;display:none;border-radius:28px;padding:12px 18px;box-shadow:0 8px 24px rgba(10,40,80,.3)}
-@media(max-width:1000px){#vmfab{display:block}}
-@media(max-width:600px){#vm{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;border-radius:0;border:0}}
+#vmfab.show{display:block}
+@media(max-width:600px){#vm{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;height:100dvh;border-radius:0;border:0}.vm-in input{font-size:16px}#vmfab{right:12px;bottom:12px}}
 </style>
 </head>
 <body>
@@ -123,20 +126,17 @@ footer a{color:#fff}
 
 <section id="home">
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
-<div class="box"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button></div>
+<div class="box vmbox"><div class="sx"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button></div>
 <div class="row"><div class="q"><input id="q" placeholder="Search city, locality or project"></div>
 <select id="type"></select><select id="bud"></select><select id="beds"><option value="0">Bedrooms</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
 <details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details>
-<button class="btn" id="go">Search</button></div></div></div>
+<button class="btn" id="go">Search</button></div></div>
+<div class="vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
 <div class="partners"><div class="pt">Our Partner Developers</div><div class="mq"><div class="track" id="trk"></div></div></div>
 <div class="wrap"><div class="gban" id="gban" hidden></div><div class="cols"><div class="main"><div class="bar"><h2 id="count"></h2><select id="sort" style="width:auto"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
 <div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
 <div class="grid" id="grid"></div></div>
-<aside class="side" id="side"><div class="vm-card" id="vmcard">
-<div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru</div></div></div>
-<div class="vm-qs"><button class="vm-q" data-vmq="I have 1 Cr, where should I invest in Bangalore?">₹1 Cr: where to invest?</button><button class="vm-q" data-vmq="Which area is best to buy a plot for growth?">Best areas for plots</button><button class="vm-q" data-vmq="I want to buy a flat for rental income">Flat for rental income</button></div>
-<form class="vm-ask" onsubmit="return false"><input id="vmask" placeholder="Ask Vruksha Mitra..." maxlength="200" autocomplete="off"><button class="btn" id="vmgo">Ask</button></form></div>
-<div class="gp" id="gpanel"><div class="gh">🤝 Group Deals</div><div class="gs">Join other buyers of the same project. When enough join, we try to negotiate a bulk deal with the builder for the whole group. A discount is not guaranteed and applies only if the builder confirms it in writing.</div><div class="vt" id="gvt"><div class="vtr" id="gtrk"></div></div></div></aside></div></div></section>
+<aside class="side" id="side" hidden><div class="gp"><div class="gh">🤝 Group Deals</div><div class="gs">Join other buyers of the same project. When enough join, we try to negotiate a bulk deal with the builder for the whole group. A discount is not guaranteed and applies only if the builder confirms it in writing.</div><div class="vt" id="gvt"><div class="vtr" id="gtrk"></div></div></div></aside></div></div></section>
 
 <section id="privacy" hidden><div class="wrap" style="max-width:820px"><h2>Privacy Policy</h2><div class="pol">
 <p class="upd">Last updated: 12 December 2026</p>
@@ -212,7 +212,10 @@ const a=list();$("#count").textContent=a.length+" propert"+(a.length==1?"y":"ies
 $("#grid").innerHTML=a.length?a.map(p=>`<div class="card" data-id="${esc(p.id)}"><div class="img" style="${imgSrc(p)?`background-image:url('${imgSrc(p)}')`:""}">${imgSrc(p)?"":ICON[p.type]||"🏠"}${(p.approvals||[]).length?`<span class="tag">${esc(p.approvals[0])} Approved${p.approvals.length>1?" +"+(p.approvals.length-1):""}</span>`:""}</div>
 <div class="cb"><div class="price">${fmtP(p)}${p.listing==="Rent"?" /mo":""}</div><h3 style="font-size:16px;margin:2px 0">${esc(p.title)}</h3>
 <div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · by "+esc(p.dev):""}</div><div class="meta">${p.beds?fmtB(p)+" BHK · ":""}${esc(p.type)} · ${fmtA(p)} sq.ft</div>${p.group?`<div class="gline">🤝 Group deal · ${gcount(p.id)}/${gmin(p)} joined</div>`:""}</div></div>`).join(""):'<div class="empty" style="grid-column:1/-1">No properties match your filters. Try widening your search.</div>'}
-let members=[],ints=[],leads=[];
+let members=[],ints=[],leads=[],advisorKB=null; // advisorKB = Vruksha Mitra answers saved by the admin (Firestore settings/advisor)
+function kbAdminHtml(){return `<h3 style="margin:30px 0 6px">🌳 Vruksha Mitra answers (Costs &amp; rules)</h3><div class="meta" style="margin-bottom:8px">These answers show in the chat when customers tap "Costs &amp; rules" or ask about these topics. Update them when rules or rates change; customers see the new text straight away. Use **double stars** for bold. Clear a box to go back to the built-in text. Last updated: <b>${kbDate()}</b></div>
+<form id="kbf" class="form" onsubmit="return false">${KBKEYS.map(k=>`<div class="w"><label for="kb_${k}">${KB_DEFAULT[k].t}</label><textarea id="kb_${k}" rows="4" maxlength="2000">${esc(kbText(k))}</textarea></div>`).join("")}
+<div class="w"><button class="btn" id="kbsave">Save answers</button> <span class="meta" id="kbmsg"></span></div></form>`}
 // Admin: Vruksha Mitra call-back requests
 const LGOAL={invest:"Growth",rent:"Rental income",self:"To live in",both:"Growth + rent"};
 function leadsAdminHtml(){const L=[...leads].sort((a,b)=>b.createdAt-a.createdAt),open=L.filter(l=>!l.contacted).length;
@@ -226,7 +229,7 @@ const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m
 function gProg(p){const c=gcount(p.id),m=gmin(p),ok=c>=m;return `<div class="pg ${ok?"ok":""}"><i style="width:${Math.min(100,Math.round(c/m*100))}%"></i></div><div class="meta">${ok?"✅ Group formed! ":""}${c} of ${m} buyers joined${ok?"":" · "+(m-c)+" more needed"}</div>`}
 function gBox(p){return `<div class="gbox"><b>🤝 Group deal</b>${gProg(p)}<div class="meta">Join other buyers of this project and let MahaVruksha ask the builder for a bulk deal. Discounts are not guaranteed.</div><button class="btn" data-join="${esc(p.id)}" style="margin-top:8px">Join group deal</button></div>`}
 function render(){render0();renderGroups()}
-function renderGroups(){const gs=gprops(),ban=$("#gban");$("#gpanel").hidden=!gs.length;
+function renderGroups(){const gs=gprops(),ban=$("#gban");$("#side").hidden=!gs.length;document.querySelector(".cols").classList.toggle("nog",!gs.length);
 if(!gs.length){ban.hidden=true;$("#gtrk").innerHTML="";return}
 const item=(p,dup)=>{const L=members.filter(m=>m.campaignId===p.id).sort((a,b)=>b.createdAt-a.createdAt)[0];return `<div class="gi${dup?" dup":""}" data-gid="${esc(p.id)}"><b>${esc(p.title)}</b><div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · "+esc(p.dev):""}</div>${gProg(p)}${!demo&&L?`<div class="meta">${esc(L.label)} joined ${ago(L.createdAt)}</div>`:""}<button class="btn" data-join="${esc(p.id)}" style="padding:7px 14px;font-size:13px;width:100%;margin-top:6px">Join group deal</button></div>`};
 const sc=gs.length>=3;$("#gvt").classList.toggle("sc",sc);$("#gtrk").innerHTML=gs.map(p=>item(p,0)).join("")+(sc?gs.map(p=>item(p,1)).join(""):"");
@@ -292,7 +295,7 @@ b.innerHTML=`<div class="note">Signed in as ${esc(user.email)}. Saved properties
 <div class="w"><label>Photo (auto-resized)</label><input id="ph" type="file" accept="image/*"><div class="meta" id="pn"></div></div>
 <div class="w"><button class="btn" id="sv">Save property</button> <button class="btn o" id="cl">Clear</button> <span class="meta" id="msg"></span></div></form>
 <h3 style="margin:26px 0 6px">Your properties (${props.length})</h3><div id="al">${props.map(p=>`<div class="li"><span>${esc(p.title)} <span class="meta">· ${p.listing} · ${fmtP(p)}</span></span><span><button class="btn o" data-e="${esc(p.id)}">Edit</button> <button class="btn d" data-x="${esc(p.id)}">Delete</button></span></div>`).join("")||'<div class="meta">Nothing added yet.</div>'}</div>
-<h3 style="margin:30px 0 6px">Group deals: interested buyers</h3><div class="meta" style="margin-bottom:8px">Contact details are visible only to you. Call each buyer, then click "Mark verified". Share details with a builder only after the buyer agrees, and never promise a discount until the builder confirms it in writing.</div>${groupAdminHtml()}${leadsAdminHtml()}`}
+<h3 style="margin:30px 0 6px">Group deals: interested buyers</h3><div class="meta" style="margin-bottom:8px">Contact details are visible only to you. Call each buyer, then click "Mark verified". Share details with a builder only after the buyer agrees, and never promise a discount until the builder confirms it in writing.</div>${groupAdminHtml()}${leadsAdminHtml()}${kbAdminHtml()}`}
 let curImg="";
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw")$("#lg").click()});
 document.addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);
@@ -325,6 +328,10 @@ else if(g("[data-x]")){if(t.dataset.x&&t.dataset.confirm!=="1"){t.dataset.confir
 else if(g("[data-ri]")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Confirm?";return}const id=t.dataset.ri;try{await FB.S.deleteDoc(FB.S.doc(db,"interests",id));await FB.S.deleteDoc(FB.S.doc(db,"members",id))}catch(x){alert("Could not remove.")}}
 else if(g("[data-vf]")){const i=ints.find(x=>x.id===t.dataset.vf);if(i)try{await FB.S.updateDoc(FB.S.doc(db,"interests",i.id),{verified:!i.verified})}catch(x){alert("Could not update.")}}
 else if(g("[data-csv]")){const L=ints.filter(i=>i.campaignId===t.dataset.csv);const q=v=>{let z=String(v??"");if(/^[=+\-@]/.test(z))z="'"+z;return '"'+z.replace(/"/g,'""')+'"'};const csv=["Name,Phone,Email,Note,Joined,Verified"].concat(L.map(i=>[i.name,i.phone,i.email,i.note,new Date(i.createdAt).toISOString().slice(0,10),i.verified?"Yes":"No"].map(q).join(","))).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="group-"+t.dataset.csv+".csv";a.click()}
+else if(g("#kbsave")){if(!db||!user){$("#kbmsg").textContent="Please log in first.";return}
+const kb={};KBKEYS.forEach(k=>{const v=$("#kb_"+k).value.trim();if(v&&v!==KB_DEFAULT[k].a)kb[k]=v.slice(0,2000)});
+try{$("#kbmsg").textContent="Saving...";await FB.S.setDoc(FB.S.doc(db,"settings","advisor"),{kb,updated:Date.now()});$("#kbmsg").textContent="Saved ✓ Customers now see the new answers."}
+catch(x){$("#kbmsg").textContent=x.code==="permission-denied"?"Not allowed. Publish the new firestore.rules and log in as admin.":"Could not save: "+(x.message||x.code)}}
 else if(g("[data-lc]")){const l=leads.find(x=>x.id===t.dataset.lc);if(l)try{await FB.S.updateDoc(FB.S.doc(db,"leads",l.id),{contacted:!l.contacted})}catch(x){alert("Could not update.")}}
 else if(g("[data-lr]")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Confirm?";return}try{await FB.S.deleteDoc(FB.S.doc(db,"leads",t.dataset.lr))}catch(x){alert("Could not remove.")}}
 else if(g("#leadcsv")){const q=v=>{let z=String(v??"");if(/^[=+\-@]/.test(z))z="'"+z;return '"'+z.replace(/"/g,'""')+'"'};const csv=["Date,Name,Phone,Budget,Goal,Type,Hold (years),Area wanted,Suggested areas,Contacted"].concat([...leads].sort((a,b)=>b.createdAt-a.createdAt).map(l=>[new Date(l.createdAt).toISOString().slice(0,10),l.name,l.phone,l.budget||"",LGOAL[l.purpose]||l.purpose||"",l.type||"",l.horizon||"",l.zone||"",(l.areas||[]).join("; "),l.contacted?"Yes":"No"].map(q).join(","))).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="vruksha-mitra-leads.csv";a.click()}
@@ -353,13 +360,14 @@ goBuy();render();route();
 const B="https://www.gstatic.com/firebasejs/10.12.2/";
 const [A,S,U]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js"),import(B+"firebase-auth.js")]);
 const app=A.initializeApp(firebaseConfig);db=S.getFirestore(app);auth=U.getAuth(app);FB={S,U};
-S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>d.data());demo=!props.length;render();if(location.hash==="#admin"&&!document.activeElement?.closest("#f"))adminView()},()=>{});
+S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>d.data());demo=!props.length;render();if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
+S.onSnapshot(S.doc(db,"settings","advisor"),d=>{advisorKB=d.exists()?d.data():null;if(location.hash==="#admin"&&user&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.collection(db,"members"),s=>{members=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});
 let unsubI=null,unsubL=null;
 U.onAuthStateChanged(auth,u=>{user=u;if(unsubI){unsubI();unsubI=null;ints=[]}if(unsubL){unsubL();unsubL=null;leads=[]}
-if(u&&u.email===ADMIN_EMAIL){unsubI=S.onSnapshot(S.collection(db,"interests"),s=>{ints=s.docs.map(d=>({...d.data(),id:d.id}));if(location.hash==="#admin"&&!document.activeElement?.closest("#f"))adminView()},()=>{});
-unsubL=S.onSnapshot(S.collection(db,"leads"),s=>{leads=s.docs.map(d=>({...d.data(),id:d.id}));if(location.hash==="#admin"&&!document.activeElement?.closest("#f"))adminView()},()=>{})}
-if(location.hash==="#admin"&&!document.activeElement?.closest("#f"))adminView()});
+if(u&&u.email===ADMIN_EMAIL){unsubI=S.onSnapshot(S.collection(db,"interests"),s=>{ints=s.docs.map(d=>({...d.data(),id:d.id}));if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
+unsubL=S.onSnapshot(S.collection(db,"leads"),s=>{leads=s.docs.map(d=>({...d.data(),id:d.id}));if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{})}
+if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()});
 }catch(x){console.error("Firebase failed to load",x)}})();
 </script>
 <script>
@@ -373,7 +381,7 @@ if(location.hash==="#admin"&&!document.activeElement?.closest("#f"))adminView()}
 // =====================================================================================
 const AREAS=[
 {n:"Devanahalli & Airport Road",z:"North",apt:[6500,9500],plot:[3500,7000],g:9,y:4,i:5,r:"Medium",k:["devanahalli","airport","chikkajala","bettahalasur"],
- d:["Next to Kempegowda International Airport, with the Aerospace Park and IT parks of KIADB","Airport metro line (Blue line) under construction","Satellite Town Ring Road (STRR) under construction; big employers such as Foxconn coming up nearby"]},
+ d:["Next to Kempegowda International Airport, with the Aerospace Park and IT parks of KIADB","Airport metro line (Blue line) under construction, targeted around 2028","Satellite Town Ring Road (STRR) under construction; big employers such as Foxconn coming up nearby"]},
 {n:"Yelahanka & Jakkur",z:"North",apt:[7500,11000],plot:[6500,11000],g:8,y:6,i:7,r:"Low–Medium",k:["yelahanka","jakkur","kogilu","puttenahalli"],
  d:["On the airport corridor with good schools and hospitals already in place","Upcoming Blue line metro stations along the airport road","Steady demand from airport, Manyata and Air Force families"]},
 {n:"Hebbal, Thanisandra & Hennur",z:"North",apt:[8500,14000],plot:[9000,15000],g:8,y:7,i:8,r:"Low",k:["hebbal","thanisandra","hennur","nagawara","manyata","kothanur"],
@@ -389,7 +397,7 @@ const AREAS=[
 {n:"Sarjapur Road",z:"East",apt:[8000,12000],plot:[5500,9500],g:8,y:7,i:7,r:"Medium",k:["sarjapur","dommasandra","carmelaram","kodathi","chikkabellandur"],
  d:["Close to the ORR tech parks and Wipro's large campus","A metro line to Sarjapur is proposed in Phase 3","Top international schools; strong family demand"]},
 {n:"Bellandur & Marathahalli (ORR)",z:"East",apt:[9500,14000],plot:null,v:0,g:6,y:9,i:8,r:"Low",k:["bellandur","marathahalli","kadubeesanahalli","outer ring road"],
- d:["Heart of the Outer Ring Road tech corridor: among the best rents in the city","Blue line metro (Silk Board–KR Puram) under construction","Very easy to rent out; growth is steadier as prices are already high"]},
+ d:["Heart of the Outer Ring Road tech corridor: among the best rents in the city","Blue line metro (Silk Board–KR Puram) in trial runs, opening targeted for mid-2027","Very easy to rent out; growth is steadier as prices are already high"]},
 {n:"Varthur & Gunjur",z:"East",apt:[7500,10000],plot:[6000,9000],g:7,y:6,i:5,r:"Medium",k:["varthur","gunjur","panathur"],
  d:["Next to Whitefield and ORR job hubs","Many new gated projects launching","Roads still improving, so prices lag neighbours"]},
 {n:"Electronic City",z:"South",apt:[6000,8500],plot:[4000,7000],g:7,y:8,i:7,r:"Low–Medium",k:["electronic city","e-city","ecity","hosur road","bommasandra"],
@@ -399,7 +407,7 @@ const AREAS=[
 {n:"Kanakapura Road",z:"South",apt:[7000,10500],plot:[5000,8500],g:7,y:6,i:7,r:"Low–Medium",k:["kanakapura","talaghattapura","thalaghattapura","konanakunte"],
  d:["Green line metro already running along the road","NICE road connects to Mysore Road and Electronic City","Green surroundings, popular with families"]},
 {n:"JP Nagar & Bannerghatta Road",z:"South",apt:[9000,13500],plot:[12000,20000],g:6,y:7,i:9,r:"Low",k:["jp nagar","bannerghatta","btm","arekere","hulimavu"],
- d:["Pink line metro under construction along Bannerghatta Road","Established hospitals, schools and IIM Bangalore","Mature locality: safe, steady value growth"]},
+ d:["Pink line metro now running along Bannerghatta Road (elevated section, opened Nov 2026)","Established hospitals, schools and IIM Bangalore","Mature locality: safe, steady value growth"]},
 {n:"Mysore Road & Kengeri",z:"West",apt:[6500,9000],plot:[5000,8000],g:7,y:6,i:7,r:"Low–Medium",k:["mysore road","kengeri","rr nagar","rajarajeshwari"],
  d:["Purple line metro already running to Challaghatta","Bengaluru–Mysuru Expressway and NICE road","Good value compared to East and North"]},
 {n:"Tumkur Road & Nelamangala",z:"West",apt:[6000,8500],plot:[2500,5000],g:7,y:5,i:5,r:"Medium",k:["tumkur","nelamangala","madavara","dasanapura"],
@@ -420,20 +428,34 @@ const r100=x=>Math.round(x/100)*100,r50=x=>Math.round(x/50)*50;
 const GOAL={invest:"long-term growth",rent:"rental income",self:"to live in",both:"growth + rent"};
 const hTxt=h=>h<3?"under 3 years":h<=5?"3–5 years":h<10?"5–10 years":"10+ years";
 const VMQ={
-budget:{q:"What is your total budget? Type any amount (like <b>85 lakh</b> or <b>1.2 Cr</b>) or pick one:",o:[["₹40 Lakh",4e6],["₹75 Lakh",7.5e6],["₹1 Cr",1e7],["₹1.5 Cr",1.5e7],["₹2 Cr",2e7],["₹3 Cr+",3e7]]},
+budget:{q:"What is your total budget?",o:[["₹40 Lakh",4e6],["₹75 Lakh",7.5e6],["₹1 Cr",1e7],["₹1.5 Cr",1.5e7],["₹2 Cr",2e7],["₹3 Cr+",3e7]]},
 purpose:{q:"What is your main goal with this property?",o:[["📈 Long-term growth","invest"],["💰 Rental income","rent"],["🏡 To live in","self"],["⚖️ Growth + rent","both"]]},
 type:{q:"Which type of property do you have in mind?",o:[["🏢 Apartment","Apartment"],["🌳 Plot","Plot"],["🏡 Villa","Villa"],["🌾 Farmland","Farmland"],["🏬 Commercial","Commercial"],["🤔 Not sure, suggest for me","suggest"]]},
 horizon:{q:"How long do you plan to keep it?",o:[["Under 3 years",2],["3–5 years",4],["5–10 years",7],["10+ years",12]]},
 zone:{q:"Any preferred part of Bengaluru?",o:[["✈️ North (Airport, Hebbal)","North"],["💻 East (Whitefield, Sarjapur)","East"],["🏭 South (E-City, Kanakapura)","South"],["🛣️ West (Mysore, Tumkur Rd)","West"],["🏙️ Central","Central"],["No preference","Any"]]}};
 const VMORDER=["budget","purpose","type","horizon","zone"];
-const VMFAQ=[
-[/stamp|registration (fee|charge|cost)/,"<b>Stamp duty in Karnataka:</b> for properties above ₹45 lakh it is 5% stamp duty + 1% registration fee, plus a small cess, so plan about 6.5–7% in total. Lower slabs apply below ₹45 lakh. We confirm the exact figure before registration."],
-[/\bgst\b/,"<b>GST:</b> under-construction flats attract 5% GST (1% for affordable housing). Ready-to-move flats with an Occupancy Certificate and plots have no GST."],
-[/rera/,"<b>RERA:</b> every new project and plotted layout above the size limit must be registered with Karnataka RERA. You can check the project's number on rera.karnataka.gov.in. MahaVruksha itself is a registered agent (PRM/KA/RERA/1251/446/AG/261103/008090)."],
-[/khata/,"<b>Khata:</b> prefer A-Khata (or E-Khata inside BBMP limits). B-Khata properties can have trouble with bank loans and building plan approval."],
-[/approv|bda|bmrda|dtcp|biaapa|conversion|revenue site/,"<b>Approvals:</b> buy plots only in approved layouts (BDA, BMRDA, BIAAPA, DTCP etc.) with DC conversion and a clear title. Avoid unapproved revenue sites. For flats, check RERA, the approved building plan and the OC for ready homes."],
-[/loan|emi|bank/,"<b>Home loans:</b> banks usually fund 75–90% of a flat's value; plot loans are usually up to about 70–75% and need an approved layout. As a rough guide, EMI is about ₹870 a month per ₹1 lakh at 8.5% over 20 years."],
-[/metro/,"<b>Metro, quick guide:</b> Purple line (Whitefield ↔ Challaghatta) and Green line (Madavara ↔ Silk Institute) are running; the Yellow line to Electronic City opened in 2025. The Pink line (Bannerghatta Rd ↔ Nagawara) and Blue line (Silk Board ↔ KR Puram ↔ Airport) are under construction. Areas near upcoming stations usually see the strongest price growth."]];
+// ----- Buying guide answers ("Costs & rules"). Built-in text below is the fallback; the admin can
+// update any answer from the Admin page, and the new text shows to customers straight away.
+// Use **double stars** for bold and a new line for a line break.
+const KB_UPDATED="12 Dec 2026";
+const KB_DEFAULT={
+stamp:{t:"Stamp duty & registration",a:"Karnataka stamp duty depends on the property value: **2%** below ₹20 lakh, **3%** from ₹20–45 lakh and **5%** above ₹45 lakh, plus a cess of 10% of the duty and a small surcharge. The **registration fee is 2%** (raised from 1% in August 2025). Duty is charged on the higher of the sale price and the government guidance value.\nExample: on a ₹1 Cr flat, plan about **₹7.6 lakh** for duty, cess, surcharge and registration. We confirm the exact figure before registration."},
+gst:{t:"GST",a:"**Under-construction flats: 5% GST.** Affordable homes (price up to ₹45 lakh and carpet area up to 60 sq.m in Bengaluru) pay **1%**.\n**No GST** on ready-to-move homes that have an Occupancy Certificate (OC), or on plots of land.\nAlways ask the builder whether the quoted price includes GST."},
+khata:{t:"Khata / e-Khata",a:"Inside Bengaluru city (Greater Bengaluru Authority, formerly BBMP) an **e-Khata is required** to register a property and to get a building plan approved.\nPrefer A-Khata / e-Khata properties. B-Khata properties can face bank loan and plan approval problems.\nIn gram panchayat areas the property record is **e-Swathu**; check it before you buy."},
+approvals:{t:"Approvals & conversion",a:"Buy plots only in **approved layouts** (BDA, BMRDA, BIAAPA, DTCP or the local planning authority) with **DC conversion** (agricultural to residential use) and a clear 30-year title. Avoid unapproved revenue sites.\nFor flats and villas, check the sanctioned building plan, RERA registration and, for ready homes, the Occupancy Certificate."},
+loan:{t:"Home & plot loans",a:"Home loan rates at major banks currently **start around 7.5% a year** and depend on your credit score; rates have been edging up recently.\nBanks usually lend **75–90%** of a flat's value. **Plot loans** are usually up to 70–75% and only for approved layouts.\nRough EMI guide: about **₹840 a month per ₹1 lakh** at 8% over 20 years (₹50 lakh ≈ ₹42,000 a month)."},
+rera:{t:"RERA",a:"New projects and plotted layouts above 500 sq.m or 8 units must be registered with **Karnataka RERA**. Check the project's RERA number, approved plan and promised completion date on rera.karnataka.gov.in before paying a booking amount.\nMahaVruksha is a K-RERA registered agent (PRM/KA/RERA/1251/446/AG/261103/008090)."},
+metro:{t:"Metro lines",a:"**Running now:** Purple line (Whitefield ↔ Challaghatta), Green line (Madavara ↔ Silk Institute), Yellow line (RV Road ↔ Bommasandra via Electronic City) and the elevated part of the Pink line (Kalena Agrahara ↔ Tavarekere, opened Nov 2026).\n**Coming:** Blue line Silk Board ↔ KR Puram (trial runs on, target mid-2027), then on to the Airport (target around 2028); Pink line underground section to Nagawara.\nAreas near upcoming stations usually see the strongest price growth."},
+tds:{t:"TDS on purchase",a:"If the property costs **₹50 lakh or more**, the buyer must deduct **1% TDS** from the payment to the seller and deposit it with the Income Tax Department online, using the seller's PAN. Our team or your CA can help with this at registration."},
+farm:{t:"Farmland rules",a:"Since 2020 Karnataka allows **non-farmers to buy agricultural land**.\nBefore buying, check the RTC (pahani), mutation records, survey sketch, road access, and that the land is not in a green belt or government-notified area.\nTo build a home or layout on it you need **DC conversion** to non-agricultural use."}};
+const KBKEYS=Object.keys(KB_DEFAULT);
+const KBKW={stamp:/stamp|registration (fee|charge|cost)|guidance value/,gst:/\bgst\b/,khata:/khata|e-?swathu/,approvals:/approv|bda\b|bmrda|dtcp|biaapa|conversion|revenue site/,
+loan:/loan|emi\b|bank|interest rate/,rera:/rera/,metro:/metro/,tds:/\btds\b|26qb/,farm:/agricultural land|farm ?land rules?|non[- ]?farmers?/};
+const kbText=k=>(advisorKB&&advisorKB.kb&&advisorKB.kb[k])||KB_DEFAULT[k].a;
+const kbHtml=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const kbDate=()=>advisorKB&&advisorKB.updated?new Date(advisorKB.updated).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):KB_UPDATED;
+const kbAns=k=>`<b>📚 ${KB_DEFAULT[k].t}</b><br>${kbHtml(kbText(k))}<div class="meta" style="margin-top:6px">Updated ${kbDate()}. Rules and rates change; we confirm everything before you buy.</div>`;
+const VMFAQ=KBKEYS.map(k=>[KBKW[k],kbAns(k),k]);
 
 function vmBubble(html,who){const d=document.createElement("div");d.className="vm-m "+who;d.innerHTML=html;vmLog().appendChild(d);vmLog().scrollTop=vmLog().scrollHeight;return d}
 function vmUser(t){vmBubble(esc(t),"u")}
@@ -468,9 +490,10 @@ async function vmHandle(t){t=(t||"").trim();if(!t||VM.busy)return;vmClearOpts();
 if(/^l(name|phone|consent)$/.test(VM.step))return vmLeadStep(t);
 if(/^(start over|restart|reset|new search|clear)\b/i.test(t)){VM.s={};VM.step="";return vmNext("Sure, let's start fresh.")}
 if(/call me|call back|callback|contact me|talk to (an? )?(expert|agent|someone|person)/i.test(t))return vmLeadStart(false);
+if(/^(costs?|rules|costs? (&|and) rules|buying guide|help|faq|charges|documents)\b/i.test(t))return vmTopics(false);
 const p=vmParse(t),got=VMORDER.filter(k=>p[k]!=null),faq=VMFAQ.find(([re])=>re.test(t.toLowerCase()));
 if(!got.length){
- if(faq){await vmBot(faq[1]);return VM.step==="done"?vmOpts(vmEnd()):vmNext()}
+ if(faq){await vmBot(kbAns(faq[2]));return VM.step==="done"?vmOpts(vmEnd()):vmNext()}
  if(/^(hi|hello|hey|namaste|namaskara)\b/i.test(t))return vmNext("Namaste! 🙏");
  if(/thank/i.test(t))return vmBot("You're welcome! 🙏 Our team is happy to help with site visits and paperwork too.",vmEnd());
  await vmBot("Sorry, I didn't quite get that. "+(VM.step&&VM.step!=="done"?"Please pick an option below or type your answer.":"You can change the budget, property type or area."));
@@ -506,7 +529,7 @@ return ok.length?{list:ok.slice(0,3),tight:false}:{list:all.sort((x,y)=>(y.z===s
 
 async function vmAnalyze(pre){VM.step="done";const s=VM.s;let type=s.type,why="";
 if(type==="suggest")[type,why]=vmSuggest(s);
-const net=s.budget/1.07,{list,tight}=vmScore(s,type,net);
+const net=s.budget/1.08,{list,tight}=vmScore(s,type,net);
 const gl=g=>g>=8?"High":g>=6?"Good":"Steady",yl=a=>type==="Plot"||type==="Farmland"?"None (land)":a.y>=8?"Strong":a.y>=6?"Good":a.y>=4?"Moderate":"Low";
 let h=(pre?pre+"<br><br>":"")+`<b>📊 My analysis</b><div class="meta">${fmt(s.budget)} · ${type} · ${GOAL[s.purpose]} · ${hTxt(s.horizon)} · ${s.zone==="Any"?"any area":s.zone+" Bengaluru"}</div>`;
 if(why)h+=`<p>🤔 <b>My suggestion: ${type}.</b> ${why}</p>`;
@@ -516,7 +539,7 @@ h+=list.map((a,i)=>{const rt=type==="Farmland"?`₹${a.p[0]}–${a.p[1]} Lakh/ac
 const buys=type==="Apartment"?`about <b>${N(r50(a.size))} sq.ft</b> (${bhk(a.size)})`:type==="Plot"?`<b>${site(a.size)}</b>`:type==="Villa"?`about <b>${N(r50(a.size))} sq.ft</b> villa`:type==="Commercial"?`about <b>${N(r50(a.size))} sq.ft</b> shop/office`:`about <b>${(Math.round(a.size*4)/4).toFixed(2).replace(/\.?0+$/,"")} acre</b>`;
 return`<div class="vm-r"><h4>${i+1}. ${a.n}</h4><span class="vm-b hi">Growth: ${gl(a.g)}</span><span class="vm-b">Rent: ${yl(a)}</span><span class="vm-b">Risk: ${a.r}</span>
 <div style="margin-top:6px">💰 Your budget buys ${buys} at ${rt}</div><ul>${a.d.slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("");
-const tips=["Keep about 7% of your budget aside for stamp duty, registration and other charges. My numbers above already allow for this."];
+const tips=["Keep about 8% of your budget aside for stamp duty, cess and the 2% registration fee. My numbers above already allow for this. Tap <b>Costs &amp; rules</b> below for details."];
 if(type==="Apartment")tips.push("Under-construction flats attract 5% GST; ready-to-move flats with OC have none.");
 if(type==="Plot")tips.push("Buy only in approved layouts (BDA, BMRDA, BIAAPA or DTCP) with DC conversion and clear title. Avoid revenue sites.");
 if(type==="Farmland")tips.push("Since 2020 Karnataka allows non-farmers to buy agricultural land. Always check the RTC (pahani), mutation and road access.");
@@ -565,19 +588,30 @@ catch(x){VM.busy=false;VM.step=VM.top?"done":"";console.error("Lead save failed"
  return vmBot(x.code==="permission-denied"?"It looks like we already have a request from this number today, so our team will call you soon. If not, please message us on WhatsApp.":"Sorry, I couldn't send that. Please check your internet, or message us on WhatsApp.",vmEnd())}}
 
 function vmEnd(){const s=VM.s,msg="Hello MahaVruksha, Vruksha Mitra suggested: "+(VM.top||[]).join(", ")+". My budget: "+(s.budget?fmt(s.budget):"-")+", "+(VM.type||s.type||"")+", goal: "+(GOAL[s.purpose]||"-")+". Please share options.";
-return[...(VM.saved?[]:[{l:"📩 Yes, call me back",a:vmLeadStart}]),{l:"💬 Talk to our expert on WhatsApp",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)},{l:"📞 Call us",href:"tel:+"+PHONE},
+return[...(VM.saved?[]:[{l:"📩 Yes, call me back",a:vmLeadStart}]),{l:"📚 Costs & rules",a:vmTopics},{l:"💬 Talk to our expert on WhatsApp",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)},{l:"📞 Call us",href:"tel:+"+PHONE},
 {l:"Change budget",a:()=>vmRedo("budget","Change budget")},{l:"Change property type",a:()=>vmRedo("type","Change property type")},{l:"Change area",a:()=>vmRedo("zone","Change area")},
 {l:"Start over",a:()=>{vmClearOpts();vmUser("Start over");VM.s={};VM.step="";vmNext("Sure, let's start fresh.")}}]}
+// "Costs & rules": topics picked to match what the customer is buying
+const VMTOP={Apartment:["gst","stamp","loan","rera","metro","tds"],Plot:["approvals","khata","stamp","loan","metro","tds"],Villa:["rera","khata","gst","stamp","loan","tds"],
+Farmland:["farm","approvals","stamp","tds"],Commercial:["gst","stamp","rera","loan","tds"]};
+const vmCurType=()=>VM.type||(VM.s.type!=="suggest"&&VM.s.type)||"";
+function vmTopicOpts(skip){const T=VMTOP[vmCurType()]||["stamp","gst","khata","loan","metro","rera","tds"];
+return[...T.filter(k=>k!==skip).map(k=>({l:KB_DEFAULT[k].t,a:()=>{vmClearOpts();vmUser(KB_DEFAULT[k].t);vmBot(kbAns(k),vmTopicOpts(k))}})),
+{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");VM.step==="done"?vmBot("Anything else I can help with?",vmEnd()):vmNext()}}]}
+function vmTopics(echo){if(echo!==false){vmClearOpts();vmUser("Costs & rules")}const t=vmCurType();
+return vmBot(`📚 What would you like to know${t?" about buying "+(t==="Apartment"?"an apartment":t==="Farmland"?"farmland":"a "+t.toLowerCase()):" about buying property in Bengaluru"}?`,vmTopicOpts())}
 function vmRedo(k,l){vmClearOpts();vmUser(l);VM.s[k]=null;if(k==="zone")VM.s.area=null;VM.step="";vmNext()}
 
-function vmOpen(text){$("#vm").hidden=false;$("#vmfab").hidden=true;
-if(!vmLog().children.length)vmBot("Namaste 🙏 I'm <b>Vruksha Mitra</b>, MahaVruksha's property guide for Bengaluru. Answer a few quick questions and I'll suggest the areas with the best growth for your budget, with the reasons.<br><br>You can also type freely, like <i>“I have 1 Cr, want a plot for 10 years”</i>.").then(()=>text?vmHandle(text):vmNext());
-else if(text)vmHandle(text);setTimeout(()=>$("#vmt").focus(),50)}
-function vmClose(){$("#vm").hidden=true;$("#vmfab").hidden=false}
+function vmOpen(){$("#vm").hidden=false;vmFab();
+if(!vmLog().children.length)vmNext("Namaste 🙏 I'm <b>Vruksha Mitra</b>, MahaVruksha's property guide. Answer a few quick questions and I'll suggest the best growth areas in Bengaluru for your budget.");
+if(matchMedia("(min-width:601px)").matches)setTimeout(()=>$("#vmt").focus(),50)}
+function vmClose(){$("#vm").hidden=true;vmFab()}
+// Floating "Ask Vruksha Mitra" button: only when the one in the search box is scrolled out of view
+let vmHeroSeen=true;
+function vmFab(){$("#vmfab").classList.toggle("show",!vmHeroSeen&&$("#vm").hidden&&!$("#home").hidden)}
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{vmHeroSeen=es[0].isIntersecting;vmFab()}).observe($("#vmhero"));
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
-if(g("[data-vmq]"))vmOpen(g("[data-vmq]").dataset.vmq);
-else if(g("#vmgo")){vmOpen($("#vmask").value);$("#vmask").value=""}
-else if(g("#vmfab"))vmOpen();
+if(g("#vmgo")||g("#vmfab"))vmOpen();
 else if(g("#vmx"))vmClose();
 else if(g("#vmsend")){const v=$("#vmt").value;$("#vmt").value="";vmHandle(v)}
 else if(g("[data-vmo]")){const o=VM.opts[+g("[data-vmo]").dataset.vmo];if(o&&o.a&&!VM.busy)o.a()}
