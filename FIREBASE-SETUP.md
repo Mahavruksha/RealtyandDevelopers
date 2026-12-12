@@ -56,3 +56,13 @@ Keep each photo to one per property.
 - IMPORTANT: after adding this feature, open Firestore Database > Rules, paste the new content of firestore.rules and click Publish again. Without this, visitors cannot join and counts stay at zero.
 - Always call the buyers to confirm before sharing their details with a builder.
 - Keep firebase-config.js as it is. Only index.html and firestore.rules change when you update the site.
+
+## Vruksha Mitra call-back leads (added later)
+- Vruksha Mitra (the property guide on the right of the home page) can now save a call-back request:
+  the visitor's name, mobile number, their answers and the areas it suggested.
+- IMPORTANT: open Firestore Database > Rules, paste the new content of firestore.rules and click Publish again.
+  Without this, call-back requests fail and visitors are told to use WhatsApp instead.
+- See the requests in the admin page under "Vruksha Mitra call-back requests". Call each person,
+  then click "Mark contacted". "Download CSV" gives you the full list for Excel.
+- One request per mobile number per day is accepted, to keep out duplicates and spam.
+- Delete leads you no longer need (the privacy policy promises at most 12 months).
