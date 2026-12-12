@@ -8,3 +8,10 @@ const firebaseConfig={
   messagingSenderId: "1096024910213",
   appId: "1:1096024910213:web:ae9e6a5707ff14db81bcec"
 };
+
+// Vruksha Mitra AI answers (free Gemini through Firebase AI Logic). Setup steps: FIREBASE-SETUP.md, "AI answers".
+// Paste the reCAPTCHA v3 SITE key here (not the secret key). While it is empty, the AI stays off.
+const aiSettings={
+  recaptchaSiteKey: "",
+  model: "gemini-3.5-flash-lite"
+};

@@ -77,3 +77,40 @@ Keep each photo to one per property.
   new metro line openings, GST council changes.
 - IMPORTANT: publish the new firestore.rules again (Firestore Database > Rules > paste > Publish).
 - Area prices and growth scores are still in index.html (the AREAS list near "VRUKSHA MITRA"). Review them every few months.
+
+## Vruksha Mitra AI answers (free Gemini, added later)
+When this is on, customers can type any question (also in Kannada, Hindi, Tamil or Telugu) and Google's
+Gemini AI answers it using ONLY your Costs & rules answers, the area guide and your listings.
+It does not search the internet. It stays on the free Spark plan: no card needed.
+If the AI is off, busy or over Google's free daily limit, the old built-in answers are used automatically.
+
+One-time setup (about 15 minutes):
+1. Firebase console > Build > **AI Logic** > Get started. Choose **Gemini Developer API** (the free one,
+   "no billing required"). Do NOT choose the Vertex / Agent Platform option (that one needs billing).
+2. Make a reCAPTCHA v3 key: open https://www.google.com/recaptcha/admin/create
+   - Label: MahaVruksha. Type: **Score based (v3)**.
+   - Domains: `mahavruksha.com` and `www.mahavruksha.com`.
+   - Submit. Keep the page open: it shows a **Site key** and a **Secret key**.
+   - If Google sends you to the Google Cloud console instead, follow its steps and create a
+     "score-based / v3 (legacy keys)" website key; you still need the site key and secret key.
+3. Firebase console > Build > **App Check** > Apps > your web app > **reCAPTCHA** (not reCAPTCHA Enterprise)
+   > paste the **Secret key** > Save.
+   App Check for AI Logic is already enforced on every project (Google switched it on on 2 Nov 2026). Leave it enforced:
+   it stops other people from using up your free AI quota.
+4. Open `firebase-config.js` and paste the **Site key** between the quotes of `recaptchaSiteKey`.
+   Never paste the Secret key into any website file.
+5. Upload `index.html` and `firebase-config.js` to GitHub.
+6. Publish the new `firestore.rules` (Firestore Database > Rules > paste > Publish). It adds the AI on/off switch.
+7. Admin page > "Vruksha Mitra AI answers" > **Turn AI on**.
+8. Test: open www.mahavruksha.com, click "Ask Vruksha Mitra" and type
+   "what is the registration cost for a 80 lakh flat?". An AI answer ends with "🤖 AI answer".
+   If you get the old built-in answer instead, press F12 > Console and look for
+   "Vruksha Mitra AI unavailable" to see the reason.
+
+Good to know:
+- Keep the Costs & rules answers current: the AI only knows what is written there.
+- On Google's free tier, Google may use the chat questions to improve its products. The privacy policy says so,
+  and the chat asks customers not to type personal details. Call-back details never go to the AI.
+- Each visitor can ask 30 AI questions a day (AI_DAY in index.html). To change the AI model, edit `model`
+  in firebase-config.js.
+- To stop the AI at any time: Admin page > **Turn AI off**. The chat keeps working with the built-in answers.
