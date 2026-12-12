@@ -229,12 +229,18 @@ RENT.push(["90000-100000","₹90k–1L"],["100000-1e12","More than ₹1L"]);
 const BUD={Buy:BUY,Rent:RENT};
 function setup(){$("#type").innerHTML='<option value="">Property type</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
 $("#bud").disabled=F.listing==="All";$("#bud").innerHTML=(BUD[F.listing]||[["","Budget: pick Buy or Rent"]]).map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("")}
+// Old and new place names mean the same place: "Bangalore" finds Bengaluru listings and the other way round.
+const PLACE=[[/\b(bangalore|bengalore|bengalooru|banglore|blr)\b/g,"bengaluru"],[/\bmysore\b/g,"mysuru"],[/\bmangalore\b/g,"mangaluru"],[/\bhubli\b/g,"hubballi"],
+[/\bbelgaum\b/g,"belagavi"],[/\bgulbarga\b/g,"kalaburagi"],[/\btumkur\b/g,"tumakuru"],[/\bshimoga\b/g,"shivamogga"],[/\bwhitefiled\b/g,"whitefield"]];
+const normPlace=s=>PLACE.reduce((t,[re,to])=>t.replace(re,to),String(s||"").toLowerCase());
+// One spelling for each city in the filter chips and on the cards (Bangalore -> Bengaluru)
+const cityName=c=>{c=String(c||"").trim();const n=normPlace(c);const hit=PLACE.find(([re,to])=>to===n);return hit?n.charAt(0).toUpperCase()+n.slice(1):c};
 function list(){let a=(demo?SAMPLE:props).filter(p=>F.dev||F.listing==="All"||p.listing===F.listing);
-const q=F.q.toLowerCase();if(q)a=a.filter(p=>[p.title,p.city,p.loc].join(" ").toLowerCase().includes(q));
-if(F.type)a=a.filter(p=>p.type===F.type);if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>p.dev===F.dev);if(F.city)a=a.filter(p=>p.city===F.city);
+const q=normPlace(F.q).split(/[\s,]+/).filter(Boolean);if(q.length)a=a.filter(p=>{const h=normPlace([p.title,p.city,p.loc,p.dev].join(" "));return q.every(w=>h.includes(w))});
+if(F.type)a=a.filter(p=>p.type===F.type);if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
 if(F.beds)a=a.filter(p=>(p.bedsMax||p.beds)>=F.beds);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>pmax(p)>=l&&p.price<=h)}
 a.sort((x,y)=>F.sort==="lo"?x.price-y.price:F.sort==="hi"?y.price-x.price:(y.t||0)-(x.t||0));return a}
-function render0(){const base=(demo?SAMPLE:props).filter(p=>F.dev||F.listing==="All"||p.listing===F.listing),cities=[...new Set(base.map(p=>p.city))];
+function render0(){const base=(demo?SAMPLE:props).filter(p=>F.dev||F.listing==="All"||p.listing===F.listing),cities=[...new Set(base.map(p=>cityName(p.city)).filter(Boolean))];
 $("#chips").innerHTML=[""].concat(cities).map(c=>`<span class="chip ${F.city===c?"on":""}" data-c="${esc(c)}">${c||"All cities"}</span>`).join("")+(gprops().length?`<span class="chip ${F.group?"on":""}" id="grpchip">🤝 Group deals</span>`:"");
 const a=list();$("#count").textContent=a.length+" propert"+(a.length==1?"y":"ies")+(F.dev?" by "+F.dev:F.listing==="All"?" available":" for "+F.listing.toLowerCase());$("#devbar").hidden=!F.dev;$("#devbar").innerHTML=F.dev?`Showing all projects by <b>${esc(F.dev)}</b> · <a href="#" id="devclr">Show all</a>`:"";$("#demo").hidden=!demo;
 $("#grid").innerHTML=a.length?a.map(p=>`<div class="card" data-id="${esc(p.id)}"><div class="img" style="${imgSrc(p)?`background-image:url('${imgSrc(p)}')`:""}">${imgSrc(p)?"":ICON[p.type]||"🏠"}${(p.approvals||[]).length?`<span class="tag">${esc(p.approvals[0])} Approved${p.approvals.length>1?" +"+(p.approvals.length-1):""}</span>`:""}</div>
@@ -348,7 +354,7 @@ else if(g("#sv")){const v=i=>$("#"+i).value;if(!v("t")||!v("c")||!v("pr")){$("#m
 if((+v("prx")&&+v("prx")<+v("pr"))||(+v("arx")&&+v("arx")<+v("ar"))||(+v("bdx")&&+v("bdx")<+v("bd"))){$("#msg").textContent="The \"up to\" value must be higher than the \"from\" value.";return}
 if(!db||!user){$("#msg").textContent="Please log in first.";return}
 const id=v("id")||"p"+Date.now(),old=props.find(p=>p.id===id);
-const d={id,title:v("t"),listing:v("l"),type:v("ty"),city:v("c").trim(),loc:v("lo"),price:+v("pr"),priceMax:+v("prx")||0,area:+v("ar")||0,areaMax:+v("arx")||0,beds:+v("bd")||0,bedsMax:+v("bdx")||0,approvals:[...document.querySelectorAll("#apprA input:checked")].map(x=>x.value),group:$("#gr").checked,groupMin:+v("gm")||3,dev:v("dv"),desc:v("de"),img:curImg||old?.img||"",t:old?.t||Date.now()};
+const d={id,title:v("t"),listing:v("l"),type:v("ty"),city:cityName(v("c")),loc:v("lo"),price:+v("pr"),priceMax:+v("prx")||0,area:+v("ar")||0,areaMax:+v("arx")||0,beds:+v("bd")||0,bedsMax:+v("bdx")||0,approvals:[...document.querySelectorAll("#apprA input:checked")].map(x=>x.value),group:$("#gr").checked,groupMin:+v("gm")||3,dev:v("dv"),desc:v("de"),img:curImg||old?.img||"",t:old?.t||Date.now()};
 try{$("#msg").textContent="Saving...";await FB.S.setDoc(FB.S.doc(db,"properties",id),d);curImg="";adminView();$("#msg").textContent="Saved ✓"}catch(x){$("#msg").textContent=x.code==="permission-denied"?"Not allowed. Log in with the admin account.":"Could not save: "+(x.message||x.code)}}
 else if(g("[data-e]")){const p=props.find(x=>x.id===t.dataset.e);const set=(i,v)=>$("#"+i).value=v;
 set("id",p.id);set("t",p.title);set("l",p.listing);set("ty",p.type);set("c",p.city);set("lo",p.loc);set("pr",p.price);set("prx",p.priceMax||"");set("ar",p.area);set("arx",p.areaMax||"");set("bd",p.beds);set("bdx",p.bedsMax||"");document.querySelectorAll("#apprA input").forEach(c=>c.checked=(p.approvals||[]).includes(c.value));ddLabel($("#apprA"));set("dv",p.dev||"");set("de",p.desc);$("#gr").checked=!!p.group;set("gm",p.groupMin||3);priceLabels();curImg="";scrollTo(0,0)}
@@ -391,7 +397,7 @@ goBuy();render();route();
 const B="https://www.gstatic.com/firebasejs/10.12.2/";
 const [A,S,U]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js"),import(B+"firebase-auth.js")]);
 const app=A.initializeApp(firebaseConfig);db=S.getFirestore(app);auth=U.getAuth(app);FB={S,U};
-S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>d.data());demo=!props.length;render();if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
+S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>{const p=d.data();return{...p,city:cityName(p.city)}});demo=!props.length;render();if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.doc(db,"settings","advisor"),d=>{advisorKB=d.exists()?d.data():null;if(location.hash==="#admin"&&user&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.doc(db,"settings","ai"),d=>{aiOn=!!(d.exists()&&d.data().on===true);if(location.hash==="#admin"&&user&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.collection(db,"members"),s=>{members=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});
