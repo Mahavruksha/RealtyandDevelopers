@@ -85,7 +85,7 @@ label{font:600 12px system-ui;color:var(--mut);display:block;margin-bottom:4px}
 .pol{font:15px/1.65 system-ui,sans-serif;color:var(--ink)}.pol h3{margin:24px 0 6px;font:600 19px Georgia,serif;color:var(--g2)}.pol p{margin:6px 0}.pol ul{margin:6px 0 6px 20px;padding:0}.pol .upd{color:var(--mut);font-size:13px}
 footer a{color:#fff}
 /* ===== Vruksha Mitra (property guide) ===== */
-.vmbox{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:18px;align-items:center}
+.vmbox{max-width:1220px;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:18px;align-items:center}
 @media(min-width:1251px){.vmbox .row{grid-template-columns:1.4fr 1.15fr 1fr 1fr 1fr auto}}
 .vmh{border-left:1px solid var(--line);padding-left:18px;display:flex;flex-direction:column;gap:10px}
 .vmh .btn{width:100%}
@@ -93,7 +93,10 @@ footer a{color:#fff}
 .vm-av{width:40px;height:40px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
 .vm-nm{font:600 17px Georgia,serif;color:var(--navy);line-height:1.2}.vm-sub{font:12.5px/1.35 system-ui,sans-serif;color:var(--mut);margin-top:2px}
 .vmh .vm-hd{align-items:flex-start}
-.vm-tp{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.vm-kb{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+.vm-kbl{font:600 11.5px system-ui,sans-serif;color:var(--navy);margin-bottom:4px}
+.vm-tp{display:flex;flex-wrap:wrap;gap:4px}
+.vm-tp .vm-more{background:none;border-style:dashed}
 .vm-tp button{border:1px solid var(--line);background:var(--soft);color:var(--g2);border-radius:12px;padding:2px 8px;font:500 11.5px system-ui,sans-serif;cursor:pointer;line-height:1.5}
 .vm-tp button:hover{border-color:var(--g);background:var(--g);color:#fff}
 @media(max-width:1250px){.vmbox{max-width:1000px;grid-template-columns:minmax(0,1fr);gap:12px}.vmh{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;flex-direction:row;align-items:center;justify-content:space-between}.vmh .btn{width:auto;flex:none}}
@@ -136,7 +139,7 @@ footer a{color:#fff}
 <details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details>
 <button class="btn" id="go">Search</button></div></div>
 <div class="vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div>
-<div class="vm-tp" aria-label="Ask about"><button data-vmt="stamp">Stamp duty</button><button data-vmt="gst">GST</button><button data-vmt="rera">RERA</button><button data-vmt="khata">Khata</button><button data-vmt="approvals">Approvals</button><button data-vmt="loan">Home loans</button><button data-vmt="metro">Metro lines</button></div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
+<div class="vm-kb"><div class="vm-kbl">Know before you buy:</div><div class="vm-tp"><button data-vmt="approvals">Approvals</button><button data-vmt="khata">e-Khata</button><button data-vmt="stamp">Stamp duty</button><button data-vmt="loan">Home loans</button><button data-vmt="more" class="vm-more">More…</button></div></div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
 <div class="partners"><div class="pt">Our Partner Developers</div><div class="mq"><div class="track" id="trk"></div></div></div>
 <div class="wrap"><div class="gban" id="gban" hidden></div><div class="cols"><div class="main"><div class="bar"><h2 id="count"></h2><select id="sort" style="width:auto"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
 <div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
@@ -427,7 +430,7 @@ const FARMS=[
 {n:"Hosur–Denkanikottai (Tamil Nadu side)",z:"South",p:[20,80],g:7,r:"Higher",d:["Hosur industrial boom; a Hosur airport has been proposed","Note: Tamil Nadu land rules apply"]},
 {n:"Magadi & Kunigal",z:"West",p:[20,70],g:6,r:"Higher",d:["Affordable large parcels","Magadi Road and STRR improving access"]}];
 
-const VM={s:{},step:"",opts:[],busy:false};
+const VM={s:{},step:"",opts:[],busy:false,gen:0};
 const vmLog=()=>$("#vmlog");
 const r100=x=>Math.round(x/100)*100,r50=x=>Math.round(x/50)*50;
 const GOAL={invest:"long-term growth",rent:"rental income",self:"to live in",both:"growth + rent"};
@@ -467,8 +470,8 @@ function vmUser(t){vmBubble(esc(t),"u")}
 function vmClearOpts(){vmLog().querySelectorAll(".vm-opts").forEach(x=>x.remove())}
 function vmOpts(list){VM.opts=list;const w=document.createElement("div");w.className="vm-opts";
 w.innerHTML=list.map((o,i)=>o.href?`<a class="vm-o" href="${o.href}"${o.href.startsWith("tel:")?"":' target="_blank" rel="noopener"'}>${o.l}</a>`:`<button class="vm-o" data-vmo="${i}">${o.l}</button>`).join("");vmLog().appendChild(w)}
-function vmBot(html,opts){return new Promise(res=>{VM.busy=true;const d=vmBubble('<span class="vm-dots"><i></i><i></i><i></i></span>',"b");
-setTimeout(()=>{d.innerHTML=html;VM.busy=false;if(opts)vmOpts(opts);const L=vmLog();L.scrollTop=d.offsetHeight>L.clientHeight*.6?d.offsetTop-10:L.scrollHeight;res()},450)})}
+function vmBot(html,opts){const gen=VM.gen;return new Promise(res=>{VM.busy=true;const d=vmBubble('<span class="vm-dots"><i></i><i></i><i></i></span>',"b");
+setTimeout(()=>{if(gen!==VM.gen)return;/* chat was closed: stop this conversation here */d.innerHTML=html;VM.busy=false;if(opts)vmOpts(opts);const L=vmLog();L.scrollTop=d.offsetHeight>L.clientHeight*.6?d.offsetTop-10:L.scrollHeight;res()},450)})}
 function vmAsk(k,pre){VM.step=k;return vmBot((pre?pre+"<br><br>":"")+VMQ[k].q,VMQ[k].o.map(([l,v])=>({l,a:()=>{vmClearOpts();vmUser(l);VM.s[k]=v;vmNext()}})))}
 function vmNext(pre){if(VM.s.purpose==="self"&&VM.s.horizon==null)VM.s.horizon=10;
 const k=VMORDER.find(k=>VM.s[k]==null);return k?vmAsk(k,pre):vmAnalyze(pre)}
@@ -586,10 +589,11 @@ const s=VM.s,L=VM.lead,now=Date.now(),d=new Date(now),day=""+d.getFullYear()+Str
 const data={name:L.name,phone:L.phone,consent:true,createdAt:now,areas:(VM.top||[]).slice(0,3)};
 if(s.budget)data.budget=s.budget;if(s.purpose)data.purpose=s.purpose;if(VM.type||s.type)data.type=VM.type||s.type;if(s.horizon)data.horizon=s.horizon;if(s.zone)data.zone=s.zone;
 VM.busy=true;
-try{await FB.S.setDoc(FB.S.doc(db,"leads",L.phone+"_"+day),data);VM.busy=false;VM.saved=true;VM.step=VM.top?"done":"";
+const gen=VM.gen;
+try{await FB.S.setDoc(FB.S.doc(db,"leads",L.phone+"_"+day),data);VM.saved=true;if(gen!==VM.gen)return;VM.busy=false;VM.step=VM.top?"done":"";
  try{hist.push(now);localStorage.setItem("mvl",JSON.stringify(hist))}catch(x){}
  return vmBot(`Thank you, ${esc(L.name)}! 🙏 Our expert will call you on <b>${L.phone}</b> soon with options${VM.top?" in "+VM.top.slice(0,2).join(" and "):""}. For a faster reply you can also message us on WhatsApp.`,vmEnd())}
-catch(x){VM.busy=false;VM.step=VM.top?"done":"";console.error("Lead save failed",x.code,x.message);
+catch(x){console.error("Lead save failed",x.code,x.message);if(gen!==VM.gen)return;VM.busy=false;VM.step=VM.top?"done":"";
  return vmBot(x.code==="permission-denied"?"It looks like we already have a request from this number today, so our team will call you soon. If not, please message us on WhatsApp.":"Sorry, I couldn't send that. Please check your internet, or message us on WhatsApp.",vmEnd())}}
 
 function vmEnd(){const s=VM.s,msg="Hello MahaVruksha, Vruksha Mitra suggested: "+(VM.top||[]).join(", ")+". My budget: "+(s.budget?fmt(s.budget):"-")+", "+(VM.type||s.type||"")+", goal: "+(GOAL[s.purpose]||"-")+". Please share options.";
@@ -600,7 +604,7 @@ return[...(VM.saved?[]:[{l:"📩 Yes, call me back",a:vmLeadStart}]),{l:"📚 Co
 const VMTOP={Apartment:["gst","stamp","loan","rera","metro","tds"],Plot:["approvals","khata","stamp","loan","metro","tds"],Villa:["rera","khata","gst","stamp","loan","tds"],
 Farmland:["farm","approvals","stamp","tds"],Commercial:["gst","stamp","rera","loan","tds"]};
 const vmCurType=()=>VM.type||(VM.s.type!=="suggest"&&VM.s.type)||"";
-function vmTopicOpts(skip){const T=VMTOP[vmCurType()]||["stamp","gst","khata","loan","metro","rera","tds"];
+function vmTopicOpts(skip){const T=VMTOP[vmCurType()]||["approvals","khata","stamp","loan","gst","rera","metro","tds"];
 return[...T.filter(k=>k!==skip).map(k=>({l:KB_DEFAULT[k].t,a:()=>{vmClearOpts();vmUser(KB_DEFAULT[k].t);vmBot(kbAns(k),vmTopicOpts(k))}})),
 VM.step==="done"?{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");vmBot("Anything else I can help with?",vmEnd())}}
 :{l:"🌳 Suggest areas for my budget",a:()=>{vmClearOpts();vmUser("Suggest areas for my budget");vmNext()}}]}
@@ -610,11 +614,13 @@ function vmRedo(k,l){vmClearOpts();vmUser(l);VM.s[k]=null;if(k==="zone")VM.s.are
 
 const VM_HELLO="Namaste 🙏 I'm <b>Vruksha Mitra</b>, MahaVruksha's property guide. Answer a few quick questions and I'll suggest the best growth areas in Bengaluru for your budget.";
 async function vmOpen(topic){$("#vm").hidden=false;vmFab();
-if(topic&&KB_DEFAULT[topic]){if(VM.busy)return;const first=!vmLog().children.length;if(first)await vmBot(VM_HELLO.replace(/ Answer a few.*$/," I can explain the costs and rules of buying property, and suggest the best growth areas for your budget."));
- vmClearOpts();vmUser(KB_DEFAULT[topic].t);await vmBot(kbAns(topic),vmTopicOpts(topic))}
+if(topic&&(KB_DEFAULT[topic]||topic==="more")){if(VM.busy)return;const first=!vmLog().children.length;if(first)await vmBot(VM_HELLO.replace(/ Answer a few.*$/," I can explain the costs and rules of buying property, and suggest the best growth areas for your budget."));
+ vmClearOpts();if(topic==="more"){vmUser("Know before you buy");await vmTopics(false)}else{vmUser(KB_DEFAULT[topic].t);await vmBot(kbAns(topic),vmTopicOpts(topic))}}
 else if(!vmLog().children.length)vmNext(VM_HELLO);
 if(matchMedia("(min-width:601px)").matches)setTimeout(()=>$("#vmt").focus(),50)}
-function vmClose(){$("#vm").hidden=true;vmFab()}
+// Closing ends the conversation: the next open starts fresh. (A call-back already sent is remembered, so it isn't asked twice.)
+function vmClose(){$("#vm").hidden=true;VM.gen=(VM.gen||0)+1;VM.busy=false;VM.s={};VM.step="";VM.opts=[];VM.top=null;VM.type=null;
+if(!VM.saved)VM.lead={};vmLog().innerHTML="";$("#vmt").value="";vmFab()}
 // Floating "Ask Vruksha Mitra" button: only when the one in the search box is scrolled out of view
 let vmHeroSeen=true;
 function vmFab(){$("#vmfab").classList.toggle("show",!vmHeroSeen&&$("#vm").hidden&&!$("#home").hidden)}
