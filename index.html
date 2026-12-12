@@ -92,6 +92,10 @@ footer a{color:#fff}
 .vm-hd{display:flex;align-items:center;gap:10px}
 .vm-av{width:40px;height:40px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
 .vm-nm{font:600 17px Georgia,serif;color:var(--navy);line-height:1.2}.vm-sub{font:12.5px/1.35 system-ui,sans-serif;color:var(--mut);margin-top:2px}
+.vmh .vm-hd{align-items:flex-start}
+.vm-tp{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.vm-tp button{border:1px solid var(--line);background:var(--soft);color:var(--g2);border-radius:12px;padding:2px 8px;font:500 11.5px system-ui,sans-serif;cursor:pointer;line-height:1.5}
+.vm-tp button:hover{border-color:var(--g);background:var(--g);color:#fff}
 @media(max-width:1250px){.vmbox{max-width:1000px;grid-template-columns:minmax(0,1fr);gap:12px}.vmh{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;flex-direction:row;align-items:center;justify-content:space-between}.vmh .btn{width:auto;flex:none}}
 @media(max-width:560px){.vmh{flex-direction:column;align-items:stretch}.vmh .btn{width:100%}}
 @media(max-width:800px){.row #go{grid-column:1/-1}}
@@ -131,7 +135,8 @@ footer a{color:#fff}
 <select id="type"></select><select id="bud"></select><select id="beds"><option value="0">Bedrooms</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
 <details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details>
 <button class="btn" id="go">Search</button></div></div>
-<div class="vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
+<div class="vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div>
+<div class="vm-tp" aria-label="Ask about"><button data-vmt="stamp">Stamp duty</button><button data-vmt="gst">GST</button><button data-vmt="rera">RERA</button><button data-vmt="khata">Khata</button><button data-vmt="approvals">Approvals</button><button data-vmt="loan">Home loans</button><button data-vmt="metro">Metro lines</button></div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
 <div class="partners"><div class="pt">Our Partner Developers</div><div class="mq"><div class="track" id="trk"></div></div></div>
 <div class="wrap"><div class="gban" id="gban" hidden></div><div class="cols"><div class="main"><div class="bar"><h2 id="count"></h2><select id="sort" style="width:auto"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
 <div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
@@ -597,13 +602,17 @@ Farmland:["farm","approvals","stamp","tds"],Commercial:["gst","stamp","rera","lo
 const vmCurType=()=>VM.type||(VM.s.type!=="suggest"&&VM.s.type)||"";
 function vmTopicOpts(skip){const T=VMTOP[vmCurType()]||["stamp","gst","khata","loan","metro","rera","tds"];
 return[...T.filter(k=>k!==skip).map(k=>({l:KB_DEFAULT[k].t,a:()=>{vmClearOpts();vmUser(KB_DEFAULT[k].t);vmBot(kbAns(k),vmTopicOpts(k))}})),
-{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");VM.step==="done"?vmBot("Anything else I can help with?",vmEnd()):vmNext()}}]}
+VM.step==="done"?{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");vmBot("Anything else I can help with?",vmEnd())}}
+:{l:"🌳 Suggest areas for my budget",a:()=>{vmClearOpts();vmUser("Suggest areas for my budget");vmNext()}}]}
 function vmTopics(echo){if(echo!==false){vmClearOpts();vmUser("Costs & rules")}const t=vmCurType();
 return vmBot(`📚 What would you like to know${t?" about buying "+(t==="Apartment"?"an apartment":t==="Farmland"?"farmland":"a "+t.toLowerCase()):" about buying property in Bengaluru"}?`,vmTopicOpts())}
 function vmRedo(k,l){vmClearOpts();vmUser(l);VM.s[k]=null;if(k==="zone")VM.s.area=null;VM.step="";vmNext()}
 
-function vmOpen(){$("#vm").hidden=false;vmFab();
-if(!vmLog().children.length)vmNext("Namaste 🙏 I'm <b>Vruksha Mitra</b>, MahaVruksha's property guide. Answer a few quick questions and I'll suggest the best growth areas in Bengaluru for your budget.");
+const VM_HELLO="Namaste 🙏 I'm <b>Vruksha Mitra</b>, MahaVruksha's property guide. Answer a few quick questions and I'll suggest the best growth areas in Bengaluru for your budget.";
+async function vmOpen(topic){$("#vm").hidden=false;vmFab();
+if(topic&&KB_DEFAULT[topic]){if(VM.busy)return;const first=!vmLog().children.length;if(first)await vmBot(VM_HELLO.replace(/ Answer a few.*$/," I can explain the costs and rules of buying property, and suggest the best growth areas for your budget."));
+ vmClearOpts();vmUser(KB_DEFAULT[topic].t);await vmBot(kbAns(topic),vmTopicOpts(topic))}
+else if(!vmLog().children.length)vmNext(VM_HELLO);
 if(matchMedia("(min-width:601px)").matches)setTimeout(()=>$("#vmt").focus(),50)}
 function vmClose(){$("#vm").hidden=true;vmFab()}
 // Floating "Ask Vruksha Mitra" button: only when the one in the search box is scrolled out of view
@@ -611,7 +620,8 @@ let vmHeroSeen=true;
 function vmFab(){$("#vmfab").classList.toggle("show",!vmHeroSeen&&$("#vm").hidden&&!$("#home").hidden)}
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{vmHeroSeen=es[0].isIntersecting;vmFab()}).observe($("#vmhero"));
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
-if(g("#vmgo")||g("#vmfab"))vmOpen();
+if(g("[data-vmt]"))vmOpen(g("[data-vmt]").dataset.vmt);
+else if(g("#vmgo")||g("#vmfab"))vmOpen();
 else if(g("#vmx"))vmClose();
 else if(g("#vmsend")){const v=$("#vmt").value;$("#vmt").value="";vmHandle(v)}
 else if(g("[data-vmo]")){const o=VM.opts[+g("[data-vmo]").dataset.vmo];if(o&&o.a&&!VM.busy)o.a()}
