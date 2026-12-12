@@ -53,11 +53,11 @@ nav a{font-family:system-ui,sans-serif;font-size:14px;color:var(--ink);text-deco
 input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .btn{background:var(--g);color:#fff;border:0;padding:11px 22px;border-radius:10px;cursor:pointer}.btn:hover{background:var(--g2)}
 .btn.o{background:none;color:var(--g);border:1px solid var(--g)}.btn.d{background:#a33;}
-.wrap{max-width:1180px;margin:auto;padding:26px 5vw}
+.wrap{max-width:1320px;margin:auto;padding:26px 4vw}
 .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .chip{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
 /* Home page: "Browse by developer" tiles that open each developer's page */
 .devs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .dt{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
@@ -87,7 +87,7 @@ footer{background:var(--g2);color:#e6f2fc;padding:28px 5vw;text-align:center;fon
 label{font:600 12px system-ui;color:var(--mut);display:block;margin-bottom:4px}
 .li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
 .note{background:var(--soft);border:1px solid var(--line);padding:10px 14px;border-radius:10px;font:13px system-ui;color:var(--mut);margin-bottom:14px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}.cols.nog{grid-template-columns:minmax(0,1fr)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;align-items:start}.cols.nog{grid-template-columns:minmax(0,1fr)}
 .side{position:sticky;top:96px;max-height:calc(100vh - 106px);overflow-y:auto;scrollbar-width:thin}
 .gp{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px;overflow:hidden}
 .gh{font:600 18px Georgia,serif;color:var(--g2)}.gs{font:13px system-ui,sans-serif;color:var(--mut);margin:4px 0 10px}
@@ -267,10 +267,10 @@ const q=normPlace(F.q).split(/[\s,]+/).filter(Boolean);if(q.length)a=a.filter(p=
 if(F.type)a=a.filter(p=>p.type===F.type);if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
 if(F.beds)a=a.filter(p=>(p.bedsMax||p.beds)>=F.beds);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>pmax(p)>=l&&p.price<=h)}
 a.sort((x,y)=>F.sort==="lo"?x.price-y.price:F.sort==="hi"?y.price-x.price:(y.t||0)-(x.t||0));return a}
-function render0(){const base=(demo?SAMPLE:props).filter(inTab),cities=[...new Set(base.map(p=>cityName(p.city)).filter(Boolean))];
+function render0(){const base=(demo?SAMPLE:props).filter(inTab),cities=[...new Set((demo?SAMPLE:props).map(p=>cityName(p.city)).filter(Boolean))].sort(); // chips list every city we have projects in, whichever tab is open
 $("#chips").innerHTML=[""].concat(cities).map(c=>`<span class="chip ${F.city===c?"on":""}" data-c="${esc(c)}">${c||"All cities"}</span>`).join("")+(gprops().length?`<span class="chip ${F.group?"on":""}" id="grpchip">🤝 Group deals</span>`:"");
 const home=VIEW==="home",a=home?homeList():list(),total=(demo?SAMPLE:props).length;
-$("#chips").hidden=home;$("#sort").hidden=home;$("#viewall").hidden=!home||total<=a.length;$("#viewall").textContent="View all "+total+" →";
+$("#sort").hidden=home;$("#viewall").hidden=!home||total<=a.length;$("#viewall").textContent="View all "+total+" →";
 $("#count").textContent=home?"Featured projects":F.dev==="~"?a.length+" propert"+(a.length==1?"y":"ies")+": our own & other projects":!F.dev&&isStageTab(F.listing)?a.length+" "+F.listing.toLowerCase()+" project"+(a.length==1?"":"s"):a.length+" propert"+(a.length==1?"y":"ies")+(F.dev?" by "+F.dev:F.listing==="All"?" available":F.listing==="Rent"?" for rent":" for sale");
 $("#devbar").hidden=!F.dev||home;$("#devbar").innerHTML=F.dev?`${F.dev==="~"?"Projects by MahaVruksha and other developers. Call us for current prices and a site visit.":`All <b>${esc(F.dev)}</b> projects we offer. Prices are starting prices published by the developer; GST, registration and other charges are extra. Call us for current offers and a site visit.`} · <a href="#properties">See all properties</a>`:"";$("#demo").hidden=!demo;
 $("#homex").innerHTML=home?`<div class="bar" style="margin-top:30px"><h2>Browse by developer</h2></div><div class="devs">${devTiles()}</div><div class="allbtn"><a class="btn" href="#properties">See all ${total} properties</a></div>`:"";
@@ -297,7 +297,7 @@ function render(){render0();renderGroups()}
 function renderGroups(){const gs=gprops(),ban=$("#gban");$("#side").hidden=!gs.length;document.querySelector(".cols").classList.toggle("nog",!gs.length);
 if(!gs.length){ban.hidden=true;$("#gtrk").innerHTML="";return}
 const item=(p,dup)=>{const L=members.filter(m=>m.campaignId===p.id).sort((a,b)=>b.createdAt-a.createdAt)[0];return `<div class="gi${dup?" dup":""}" data-gid="${esc(p.id)}"><b>${esc(p.title)}</b><div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · "+esc(p.dev):""}</div>${gProg(p)}${!demo&&L?`<div class="meta">${esc(L.label)} joined ${ago(L.createdAt)}</div>`:""}<button class="btn" data-join="${esc(p.id)}" style="padding:7px 14px;font-size:13px;width:100%;margin-top:6px">Join group deal</button></div>`};
-const sc=gs.length>=3;$("#gvt").classList.toggle("sc",sc);$("#gtrk").innerHTML=gs.map(p=>item(p,0)).join("")+(sc?gs.map(p=>item(p,1)).join(""):"");
+const sc=gs.length>=2;$("#gvt").classList.toggle("sc",sc);$("#gtrk").innerHTML=gs.map(p=>item(p,0)).join("")+(sc?gs.map(p=>item(p,1)).join(""):"");
 const best=[...gs].sort((a,b)=>((gcount(b.id)>=gmin(b))-(gcount(a.id)>=gmin(a)))||gcount(b.id)-gcount(a.id))[0],gc=gcount(best.id),gm=gmin(best);
 ban.hidden=false;ban.innerHTML=`<div>${gc>=gm?"🔥":"🤝"} <b>${esc(best.title)}</b>: ${gc>=gm?gc+" buyers are interested. Group of "+gm+" reached, we can now approach the builder to ask for a bulk deal.":gc+" of "+gm+" buyers have joined. "+(gm-gc)+" more needed before we approach the builder for a bulk deal."}</div><button class="btn" data-join="${esc(best.id)}">Join group deal</button>`}
 function joinView(id){const p=(demo?SAMPLE:props).find(x=>x.id===id);if(!p)return;
@@ -373,8 +373,8 @@ else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>
 else if(g("#go")){F.dev="";F.q=$("#q").value;F.type=$("#type").value;F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=+$("#beds").value;if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
 else if(g(".track span")){const h="#developer/"+devSlug(g(".track span").dataset.d);if(location.hash===h)showRes();else location.hash=h}
 else if(g("#devclr")){e.preventDefault();F.dev="";render()}
-else if(g("#grpchip")){F.group=!F.group;render()}
-else if(g(".chip")){F.city=g(".chip").dataset.c;render()}
+else if(g("#grpchip")){F.group=VIEW==="home"?true:!F.group;if(VIEW==="home")location.hash="#properties";else render()}
+else if(g(".chip")){F.city=g(".chip").dataset.c;if(VIEW==="home")location.hash="#properties";else render()}
 else if(g("[data-join]"))joinView(g("[data-join]").dataset.join);
 else if(g("#jx"))$("#dlg").close();
 else if(g("#jsub"))await submitJoin();
