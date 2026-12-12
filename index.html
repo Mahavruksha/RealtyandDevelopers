@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>MahaVruksha Realty and Developers</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0d3b73">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MahaVruksha Realty and Developers">
+<meta property="og:title" content="MahaVruksha Realty and Developers">
+<meta property="og:description" content="Your Trust, Our Commitment. Apartments, villas, plots and farmland for sale and rent in Bengaluru.">
+<meta property="og:image" content="https://www.mahavruksha.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="MahaVruksha Realty and Developers. Your Trust, Our Commitment. Apartments, villas, plots and farmland for sale and rent.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -19,7 +30,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 .hr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .rera{font:500 11.5px system-ui,sans-serif;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 9px;letter-spacing:.2px;text-align:right}.rera b{font-weight:700;user-select:all}
 @media(max-width:700px){header{flex-wrap:wrap;gap:8px}.hr{width:100%;align-items:stretch;flex-direction:column-reverse}.hr nav{text-align:right}.rera{font-size:10.5px;text-align:center;word-break:break-all}}
-.logo{display:inline-block;font-size:22px;color:var(--navy);letter-spacing:.3px;text-decoration:none;font-weight:600}.logo small{display:block;text-align:right;font:italic 400 12px Georgia,serif;letter-spacing:.8px;color:var(--mut);margin-top:1px}@media(max-width:700px){.logo small{font-size:10px}.logo{font-size:15px}nav a{margin-left:10px}}
+.logo{display:inline-flex;align-items:center;gap:12px;font-size:22px;color:var(--navy);letter-spacing:.3px;text-decoration:none;font-weight:600}.logo small{display:block;text-align:right;font:italic 400 12px Georgia,serif;letter-spacing:.8px;color:var(--mut);margin-top:1px}
+.lmk{width:56px;height:56px;flex:none;display:block}
+.lmk-d{display:none}:root[data-theme="dark"] .lmk-l{display:none}:root[data-theme="dark"] .lmk-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lmk-l{display:none}:root:not([data-theme="light"]) .lmk-d{display:block}}
+@media(max-width:700px){.logo small{font-size:10px}.logo{font-size:15px;gap:8px}.lmk{width:42px;height:42px}nav a{margin-left:10px}}
 nav a{font-family:system-ui,sans-serif;font-size:14px;color:var(--ink);text-decoration:none;margin-left:20px}
 .hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:48px 5vw 28px;text-align:center}
 .hero h1{font-size:clamp(28px,5vw,44px);color:var(--g2)}.hero p{color:var(--mut);margin:8px 0 24px}
@@ -133,7 +148,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#">MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></a><div class="hr"><div class="rera">K-RERA Agent Reg. No: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></div><nav><a href="#" id="navp">Properties</a><a href="#contact">Contact</a><a href="#admin" id="adm">Admin</a></nav></div></header>
+<header><a class="logo" href="#"><img class="lmk lmk-l" src="../assets/logo-mark.svg" alt="" width="56" height="56"><img class="lmk lmk-d" src="../assets/logo-mark-dark.svg" alt="" width="56" height="56"><span>MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></span></a><div class="hr"><div class="rera">K-RERA Agent Reg. No: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></div><nav><a href="#" id="navp">Properties</a><a href="#contact">Contact</a><a href="#admin" id="adm">Admin</a></nav></div></header>
 
 <section id="home">
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
