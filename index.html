@@ -39,6 +39,26 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 nav a{font-family:system-ui,sans-serif;font-size:14px;color:var(--ink);text-decoration:none;margin-left:20px}
 .hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:48px 5vw 28px;text-align:center}
 .hero h1{font-size:clamp(28px,5vw,44px);color:var(--g2)}.hero p{color:var(--mut);margin:8px 0 24px}
+/* Rotating banner at the top of the home page: listings with a deal first, then the ⭐ featured ones */
+.promo{position:relative;height:380px;overflow:hidden;background:#0d3b73;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.promo .ps{position:absolute;inset:0;display:grid;grid-template-columns:58% 42%;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;cursor:pointer;text-decoration:none;color:inherit}
+.promo .ps.on{opacity:1;visibility:visible}
+.promo .pim{background:#123c66 center/cover no-repeat;position:relative}.promo .pim i{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-style:normal}
+.promo .ptx{background:linear-gradient(135deg,#0d3b73,#164f8c);padding:34px 44px 52px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+.promo .pdv{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f0d49a;font-weight:600}
+.promo h2{font:600 clamp(22px,2.6vw,32px)/1.2 Georgia,serif;color:#fff;overflow-wrap:anywhere}
+.promo .pof{align-self:flex-start;background:#f2c14e;color:#3b2a00;font-weight:700;font-size:15px;padding:7px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.promo .pmt{color:#d6e4f3;font-size:14px}.promo .ppr{font-size:24px;font-weight:700}.promo .ppr small{font-size:13px;font-weight:400;color:#d6e4f3}
+.promo .pbg{display:flex;flex-wrap:wrap;gap:6px}.promo .pbg span{font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:2px 10px}
+.promo .pgo{align-self:flex-start;margin-top:4px;background:#fff;color:#0d3b73;border-radius:22px;padding:8px 18px;font-weight:600;font-size:14px}
+.promo .pa{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#0d3b73;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25);z-index:2}
+.promo .pa.l{left:18px}.promo .pa.r{right:18px}
+.promo .pdt{position:absolute;bottom:16px;right:0;width:42%;display:flex;justify-content:center;gap:7px;z-index:2}
+.promo .pdt button{width:9px;height:9px;padding:0;border:0;border-radius:5px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s}.promo .pdt button.on{width:24px;background:#fff}
+.hp .hero{padding-top:26px}.hp .hero h1,.hp .hero>p{display:none}
+@media(max-width:700px){.promo{height:400px}.promo .ps{grid-template-columns:1fr;grid-template-rows:170px 1fr}.promo .ptx{padding:14px 18px 16px;gap:5px;justify-content:flex-start}
+.promo h2{font-size:21px}.promo .pof{font-size:13px;padding:5px 10px}.promo .ppr{font-size:19px}.promo .pgo{display:none}.promo .pa{top:85px;width:36px;height:36px;font-size:18px}.promo .pa.l{left:10px}.promo .pa.r{right:10px}.promo .pdt{width:100%;bottom:auto;top:150px}.promo .pdt button{box-shadow:0 0 3px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){.promo .ps{transition:none}}
 .box{max-width:1000px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(47,128,200,.12);padding:14px;text-align:left}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tabs button{border:0;background:none;padding:8px 18px;border-radius:20px;cursor:pointer;color:var(--mut)}
@@ -161,6 +181,7 @@ footer a{color:#fff}
 <header><a class="logo" href="#"><img class="lmk lmk-l" src="./logo-mark.svg" alt="" width="56" height="56"><img class="lmk lmk-d" src="./logo-mark-dark.svg" alt="" width="56" height="56"><span>MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></span></a><div class="hr"><div class="rera">K-RERA Agent Reg. No: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></div><nav><a href="#properties" id="navp">Properties</a><a href="#contact">Contact</a><a href="#admin" id="adm">Admin</a></nav></div></header>
 
 <section id="home">
+<div class="promo" id="promo" hidden aria-roledescription="carousel" aria-label="Offers and featured projects"></div>
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
 <div class="hgrid"><div class="box sx"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button><button data-l="Pre-launch">Pre-launch</button><button data-l="New launch">New launch</button><button data-l="Ongoing">Ongoing</button><button data-l="Ready to move">Ready to move</button><button data-l="Upcoming">Upcoming</button></div>
 <div class="row"><div class="q"><input id="q" placeholder="City, locality or project" aria-label="Search city, locality or project"></div>
@@ -262,6 +283,31 @@ const devSlug=d=>d==="~"?"others":slug(d);
 const devLabel=d=>d==="~"?"Our own & other":d;
 // Home page shows the listings ticked "Show on home page" in Admin (newest first, up to 6); if none are ticked, the 6 newest
 function homeList(){const all=demo?SAMPLE:props,f=all.filter(p=>p.featured);return (f.length?f:all).slice().sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,FEAT)}
+// Top banner: listings with a deal (Admin > "Deal / offer") first, then ⭐ featured ones; newest first, up to 12. Changes every 5 seconds.
+const PROMO_MAX=12,PROMO_MS=5000;let promoKey="",promoI=0,promoT=0,promoHold=false;
+function promoList(){const all=(demo?SAMPLE:props).filter(p=>p.listing!=="Rent"),nw=(x,y)=>(y.t||0)-(x.t||0);
+return all.filter(p=>String(p.offer||"").trim()).sort(nw).concat(all.filter(p=>!String(p.offer||"").trim()&&p.featured).sort(nw)).slice(0,PROMO_MAX)}
+function renderPromo(){const el=$("#promo"),L=VIEW==="home"?promoList():[],key=JSON.stringify(L.map(p=>[p.id,p.title,p.offer,p.price,p.priceMax,p.img,p.stage,p.loc,p.beds,p.bedsMax,p.dev]));
+document.body.classList.toggle("hp",L.length>0);el.hidden=!L.length;if(key===promoKey)return;promoKey=key;if(promoI>=L.length)promoI=0;
+el.innerHTML=L.map((p,i)=>{const s=imgSrc(p),off=String(p.offer||"").trim(),cfg=[p.beds?fmtB(p)+" BHK":"",p.type].filter(Boolean).join(" ");
+return `<a class="ps${i===promoI?" on":""}" href="#" data-pid="${esc(p.id)}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${L.length}: ${esc(p.title)}"${i===promoI?"":' aria-hidden="true" tabindex="-1"'}>
+<div class="pim" style="${s?`background-image:url('${s}')`:""}">${s?"":`<i>${ICON[p.type]||"🏙️"}</i>`}</div>
+<div class="ptx">${p.dev?`<div class="pdv">${esc(p.dev)}</div>`:""}<h2>${esc(p.title)}</h2>${off?`<div class="pof">🎉 ${esc(off)}</div>`:""}
+<div class="pmt">${esc(cfg)}${cfg?" · ":""}📍 ${esc([p.loc,cityName(p.city)].filter(Boolean).join(", "))}</div>
+<div class="ppr">${p.price?`<small>From</small> ${esc(fmt(p.price))}<small>*</small>`:"Price on request"}</div>
+<div class="pbg">${p.stage?`<span>${esc(p.stage)}</span>`:""}${(p.approvals||[]).includes("RERA")?"<span>✓ RERA</span>":""}${p.group?"<span>🤝 Group deal</span>":""}</div>
+<span class="pgo">View project →</span></div></a>`}).join("")+
+(L.length>1?`<button class="pa l" data-pm="-1" aria-label="Previous">‹</button><button class="pa r" data-pm="1" aria-label="Next">›</button><div class="pdt">${L.map((_,i)=>`<button data-pg="${i}" class="${i===promoI?"on":""}" aria-label="Show slide ${i+1}"></button>`).join("")}</div>`:"");promoPlay()}
+function promoGo(i){const S=document.querySelectorAll("#promo .ps"),D=document.querySelectorAll("#promo .pdt button");if(!S.length)return;promoI=(i+S.length)%S.length;
+S.forEach((s,k)=>{const on=k===promoI;s.classList.toggle("on",on);on?(s.removeAttribute("aria-hidden"),s.removeAttribute("tabindex")):(s.setAttribute("aria-hidden","true"),s.setAttribute("tabindex","-1"))});D.forEach((d,k)=>d.classList.toggle("on",k===promoI))}
+function promoPlay(){clearInterval(promoT);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;promoT=setInterval(()=>{if(!promoHold&&!document.hidden&&!$("#promo").hidden)promoGo(promoI+1)},PROMO_MS)}
+(()=>{const el=$("#promo");let x0=null;
+el.addEventListener("click",e=>{const b=e.target.closest("[data-pm],[data-pg]");if(b){e.preventDefault();promoGo(b.dataset.pg!=null?+b.dataset.pg:promoI+ +b.dataset.pm);promoPlay();return}
+const s=e.target.closest("[data-pid]");if(s){e.preventDefault();openPage(s.dataset.pid)}});
+el.addEventListener("mouseenter",()=>promoHold=true);el.addEventListener("mouseleave",()=>promoHold=false);
+el.addEventListener("focusin",()=>promoHold=true);el.addEventListener("focusout",()=>promoHold=false);
+el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){promoGo(promoI+(dx<0?1:-1));promoPlay()}})})();
 function devTiles(){const all=demo?SAMPLE:props,G=new Map();all.forEach(p=>{const d=p.dev||"~";if(!G.has(d))G.set(d,[]);G.get(d).push(p)});
 return [...G.entries()].sort((a,b)=>(a[0]==="~")-(b[0]==="~")||b[1].length-a[1].length).map(([d,L])=>{const nw=L.slice().sort((x,y)=>(y.t||0)-(x.t||0)),pic=nw.find(p=>imgSrc(p)),B=L.filter(p=>p.listing!=="Rent"),min=B.length?fmt(Math.min(...B.map(p=>p.price))):fmt(Math.min(...L.map(p=>p.price)))+" /mo",locs=[...new Set(L.map(p=>p.loc).filter(Boolean))];
 return `<a class="dt" href="#developer/${devSlug(d)}"><div class="img" style="${pic?`background-image:url('${imgSrc(pic)}')`:""}">${pic?"":"🏙️"}</div><div class="cb"><h3>${esc(devLabel(d))}${d==="~"?" projects":""}</h3><div class="meta">${L.length} propert${L.length==1?"y":"ies"} · from ${min}</div><div class="meta">${esc(locs.slice(0,3).join(", "))}${locs.length>3?" and more":""}</div><div class="go">View projects →</div></div></a>`}).join("")}
@@ -296,7 +342,7 @@ const gprops=()=>(demo?SAMPLE:props).filter(p=>p.group);
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" days ago"};
 function gProg(p){const c=gcount(p.id),m=gmin(p),ok=c>=m;return `<div class="pg ${ok?"ok":""}"><i style="width:${Math.min(100,Math.round(c/m*100))}%"></i></div><div class="meta">${ok?"✅ Group formed! ":""}${c} of ${m} buyers joined${ok?"":" · "+(m-c)+" more needed"}</div>`}
 function gBox(p){return `<div class="gbox"><b>🤝 Group deal</b>${gProg(p)}<div class="meta">Join other buyers of this project and let MahaVruksha ask the builder for a bulk deal. Discounts are not guaranteed.</div><button class="btn" data-join="${esc(p.id)}" style="margin-top:8px">Join group deal</button></div>`}
-function render(){render0();renderGroups()}
+function render(){render0();renderGroups();renderPromo()}
 function renderGroups(){const gs=gprops(),ban=$("#gban");$("#side").hidden=!gs.length;document.querySelector(".cols").classList.toggle("nog",!gs.length);
 if(!gs.length){ban.hidden=true;$("#gtrk").innerHTML="";return}
 const item=(p,dup)=>{const L=members.filter(m=>m.campaignId===p.id).sort((a,b)=>b.createdAt-a.createdAt)[0];return `<div class="gi${dup?" dup":""}" data-gid="${esc(p.id)}"><b>${esc(p.title)}</b><div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · "+esc(p.dev):""}</div>${gProg(p)}${!demo&&L?`<div class="meta">${esc(L.label)} joined ${ago(L.createdAt)}</div>`:""}<button class="btn" data-join="${esc(p.id)}" style="padding:7px 14px;font-size:13px;width:100%;margin-top:6px">Join group deal</button></div>`};
@@ -374,6 +420,7 @@ b.innerHTML=`<div class="note">Signed in as ${esc(user.email)}. Saved properties
 <div class="w"><label class="ck" style="white-space:normal"><input type="checkbox" id="gr"> <span>Enable group deal for this project (visitors can join a buying group)</span></label></div>
 <div><label>Group size needed (default 3)</label><input id="gm" type="number" min="2" value="3"></div>
 <div class="w"><label class="ck" style="white-space:normal"><input type="checkbox" id="ft"> <span>⭐ Show on the home page (featured). The home page shows the ${FEAT} newest featured listings; every listing is always on the Properties page and its developer's page.</span></label></div>
+<div class="w"><label for="off">🎉 Deal / offer for the top banner (optional)</label><input id="off" maxlength="70" placeholder="e.g. Pay 20% now, rest on possession · Pay 10%, no EMI till registration"><div class="meta">The banner at the top of the home page rotates through listings with a deal first, then the ⭐ featured ones. The deal also shows on the project page. Only enter offers the builder has confirmed; clear it when the offer ends.</div></div>
 <div class="w"><label>Description</label><textarea id="de" rows="3"></textarea></div>
 <div class="w"><label>Configurations for the project page (optional, one per line: Home type | Size | Price)</label><textarea id="cfg" rows="3" maxlength="1500" placeholder="2 BHK | 1,173 – 1,350 sq.ft | from ₹80 Lakh&#10;3 BHK | 1,600 – 1,866 sq.ft | from ₹1.05 Cr"></textarea><div class="meta">Leave empty to show the bedrooms, area and price above.</div></div>
 <div class="w"><label>Amenities for the project page (optional, one per line)</label><textarea id="amn" rows="3" maxlength="1500" placeholder="Clubhouse&#10;Swimming pool&#10;Gym"></textarea></div>
@@ -381,7 +428,7 @@ b.innerHTML=`<div class="note">Signed in as ${esc(user.email)}. Saved properties
 <div class="w"><label>Photo (auto-resized)</label><input id="ph" type="file" accept="image/*"><div class="meta" id="pn"></div></div>
 <div class="w"><label>Or photo file on the website (optional)</label><input id="phf" placeholder="e.g. marketing_sobha/sobha-ayana.jpg"><div class="meta">For photos uploaded to GitHub in a marketing folder (marketing or marketing_name). Leave empty to use the photo chosen above.</div></div>
 <div class="w"><button class="btn" id="sv">Save property</button> <button class="btn o" id="cl">Clear</button> <span class="meta" id="msg"></span></div></form>
-<h3 style="margin:26px 0 6px">Your properties (${props.length})</h3><div class="meta">⭐ = shown on the home page (${props.filter(p=>p.featured).length} ticked; the ${FEAT} newest are shown${props.some(p=>p.featured)?"":". None ticked yet, so the home page shows the "+FEAT+" newest listings"}).</div><div id="al">${props.map(p=>`<div class="li"><span>${p.featured?"⭐ ":""}${esc(p.title)} <span class="meta">· ${p.listing}${p.stage?" · "+p.stage:""} · ${fmtP(p)}${p.dev?" · "+esc(p.dev):""}</span></span><span><button class="btn o" data-e="${esc(p.id)}">Edit</button> <button class="btn d" data-x="${esc(p.id)}">Delete</button></span></div>`).join("")||'<div class="meta">Nothing added yet.</div>'}</div>
+<h3 style="margin:26px 0 6px">Your properties (${props.length})</h3><div class="meta">🎉 = has a deal in the top banner. ⭐ = shown on the home page (${props.filter(p=>p.featured).length} ticked; the ${FEAT} newest are shown${props.some(p=>p.featured)?"":". None ticked yet, so the home page shows the "+FEAT+" newest listings"}).</div><div id="al">${props.map(p=>`<div class="li"><span>${p.featured?"⭐ ":""}${String(p.offer||"").trim()?"🎉 ":""}${esc(p.title)} <span class="meta">· ${p.listing}${p.stage?" · "+p.stage:""} · ${fmtP(p)}${p.dev?" · "+esc(p.dev):""}</span></span><span><button class="btn o" data-e="${esc(p.id)}">Edit</button> <button class="btn d" data-x="${esc(p.id)}">Delete</button></span></div>`).join("")||'<div class="meta">Nothing added yet.</div>'}</div>
 <h3 style="margin:26px 0 6px">Import listings from a file</h3><div class="meta" style="margin-bottom:8px">For listings prepared as a .json file (for example <b>imports/nambiar-projects.json</b> in the website folder). Choose the file and its listings are saved straight away; a listing with the same id is replaced. Upload its photo folder (marketing_...) to GitHub too.</div><input type="file" id="impf" accept=".json,application/json" style="max-width:340px"> <span class="meta" id="impmsg"></span>
 <h3 style="margin:30px 0 6px">Group deals: interested buyers</h3><div class="meta" style="margin-bottom:8px">Contact details are visible only to you. Call each buyer, then click "Mark verified". Share details with a builder only after the buyer agrees, and never promise a discount until the builder confirms it in writing.</div>${groupAdminHtml()}${pagesAdminHtml()}${leadsAdminHtml()}${aiAdminHtml()}${kbAdminHtml()}`}
 let curImg="";
@@ -415,10 +462,10 @@ const badPh=v("mph").split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!isSitePhoto(x
 const id=v("id")||"p"+Date.now(),old=props.find(p=>p.id===id);
 // The project page link keeps its first name, so links already shared on WhatsApp keep working after a rename
 let pslug=old&&window.MVP?MVP.pslug(old):window.MVP?MVP.slug(v("t")):"";if(!old&&pslug){const used=new Set(props.map(p=>MVP.pslug(p)));let s=pslug,n=2;while(used.has(s))s=pslug+"-"+n++;pslug=s}
-const d={id,title:v("t"),listing:v("l"),type:v("ty"),city:cityName(v("c")),loc:v("lo"),price:+v("pr"),priceMax:+v("prx")||0,area:+v("ar")||0,areaMax:+v("arx")||0,beds:+v("bd")||0,bedsMax:+v("bdx")||0,approvals:[...document.querySelectorAll("#apprA input:checked")].map(x=>x.value),group:$("#gr").checked,groupMin:+v("gm")||3,featured:$("#ft").checked,stage:v("stg"),dev:v("dv"),desc:v("de"),img:curImg||(isSitePhoto(v("phf").trim())?v("phf").trim():"")||old?.img||"",t:old?.t||Date.now(),configs:v("cfg").trim(),amenities:v("amn").trim(),photos:v("mph").trim()};if(pslug)d.slug=pslug;
+const d={id,title:v("t"),listing:v("l"),type:v("ty"),city:cityName(v("c")),loc:v("lo"),price:+v("pr"),priceMax:+v("prx")||0,area:+v("ar")||0,areaMax:+v("arx")||0,beds:+v("bd")||0,bedsMax:+v("bdx")||0,approvals:[...document.querySelectorAll("#apprA input:checked")].map(x=>x.value),group:$("#gr").checked,groupMin:+v("gm")||3,featured:$("#ft").checked,offer:v("off").trim(),stage:v("stg"),dev:v("dv"),desc:v("de"),img:curImg||(isSitePhoto(v("phf").trim())?v("phf").trim():"")||old?.img||"",t:old?.t||Date.now(),configs:v("cfg").trim(),amenities:v("amn").trim(),photos:v("mph").trim()};if(pslug)d.slug=pslug;
 try{$("#msg").textContent="Saving...";await FB.S.setDoc(FB.S.doc(db,"properties",id),d);curImg="";adminView();$("#msg").textContent="Saved ✓"}catch(x){$("#msg").textContent=x.code==="permission-denied"?"Not allowed. Log in with the admin account.":"Could not save: "+(x.message||x.code)}}
 else if(g("[data-e]")){const p=props.find(x=>x.id===t.dataset.e);const set=(i,v)=>$("#"+i).value=v;
-set("id",p.id);set("t",p.title);set("l",p.listing);set("ty",p.type);set("c",p.city);set("lo",p.loc);set("pr",p.price);set("prx",p.priceMax||"");set("ar",p.area);set("arx",p.areaMax||"");set("bd",p.beds);set("bdx",p.bedsMax||"");document.querySelectorAll("#apprA input").forEach(c=>c.checked=(p.approvals||[]).includes(c.value));ddLabel($("#apprA"));set("dv",p.dev||"");set("de",p.desc);$("#gr").checked=!!p.group;set("gm",p.groupMin||3);$("#ft").checked=!!p.featured;set("stg",p.stage||"");set("phf",isSitePhoto(p.img)?p.img:"");const ex=k=>window.MVP?MVP.extra(p,k):p[k]||"";set("cfg",ex("configs"));set("amn",ex("amenities"));set("mph",ex("photos"));priceLabels();curImg="";scrollTo(0,0)}
+set("id",p.id);set("t",p.title);set("l",p.listing);set("ty",p.type);set("c",p.city);set("lo",p.loc);set("pr",p.price);set("prx",p.priceMax||"");set("ar",p.area);set("arx",p.areaMax||"");set("bd",p.beds);set("bdx",p.bedsMax||"");document.querySelectorAll("#apprA input").forEach(c=>c.checked=(p.approvals||[]).includes(c.value));ddLabel($("#apprA"));set("dv",p.dev||"");set("de",p.desc);$("#gr").checked=!!p.group;set("gm",p.groupMin||3);$("#ft").checked=!!p.featured;set("off",p.offer||"");set("stg",p.stage||"");set("phf",isSitePhoto(p.img)?p.img:"");const ex=k=>window.MVP?MVP.extra(p,k):p[k]||"";set("cfg",ex("configs"));set("amn",ex("amenities"));set("mph",ex("photos"));priceLabels();curImg="";scrollTo(0,0)}
 else if(g("[data-x]")){if(t.dataset.x&&t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Confirm?";return}try{await FB.S.deleteDoc(FB.S.doc(db,"properties",t.dataset.x));for(const m of members.filter(m=>m.campaignId===t.dataset.x))await FB.S.deleteDoc(FB.S.doc(db,"members",m.id));for(const i of ints.filter(i=>i.campaignId===t.dataset.x))await FB.S.deleteDoc(FB.S.doc(db,"interests",i.id))}catch(x){alert("Could not delete. Log in with the admin account.")}}
 else if(g("[data-ri]")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Confirm?";return}const id=t.dataset.ri;try{await FB.S.deleteDoc(FB.S.doc(db,"interests",id));await FB.S.deleteDoc(FB.S.doc(db,"members",id))}catch(x){alert("Could not remove.")}}
 else if(g("[data-vf]")){const i=ints.find(x=>x.id===t.dataset.vf);if(i)try{await FB.S.updateDoc(FB.S.doc(db,"interests",i.id),{verified:!i.verified})}catch(x){alert("Could not update.")}}
@@ -435,7 +482,7 @@ else if(g("[data-lr]")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.text
 else if(g("#leadcsv")){const q=v=>{let z=String(v??"");if(/^[=+\-@]/.test(z))z="'"+z;return '"'+z.replace(/"/g,'""')+'"'};const csv=["Date,Name,Phone,Budget,Goal,Type,Hold (years),Area wanted,Suggested areas,Contacted"].concat([...leads].sort((a,b)=>b.createdAt-a.createdAt).map(l=>[new Date(l.createdAt).toISOString().slice(0,10),l.name,l.phone,l.budget||"",LGOAL[l.purpose]||l.purpose||"",l.type||"",l.horizon||"",l.zone||"",(l.areas||[]).join("; "),l.contacted?"Yes":"No"].map(q).join(","))).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="vruksha-mitra-leads.csv";a.click()}
 });
 // Admin: save listings from a .json file (an array of listings with the same fields as the form)
-const IMP_KEYS=["id","t","slug","title","dev","listing","stage","type","city","loc","price","priceMax","area","areaMax","beds","bedsMax","approvals","group","groupMin","featured","img","photos","desc","configs","amenities"];
+const IMP_KEYS=["id","t","slug","title","dev","listing","stage","type","city","loc","price","priceMax","area","areaMax","beds","bedsMax","approvals","group","groupMin","featured","offer","img","photos","desc","configs","amenities"];
 async function importListings(file){const m=$("#impmsg");if(!db||!user){m.textContent="Please log in first.";return}
 let L;try{L=JSON.parse(await file.text())}catch(x){m.textContent="This file is not a valid listings file.";return}
 if(!Array.isArray(L)||!L.length){m.textContent="No listings found in this file.";return}

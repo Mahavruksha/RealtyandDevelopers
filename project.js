@@ -52,9 +52,11 @@ const amenities=p=>[...new Set(lines(extra(p,"amenities")).flatMap(l=>l.includes
 const photos=p=>[...new Set([p.img,...lines(extra(p,"photos")).map(x=>x.trim())].filter(x=>isData(x)||isSitePhoto(x)))].slice(0,12);
 const devName=p=>p.dev||"";
 const ogTitle=p=>p.title+" · "+priceFrom(p);
-function ogDesc(p){return [[bhk(p),typeLabel(p)].filter(Boolean).join(" "),size(p),place(p)].filter(Boolean).join(" · ")+"."+(devName(p)?" By "+devName(p)+".":"")+" Call or WhatsApp MahaVruksha Realty and Developers: "+PHONE_TXT+"."}
+// Deal entered in Admin (e.g. "Pay 20% now, rest on possession"); also shown in the home page's top banner
+const offer=p=>String(p.offer||"").trim().slice(0,70);
+function ogDesc(p){return (offer(p)?"🎉 "+offer(p)+". ":"")+[[bhk(p),typeLabel(p)].filter(Boolean).join(" "),size(p),place(p)].filter(Boolean).join(" · ")+"."+(devName(p)?" By "+devName(p)+".":"")+" Call or WhatsApp MahaVruksha Realty and Developers: "+PHONE_TXT+"."}
 // Changes to these fields change the page file or its preview picture (used to tell the admin a page needs uploading again)
-function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""]);
+function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""])+(offer(p)?"|"+offer(p):"");
 let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 const waText=p=>"Hello MahaVruksha, I am interested in "+p.title+" ("+place(p)+"). Please share the price list, floor plans and site-visit details.\n"+pageUrl(p);
 const waLink=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
@@ -77,7 +79,7 @@ return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">
 ${ph.length>1?`<div class="thumbs">${ph.map((s,i)=>`<button type="button" class="th${i?"":" on"}" data-src="${esc(photoSrc(s))}" aria-label="Photo ${i+1}"><img src="${esc(photoSrc(s))}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
 <div class="ptop">${devName(p)?`<div class="dev sans">${esc(devName(p))}</div>`:""}<h1>${esc(p.title)}</h1>
 <div class="loc sans">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">View on map</a></div>
-<div class="pr">${esc(priceFrom(p))}</div>${pmax(p)>num(p.price)?`<div class="sans mut">${esc(priceRange(p))}</div>`:""}
+<div class="pr">${esc(priceFrom(p))}</div>${pmax(p)>num(p.price)?`<div class="sans mut">${esc(priceRange(p))}</div>`:""}${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}</div>`:""}
 <div class="badges sans">${p.listing?`<span>${isRent(p)?"For rent":"For sale"}</span>`:""}${p.type?`<span>${esc(p.type)}</span>`:""}${appr.map(a=>`<span class="ok">✓ ${esc(a)} approved</span>`).join("")}</div>
 ${stageNote(p)?`<div class="note sans">${esc(stageNote(p))}</div>`:""}</div>
 <div class="facts sans">${facts.map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join("")}</div>
@@ -87,7 +89,7 @@ ${am.length?`<section><h2>Amenities &amp; highlights</h2><ul class="am sans">${a
 ${d?`<section><h2>About ${esc(p.title)}</h2>${d.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join("")}</section>`:""}
 ${rera?`<section class="sans small mut">Project K-RERA: <b>${esc(rera)}</b></section>`:""}
 </div>
-<aside class="pside"><div class="enq" id="enquire"><div class="pr">${esc(priceFrom(p))}</div><div class="sans mut small">${esc(p.title)}, ${esc(p.loc||p.city||"")}</div>
+<aside class="pside"><div class="enq" id="enquire"><div class="pr">${esc(priceFrom(p))}</div>${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}</div>`:""}<div class="sans mut small">${esc(p.title)}, ${esc(p.loc||p.city||"")}</div>
 <a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp enquiry</a><a class="btn o" href="tel:+${PHONE}">📞 Call ${PHONE_TXT}</a>
 <form id="eqf" class="sans" onsubmit="return false"><b>Get the price list &amp; floor plans</b>
 <input id="eqn" placeholder="Your name" maxlength="60" autocomplete="name">
