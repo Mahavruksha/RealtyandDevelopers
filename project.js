@@ -59,7 +59,11 @@ let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16
 const waText=p=>"Hello MahaVruksha, I am interested in "+p.title+" ("+place(p)+"). Please share the price list, floor plans and site-visit details.\n"+pageUrl(p);
 const waLink=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
 const mapLink=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([p.title,p.loc,p.city].filter(Boolean).join(", "));
-const stageNote=p=>p.stage==="Upcoming"?"🕒 Upcoming project: not open for booking yet. Call us to register your interest.":p.stage==="Pre-launch"?"🚀 Pre-launch project: early-bird prices before the official launch.":"";
+// Project stages (same list as STAGES in index.html): badge colour and the note under the price
+const STAGE={"Pre-launch":["","#6b3fa0","🚀 Pre-launch project: early-bird prices before the official launch."],"New launch":["nl","#b8860b","✨ New launch: just opened for booking, with the widest choice of homes."],
+"Ongoing":["og","#1f64a3","🏗️ Ongoing project: under construction and open for booking."],"Ready to move":["rm","#2e9b64","🔑 Ready to move: construction is complete. Call us to see the homes."],
+"Upcoming":["up","#c2571a","🕒 Upcoming project: not open for booking yet. Call us to register your interest."]};
+const stageNote=p=>(STAGE[p.stage]||[])[2]||"";
 
 // ---------- The page content (the part between the site header and footer) ----------
 function body(p){
@@ -69,7 +73,7 @@ const facts=[["Price",priceRange(p)],["Configuration",bhk(p)?bhk(p)+" "+(p.type|
 const opt=cf.map(r=>r[0]).filter(Boolean);
 return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">Properties</a>${devName(p)?` › <a href="/#developer/${esc(slug(devName(p)))}">${esc(devName(p))}</a>`:""} › <span>${esc(p.title)}</span></nav>
 <div class="pgrid"><div class="pmain">
-<div class="gal">${ph.length?`<img id="gmain" src="${esc(photoSrc(ph[0]))}" alt="${esc(p.title)}">`:`<div class="noimg">🏙️</div>`}${p.stage?`<span class="stg${p.stage==="Upcoming"?" up":""}">${esc(p.stage)}</span>`:""}</div>
+<div class="gal">${ph.length?`<img id="gmain" src="${esc(photoSrc(ph[0]))}" alt="${esc(p.title)}">`:`<div class="noimg">🏙️</div>`}${STAGE[p.stage]?`<span class="stg ${STAGE[p.stage][0]}">${esc(p.stage)}</span>`:""}</div>
 ${ph.length>1?`<div class="thumbs">${ph.map((s,i)=>`<button type="button" class="th${i?"":" on"}" data-src="${esc(photoSrc(s))}" aria-label="Photo ${i+1}"><img src="${esc(photoSrc(s))}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
 <div class="ptop">${devName(p)?`<div class="dev sans">${esc(devName(p))}</div>`:""}<h1>${esc(p.title)}</h1>
 <div class="loc sans">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">View on map</a></div>
@@ -158,7 +162,7 @@ g=c.createLinearGradient(0,0,0,120);g.addColorStop(0,"rgba(8,28,54,.55)");g.addC
 // brand pill, top left
 try{const lg=await loadImg("/logo-mark.svg");c.fillStyle="rgba(255,255,255,.94)";rr(c,28,24,330,64,32);c.fill();c.drawImage(lg,38,28,56,56)}catch(x){c.fillStyle="rgba(255,255,255,.94)";rr(c,28,24,330,64,32);c.fill()}
 c.fillStyle="#0d3b73";c.font="600 24px Georgia, serif";c.textBaseline="middle";c.fillText("MahaVruksha",100,48);c.font="italic 15px Georgia, serif";c.fillStyle="#62758a";c.fillText("Realty and Developers",101,72);
-if(p.stage){c.font="600 22px system-ui, sans-serif";const t=p.stage.toUpperCase(),w=c.measureText(t).width+36;c.fillStyle=p.stage==="Upcoming"?"#c2571a":"#6b3fa0";rr(c,W-28-w,30,w,44,22);c.fill();c.fillStyle="#fff";c.fillText(t,W-28-w+18,53)}
+if(STAGE[p.stage]){c.font="600 22px system-ui, sans-serif";const t=p.stage.toUpperCase(),w=c.measureText(t).width+36;c.fillStyle=STAGE[p.stage][1];rr(c,W-28-w,30,w,44,22);c.fill();c.fillStyle="#fff";c.fillText(t,W-28-w+18,53)}
 // text, bottom left
 const X=48,MAXW=W-96;let y=H-48;c.textBaseline="alphabetic";
 c.font="500 26px system-ui, sans-serif";c.fillStyle="rgba(255,255,255,.9)";const pl="📍 "+place(p);let pls=pl;while(pls.length>3&&c.measureText(pls).width>MAXW-360)pls=pls.slice(0,-2);if(pls!==pl)pls=pls.replace(/.$/,"…");c.fillText(pls,X,y);

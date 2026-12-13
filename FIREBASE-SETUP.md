@@ -99,6 +99,13 @@ Good to know:
 - A project's link stays the same when you rename it, so links already shared keep working.
 - In Admin, each project now has optional boxes for Configurations, Amenities and More photos, shown on its page.
 
+## Project stages and importing listings (added later)
+- Project stage in Admin can be: Pre-launch, New launch, Ongoing, Ready to move or Upcoming. Each has its own tab on the home page
+  and a coloured badge on the cards and project pages. "Not set" listings show only under Buy.
+- Admin > "Import listings from a file" saves many listings at once from a .json file (for example `imports/nambiar-projects.json`).
+  Upload the photo folder the file uses (for example `marketing_nambiar`) to GitHub as well.
+- Import first, then upload the project pages: a project page shows "no longer listed" while its listing is not in the database.
+
 ## Vruksha Mitra AI answers (free Gemini, added later)
 When this is on, customers can type any question (also in Kannada, Hindi, Tamil or Telugu) and Google's
 Gemini AI answers it using ONLY your Costs & rules answers, the area guide and your listings.
