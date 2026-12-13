@@ -44,7 +44,7 @@ nav a{font-family:system-ui,sans-serif;font-size:14px;color:var(--ink);text-deco
 .promo .ps{position:absolute;inset:0;display:grid;grid-template-columns:58% 42%;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;cursor:pointer;text-decoration:none;color:inherit}
 .promo .ps.on{opacity:1;visibility:visible}
 .promo .pim{background:#123c66 center/cover no-repeat;position:relative}.promo .pim i{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-style:normal}
-.promo .ptx{background:linear-gradient(135deg,#0d3b73,#164f8c);padding:34px 44px 52px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+.promo .ptx{background:linear-gradient(135deg,#0d3b73,#164f8c);padding:34px 84px 52px 44px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
 .promo .pdv{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f0d49a;font-weight:600}
 .promo h2{font:600 clamp(22px,2.6vw,32px)/1.2 Georgia,serif;color:#fff;overflow-wrap:anywhere}
 .promo .pof{align-self:flex-start;background:#f2c14e;color:#3b2a00;font-weight:700;font-size:15px;padding:7px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
@@ -55,10 +55,22 @@ nav a{font-family:system-ui,sans-serif;font-size:14px;color:var(--ink);text-deco
 .promo .pa.l{left:18px}.promo .pa.r{right:18px}
 .promo .pdt{position:absolute;bottom:16px;right:0;width:42%;display:flex;justify-content:center;gap:7px;z-index:2}
 .promo .pdt button{width:9px;height:9px;padding:0;border:0;border-radius:5px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s}.promo .pdt button.on{width:24px;background:#fff}
-.hp .hero{padding-top:26px}.hp .hero h1,.hp .hero>p{display:none}
+.hp .hero{padding-top:24px;padding-bottom:24px}.hp .hero h1,.hp .hero>p{display:none}
+/* Search box and Vruksha Mitra card: same height, search contents centred */
+.hgrid{align-items:stretch!important}.hgrid .sx{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:700px){header{position:static}.rera{font-size:9.5px;letter-spacing:0;word-break:normal;white-space:nowrap;padding:3px 6px}
+.hgrid .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-4px;margin-right:-4px;padding:0 4px}.hgrid .tabs::-webkit-scrollbar{display:none}.hgrid .tabs button{flex:none;padding:7px 14px}}
+@media(max-width:359px){.rera{white-space:normal;word-break:break-all}}
 @media(max-width:700px){.promo{height:400px}.promo .ps{grid-template-columns:1fr;grid-template-rows:170px 1fr}.promo .ptx{padding:14px 18px 16px;gap:5px;justify-content:flex-start}
 .promo h2{font-size:21px}.promo .pof{font-size:13px;padding:5px 10px}.promo .ppr{font-size:19px}.promo .pgo{display:none}.promo .pa{top:85px;width:36px;height:36px;font-size:18px}.promo .pa.l{left:10px}.promo .pa.r{right:10px}.promo .pdt{width:100%;bottom:auto;top:150px}.promo .pdt button{box-shadow:0 0 3px rgba(0,0,0,.5)}}
 @media(prefers-reduced-motion:reduce){.promo .ps{transition:none}}
+/* Placeholder while the first listings load, so the banner is there from the first moment */
+.psk{position:absolute;inset:0;display:grid;grid-template-columns:58% 42%}.psk>div:first-child{background:linear-gradient(100deg,#123c66 30%,#1b4b7d 50%,#123c66 70%) 0 0/300% 100%;animation:shim 1.4s linear infinite}
+.psk>div:last-child{padding:60px 44px;display:flex;flex-direction:column;gap:16px}.psk i{display:block;height:18px;border-radius:9px;background:rgba(255,255,255,.14)}.psk i:nth-child(1){width:30%}.psk i:nth-child(2){width:80%;height:30px}.psk i:nth-child(3){width:55%}
+@keyframes shim{to{background-position:-300% 0}}
+@media(max-width:700px){.psk{grid-template-columns:1fr;grid-template-rows:170px 1fr}.psk>div:last-child{padding:20px 18px}}
+.skc{height:290px;border-radius:14px;background:linear-gradient(100deg,var(--soft) 30%,var(--line) 50%,var(--soft) 70%) 0 0/300% 100%;animation:shim 1.4s linear infinite}
+@media(prefers-reduced-motion:reduce){.psk>div:first-child,.skc{animation:none}}
 .box{max-width:1000px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(47,128,200,.12);padding:14px;text-align:left}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tabs button{border:0;background:none;padding:8px 18px;border-radius:20px;cursor:pointer;color:var(--mut)}
@@ -177,11 +189,11 @@ footer a{color:#fff}
 @media(max-width:600px){#vm{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;height:100dvh;border-radius:0;border:0}.vm-in input{font-size:16px}#vmfab{right:12px;bottom:12px}}
 </style>
 </head>
-<body>
+<body class="hp">
 <header><a class="logo" href="#"><img class="lmk lmk-l" src="./logo-mark.svg" alt="" width="56" height="56"><img class="lmk lmk-d" src="./logo-mark-dark.svg" alt="" width="56" height="56"><span>MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></span></a><div class="hr"><div class="rera">K-RERA Agent Reg. No: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></div><nav><a href="#properties" id="navp">Properties</a><a href="#contact">Contact</a><a href="#admin" id="adm">Admin</a></nav></div></header>
 
 <section id="home">
-<div class="promo" id="promo" hidden aria-roledescription="carousel" aria-label="Offers and featured projects"></div>
+<div class="promo" id="promo" aria-roledescription="carousel" aria-label="Offers and featured projects"><div class="psk"><div></div><div><i></i><i></i><i></i></div></div></div>
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
 <div class="hgrid"><div class="box sx"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button><button data-l="Pre-launch">Pre-launch</button><button data-l="New launch">New launch</button><button data-l="Ongoing">Ongoing</button><button data-l="Ready to move">Ready to move</button><button data-l="Upcoming">Upcoming</button></div>
 <div class="row"><div class="q"><input id="q" placeholder="City, locality or project" aria-label="Search city, locality or project"></div>
@@ -251,6 +263,8 @@ const apprBoxes=()=>APPROVALS.map(a=>`<label class="ck"><input type="checkbox" v
 function ddLabel(d){if(!d)return;const n=d.querySelectorAll("input:checked").length;d.querySelector("summary").textContent=d.dataset.t+(n?" ("+n+")":"")}
 function priceLabels(){const l=$("#l");if(!l)return;const r=l.value==="Rent";$("#prl1").textContent=r?"Rent per month from (₹)":"Price from (₹)";$("#prl2").textContent=r?"Rent per month up to (₹), optional":"Price up to (₹), optional"}
 const fmt=p=>p>=1e7?"₹"+ +(p/1e7).toFixed(2)+" Cr":p>=1e5?"₹"+ +(p/1e5).toFixed(2)+" Lakh":"₹"+Number(p).toLocaleString("en-IN");
+// loading: the listings have not arrived yet. The page shows placeholders (and the last banner this visitor saw) instead of the sample listings.
+let loading=!!configured;setTimeout(()=>{if(loading){loading=false;render()}},8000);
 let props=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",type:"",bud:"",beds:0,q:"",sort:"new",city:"",dev:"",appr:[],group:false};
 const APPROVALS=["RERA","BDA","BMRDA","BBMP","BIAAPA","TUDA","DTCP"]; // add or remove approvals here
 const CR=1e7,BUY=[["","Budget"],["0-2500000","Under ₹25 Lakh"],["2500000-5000000","₹25–50 Lakh"],["5000000-10000000","₹50 Lakh–1 Cr"],["10000000-20000000","₹1–2 Cr"]];
@@ -287,7 +301,13 @@ function homeList(){const all=demo?SAMPLE:props,f=all.filter(p=>p.featured);retu
 const PROMO_MAX=12,PROMO_MS=5000;let promoKey="",promoI=0,promoT=0,promoHold=false;
 function promoList(){const all=(demo?SAMPLE:props).filter(p=>p.listing!=="Rent"),nw=(x,y)=>(y.t||0)-(x.t||0);
 return all.filter(p=>String(p.offer||"").trim()).sort(nw).concat(all.filter(p=>!String(p.offer||"").trim()&&p.featured).sort(nw)).slice(0,PROMO_MAX)}
-function renderPromo(){const el=$("#promo"),L=VIEW==="home"?promoList():[],key=JSON.stringify(L.map(p=>[p.id,p.title,p.offer,p.price,p.priceMax,p.img,p.stage,p.loc,p.beds,p.bedsMax,p.dev]));
+let promoCache=[];try{promoCache=JSON.parse(localStorage.getItem("mvPromo")||"[]");if(!Array.isArray(promoCache))promoCache=[]}catch(e){}
+const PROMO_KEEP=["id","slug","title","offer","price","priceMax","img","stage","loc","city","beds","bedsMax","dev","type","approvals","group"];
+function renderPromo(){const el=$("#promo");let L;
+if(loading){if(VIEW!=="home"){el.hidden=true;document.body.classList.remove("hp");return}
+if(!promoCache.length){el.hidden=false;document.body.classList.add("hp");return}L=promoCache}
+else{L=VIEW==="home"?promoList():[];if(VIEW==="home"&&!demo)try{localStorage.setItem("mvPromo",JSON.stringify(L.map(p=>{const o={};PROMO_KEEP.forEach(k=>{if(p[k]!=null)o[k]=p[k]});if(window.MVP)o.slug=MVP.pslug(p);if(!isSitePhoto(o.img))o.img="";return o})))}catch(e){}}
+const key=JSON.stringify(L.map(p=>[p.id,p.title,p.offer,p.price,p.priceMax,p.img,p.stage,p.loc,p.beds,p.bedsMax,p.dev]));
 document.body.classList.toggle("hp",L.length>0);el.hidden=!L.length;if(key===promoKey)return;promoKey=key;if(promoI>=L.length)promoI=0;
 el.innerHTML=L.map((p,i)=>{const s=imgSrc(p),off=String(p.offer||"").trim(),cfg=[p.beds?fmtB(p)+" BHK":"",p.type].filter(Boolean).join(" ");
 return `<a class="ps${i===promoI?" on":""}" href="#" data-pid="${esc(p.id)}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${L.length}: ${esc(p.title)}"${i===promoI?"":' aria-hidden="true" tabindex="-1"'}>
@@ -303,7 +323,7 @@ S.forEach((s,k)=>{const on=k===promoI;s.classList.toggle("on",on);on?(s.removeAt
 function promoPlay(){clearInterval(promoT);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;promoT=setInterval(()=>{if(!promoHold&&!document.hidden&&!$("#promo").hidden)promoGo(promoI+1)},PROMO_MS)}
 (()=>{const el=$("#promo");let x0=null;
 el.addEventListener("click",e=>{const b=e.target.closest("[data-pm],[data-pg]");if(b){e.preventDefault();promoGo(b.dataset.pg!=null?+b.dataset.pg:promoI+ +b.dataset.pm);promoPlay();return}
-const s=e.target.closest("[data-pid]");if(s){e.preventDefault();openPage(s.dataset.pid)}});
+const s=e.target.closest("[data-pid]");if(s){e.preventDefault();const c=promoCache.find(x=>x.id===s.dataset.pid);if(loading&&c&&/^[a-z0-9-]+$/.test(c.slug||""))location.href="projects/"+c.slug;else openPage(s.dataset.pid)}});
 el.addEventListener("mouseenter",()=>promoHold=true);el.addEventListener("mouseleave",()=>promoHold=false);
 el.addEventListener("focusin",()=>promoHold=true);el.addEventListener("focusout",()=>promoHold=false);
 el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
@@ -342,7 +362,8 @@ const gprops=()=>(demo?SAMPLE:props).filter(p=>p.group);
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" days ago"};
 function gProg(p){const c=gcount(p.id),m=gmin(p),ok=c>=m;return `<div class="pg ${ok?"ok":""}"><i style="width:${Math.min(100,Math.round(c/m*100))}%"></i></div><div class="meta">${ok?"✅ Group formed! ":""}${c} of ${m} buyers joined${ok?"":" · "+(m-c)+" more needed"}</div>`}
 function gBox(p){return `<div class="gbox"><b>🤝 Group deal</b>${gProg(p)}<div class="meta">Join other buyers of this project and let MahaVruksha ask the builder for a bulk deal. Discounts are not guaranteed.</div><button class="btn" data-join="${esc(p.id)}" style="margin-top:8px">Join group deal</button></div>`}
-function render(){render0();renderGroups();renderPromo()}
+function render(){render0();renderGroups();renderPromo();
+if(loading){$("#grid").innerHTML='<div class="skc"></div>'.repeat(VIEW==="home"?FEAT:9);$("#homex").innerHTML="";$("#chips").innerHTML="";$("#demo").hidden=true;$("#viewall").hidden=true;$("#gban").hidden=true;$("#side").hidden=true}}
 function renderGroups(){const gs=gprops(),ban=$("#gban");$("#side").hidden=!gs.length;document.querySelector(".cols").classList.toggle("nog",!gs.length);
 if(!gs.length){ban.hidden=true;$("#gtrk").innerHTML="";return}
 const item=(p,dup)=>{const L=members.filter(m=>m.campaignId===p.id).sort((a,b)=>b.createdAt-a.createdAt)[0];return `<div class="gi${dup?" dup":""}" data-gid="${esc(p.id)}"><b>${esc(p.title)}</b><div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · "+esc(p.dev):""}</div>${gProg(p)}${!demo&&L?`<div class="meta">${esc(L.label)} joined ${ago(L.createdAt)}</div>`:""}<button class="btn" data-join="${esc(p.id)}" style="padding:7px 14px;font-size:13px;width:100%;margin-top:6px">Join group deal</button></div>`};
@@ -528,7 +549,7 @@ goBuy();render();route();
 const B="https://www.gstatic.com/firebasejs/10.12.2/";
 const [A,S,U]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js"),import(B+"firebase-auth.js")]);
 const app=A.initializeApp(firebaseConfig);db=S.getFirestore(app);auth=U.getAuth(app);FB={S,U};
-S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>{const p=d.data();return{...p,city:cityName(p.city)}});demo=!props.length;render();tryJoin();if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
+S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>{const p=d.data();return{...p,city:cityName(p.city)}});demo=!props.length;loading=false;render();tryJoin();if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{if(loading){loading=false;render()}});
 S.onSnapshot(S.doc(db,"settings","advisor"),d=>{advisorKB=d.exists()?d.data():null;if(location.hash==="#admin"&&user&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.doc(db,"settings","ai"),d=>{aiOn=!!(d.exists()&&d.data().on===true);if(location.hash==="#admin"&&user&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.collection(db,"members"),s=>{members=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});
