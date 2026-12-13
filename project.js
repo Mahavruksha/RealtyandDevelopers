@@ -66,12 +66,56 @@ const STAGE={"Pre-launch":["","#6b3fa0","🚀 Pre-launch project: early-bird pri
 "Ongoing":["og","#1f64a3","🏗️ Ongoing project: under construction and open for booking."],"Ready to move":["rm","#2e9b64","🔑 Ready to move: construction is complete. Call us to see the homes."],
 "Upcoming":["up","#c2571a","🕒 Upcoming project: not open for booking yet. Call us to register your interest."]};
 const stageNote=p=>(STAGE[p.stage]||[])[2]||"";
+// Possession: saved in Admin as year-month ("2028-12"); Ready-to-move projects always show "Ready to move"
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const isPoss=s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s||"");
+const possLabel=p=>p.stage==="Ready to move"?"Ready to move":isPoss(p.possession)?MON[+p.possession.slice(5)-1]+" "+p.possession.slice(0,4):"";
+
+// ---------- Shortlist and recently viewed: kept in the visitor's browser only (no login, nothing sent to us) ----------
+const getIds=k=>{try{const a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a.filter(x=>typeof x==="string"&&/^[\w-]{1,40}$/.test(x)):[]}catch(e){return []}};
+const setIds=(k,a)=>{try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}};
+const favs=()=>getIds("mvFav");
+function toggleFav(id){const a=favs(),on=a.includes(id);setIds("mvFav",on?a.filter(x=>x!==id):[id,...a].slice(0,30));return !on}
+function addRecent(id){if(!/^[\w-]{1,40}$/.test(id||""))return;setIds("mvRecent",[id,...getIds("mvRecent").filter(x=>x!==id)].slice(0,12))}
+
+// ---------- EMI, stamp duty and registration estimate (project page) ----------
+// Karnataka rates, same as Vruksha Mitra's "Stamp duty" answer in index.html. CHECK THESE WHEN THE RULES CHANGE.
+// Stamp duty by property value: 2% up to ₹20 lakh, 3% up to ₹45 lakh, 5% above; plus cess (10% of the duty) and surcharge (2% of the duty).
+// Registration fee 2%. GST 5% on under-construction homes (1% for affordable homes); none on ready homes with OC or on plots.
+const KA_CITY=/^(bengaluru|mysuru|mangaluru|hubballi|dharwad|belagavi|kalaburagi|tumakuru|shivamogga|davanagere|ballari|udupi|hoskote|devanahalli|anekal|doddaballapur|chikkaballapur|nelamangala|ramanagara|kolar|bidadi)$/i;
+const RATE={duty:v=>v<=2e6?.02:v<=4.5e6?.03:.05,cess:.10,surcharge:.02,reg:.02,gst:.05,loan:8.5,down:20,years:20};
+const isKA=p=>KA_CITY.test(String(p.city||"").trim());
+const hasGst=p=>p.stage!=="Ready to move"&&!["Plot","Farmland"].includes(p.type);
+function calcHtml(p){return `<section class="calc sans" id="calc" data-ka="${isKA(p)?1:0}" data-gst="${hasGst(p)?1:0}"><h2>EMI${isKA(p)?" &amp; registration cost":""} calculator</h2>
+<div class="cg"><label>Property price (₹)<input id="cpr" type="number" min="0" step="100000" inputmode="numeric" value="${num(p.price)}"></label>
+<label>Down payment (%)<input id="cdp" type="number" min="0" max="100" step="5" inputmode="decimal" value="${RATE.down}"></label>
+<label>Interest rate (% a year)<input id="crt" type="number" min="1" max="20" step="0.05" inputmode="decimal" value="${RATE.loan}"></label>
+<label>Loan tenure (years)<input id="cyr" type="number" min="1" max="30" inputmode="numeric" value="${RATE.years}"></label></div>
+<div class="cout" id="cout"></div>
+<div class="mut small">An estimate to help you plan, not a quote. Banks set the final loan amount and rate${isKA(p)?"; stamp duty is charged on the higher of the price and the government guidance value":""}. We confirm the exact costs before you book.</div></section>`}
+function calcRun(){const s=document.getElementById("calc");if(!s)return;const g=id=>Math.max(0,+document.getElementById(id).value||0);
+const v=g("cpr"),dp=Math.min(100,g("cdp")),rt=g("crt"),yr=Math.min(30,g("cyr")),L=v*(1-dp/100),n=yr*12,r=rt/1200;
+const emi=!L||!n?0:r?L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):L/n,R=x=>"₹"+Math.round(x).toLocaleString("en-IN");
+const rows=[["Loan amount",v?fmt(L):"–"],["Monthly EMI",emi?R(emi):"–"],["Total interest over "+yr+" years",emi?fmt(emi*n-L):"–"]];
+let up=v*dp/100;const extra=[];
+if(s.dataset.ka==="1"&&v){const d=v*RATE.duty(v),duty=d*(1+RATE.cess+RATE.surcharge),reg=v*RATE.reg;up+=duty+reg;
+extra.push(["Stamp duty "+Math.round(RATE.duty(v)*100)+"% + cess + surcharge",fmt(duty)],["Registration fee 2%",fmt(reg)])}
+if(s.dataset.gst==="1"&&v)extra.push(["GST 5% if not included in the price (1% for affordable homes)",fmt(v*RATE.gst)]);
+document.getElementById("cout").innerHTML=`<div class="ce"><small>Monthly EMI</small><b>${emi?R(emi):"–"}</b></div><table>${rows.slice(0,1).concat(rows.slice(2),extra).map(x=>`<tr><td>${esc(x[0])}</td><td><b>${esc(x[1])}</b></td></tr>`).join("")}
+${v?`<tr class="tot"><td>Cash needed before the loan starts (down payment${s.dataset.ka==="1"?", duty and registration":""})</td><td><b>${esc(fmt(up))}</b></td></tr>`:""}</table>`}
+
+// ---------- Similar projects: same city, then nearby locality, similar budget and type ----------
+const words=s=>new Set(String(s||"").toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!/^(road|near|main|cross|layout|phase|nagar|bengaluru|north|south|east|west|greater|city|sector|off)$/.test(w)));
+function similar(p,all){const pl=words(p.loc),pr=num(p.price);
+return all.filter(x=>x.id!==p.id&&isRent(x)===isRent(p)&&x.city===p.city&&x.title).map(x=>{let s=0;words(x.loc).forEach(w=>{if(pl.has(w))s+=3});const xp=num(x.price);
+if(pr&&xp){const k=xp/pr;s+=k>.7&&k<1.4?2:k>.5&&k<2?1:0}if(x.type===p.type)s+=1;if(x.stage===p.stage)s+=.5;return [s,x]}).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1])}
+function simHtml(L){return `<h2>Similar projects</h2><div class="simg sans">${L.map(x=>{const ph=photoSrc(photos(x)[0]||"");return `<a class="sc" href="/projects/${esc(pslug(x))}"><div class="si"${ph?` style="background-image:url('${esc(ph)}')"`:""}>${ph?"":"🏙️"}</div><div class="sb"><b>${esc(x.title)}</b><span class="mut small">${esc(place(x))}</span><span class="spr">${esc(priceFrom(x))}</span>${possLabel(x)?`<span class="small mut">🔑 ${possLabel(x)==="Ready to move"?"Ready to move":"Possession "+esc(possLabel(x))}</span>`:""}</div></a>`}).join("")}</div>`}
 
 // ---------- The page content (the part between the site header and footer) ----------
 function body(p){
 const ph=photos(p),cf=configs(p),am=amenities(p),appr=(p.approvals||[]).filter(Boolean),d=String(p.desc||"").trim();
 const rera=(d.match(/K-RERA:\s*([^\n]+?)(?:\.\s|\.$|\n|$)/)||[])[1]||"";
-const facts=[["Price",priceRange(p)],["Configuration",bhk(p)?bhk(p)+" "+(p.type||""):p.type||""],["Size",size(p)],["Location",place(p)],["Developer",devName(p)],["Approvals",appr.join(", ")]].filter(f=>f[1]);
+const facts=[["Price",priceRange(p)],["Configuration",bhk(p)?bhk(p)+" "+(p.type||""):p.type||""],["Size",size(p)],["Possession",possLabel(p)],["Location",place(p)],["Developer",devName(p)],["Approvals",appr.join(", ")]].filter(f=>f[1]);
 const opt=cf.map(r=>r[0]).filter(Boolean);
 return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">Properties</a>${devName(p)?` › <a href="/#developer/${esc(slug(devName(p)))}">${esc(devName(p))}</a>`:""} › <span>${esc(p.title)}</span></nav>
 <div class="pgrid"><div class="pmain">
@@ -80,7 +124,7 @@ ${ph.length>1?`<div class="thumbs">${ph.map((s,i)=>`<button type="button" class=
 <div class="ptop">${devName(p)?`<div class="dev sans">${esc(devName(p))}</div>`:""}<h1>${esc(p.title)}</h1>
 <div class="loc sans">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">View on map</a></div>
 <div class="pr">${esc(priceFrom(p))}</div>${pmax(p)>num(p.price)?`<div class="sans mut">${esc(priceRange(p))}</div>`:""}${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}</div>`:""}
-<div class="badges sans">${p.listing?`<span>${isRent(p)?"For rent":"For sale"}</span>`:""}${p.type?`<span>${esc(p.type)}</span>`:""}${appr.map(a=>`<span class="ok">✓ ${esc(a)} approved</span>`).join("")}</div>
+<div class="badges sans">${p.listing?`<span>${isRent(p)?"For rent":"For sale"}</span>`:""}${p.type?`<span>${esc(p.type)}</span>`:""}${possLabel(p)&&p.stage!=="Ready to move"?`<span>🔑 Possession ${esc(possLabel(p))}</span>`:""}${appr.map(a=>`<span class="ok">✓ ${esc(a)} approved</span>`).join("")}</div>
 ${stageNote(p)?`<div class="note sans">${esc(stageNote(p))}</div>`:""}</div>
 <div class="facts sans">${facts.map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join("")}</div>
 <section><h2>Configurations &amp; prices</h2><div class="tw"><table class="sans"><tr><th>Home type</th><th>Size</th><th>Price</th></tr>${cf.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1]||"–")}</td><td>${esc(r[2]||"Call for price")}</td></tr>`).join("")}</table></div>
@@ -88,6 +132,8 @@ ${stageNote(p)?`<div class="note sans">${esc(stageNote(p))}</div>`:""}</div>
 ${am.length?`<section><h2>Amenities &amp; highlights</h2><ul class="am sans">${am.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></section>`:""}
 ${d?`<section><h2>About ${esc(p.title)}</h2>${d.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join("")}</section>`:""}
 ${rera?`<section class="sans small mut">Project K-RERA: <b>${esc(rera)}</b></section>`:""}
+${!isRent(p)&&num(p.price)?calcHtml(p):""}
+<section id="sim" hidden></section>
 </div>
 <aside class="pside"><div class="enq" id="enquire"><div class="pr">${esc(priceFrom(p))}</div>${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}</div>`:""}<div class="sans mut small">${esc(p.title)}, ${esc(p.loc||p.city||"")}</div>
 <a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp enquiry</a><a class="btn o" href="tel:+${PHONE}">📞 Call ${PHONE_TXT}</a>
@@ -98,6 +144,7 @@ ${opt.length>1?`<select id="eqc"><option value="">Interested in (optional)</opti
 <textarea id="eqm" rows="2" maxlength="300" placeholder="Your question (optional)"></textarea>
 <button class="btn" id="eqs" type="button">Send enquiry on WhatsApp</button><div class="mut small">Opens WhatsApp with your message to MahaVruksha. We don't store these details on the website.</div></form>
 <div class="sans small mut">Or email <a href="mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: "+p.title)}">${EMAIL}</a></div>
+<button class="btn o fav" id="fav" type="button" data-id="${esc(p.id)}" aria-pressed="false">♡ Save to shortlist</button><a class="sans small" id="favl" href="/#shortlist" hidden>View your shortlist &amp; compare →</a>
 <button class="btn o" id="shr" type="button">🔗 Share this project</button><div class="sans small mut" id="shm"></div></div>
 ${p.group?`<div class="gbox sans"><b>🤝 Group deal open</b><div class="small">Join other buyers of this project and let MahaVruksha ask the builder for a bulk deal. Discounts are not guaranteed.</div><a class="btn" href="/#join/${esc(p.id)}">Join group deal</a></div>`:""}
 </aside></div>
@@ -209,10 +256,16 @@ async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{
 
 // ---------- Running on a project page ----------
 function show(p){const m=document.getElementById("pg");m.dataset.id=p.id;m.innerHTML=body(p);
-document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p}
-let cur=null;
+document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p;addRecent(p.id);favUI();calcRun();loadSimilar(p)}
+let cur=null,allP=null;
+function favUI(){const b=document.getElementById("fav");if(!b)return;const on=favs().includes(b.dataset.id),n=favs().length;
+b.textContent=on?"❤️ Saved to shortlist":"♡ Save to shortlist";b.setAttribute("aria-pressed",on);b.classList.toggle("on",on);const l=document.getElementById("favl");if(l){l.hidden=!n;l.textContent="View your shortlist"+(n>1?" ("+n+") & compare":"")+" →"}}
+// Loads every listing once (in the background) to suggest similar projects
+async function loadSimilar(p){try{if(!allP)allP=await fetchAll();const L=similar(p,allP),s=document.getElementById("sim");if(s&&L.length&&cur&&cur.id===p.id){s.innerHTML=simHtml(L);s.hidden=false}}catch(x){console.warn("Similar projects not available",x)}}
 function gone(){document.getElementById("pg").innerHTML=`<div class="gone"><h1>This project is no longer listed</h1><p class="mut">It may be sold out or replaced by a newer phase. Call or WhatsApp us on <a href="tel:+${PHONE}">${PHONE_TXT}</a> for similar projects.</p><p><a class="btn" href="/#properties">See all properties</a></p></div>`;document.title="Project not found | MahaVruksha"}
-function wire(){document.addEventListener("click",async e=>{const t=e.target,th=t.closest(".th");
+function wire(){document.addEventListener("input",e=>{if(e.target.closest("#calc"))calcRun()});
+document.addEventListener("click",async e=>{const t=e.target,th=t.closest(".th");
+if(t.closest("#fav")){toggleFav(t.closest("#fav").dataset.id);favUI();return}
 if(th){const g=document.getElementById("gmain");if(g)g.src=th.dataset.src;document.querySelectorAll(".th").forEach(x=>x.classList.toggle("on",x===th))}
 else if(t.closest("#eqs")&&cur){const v=id=>(document.getElementById(id)?.value||"").trim(),n=v("eqn");
 const msg="Hello MahaVruksha, I am interested in "+cur.title+" ("+place(cur)+")."+(n?"\nName: "+n:"")+(v("eqc")?"\nInterested in: "+v("eqc"):"")+(v("eqv")?"\nSite visit: "+v("eqv"):"")+(v("eqm")?"\nQuestion: "+v("eqm"):"")+"\nPlease share the price list and floor plans.\n"+pageUrl(cur);
@@ -221,12 +274,12 @@ else if(t.closest("#shr")&&cur){const u=pageUrl(cur),txt=cur.title+" · "+priceF
 if(navigator.share){try{await navigator.share({title:cur.title,text:txt,url:u})}catch(x){}return}
 try{await navigator.clipboard.writeText(u);document.getElementById("shm").innerHTML='Link copied ✓ · <a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt+"\n"+u)+'">Share on WhatsApp</a>'}catch(x){window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+u),"_blank","noopener")}}})}
 async function runPage(){const m=document.getElementById("pg");if(!m)return;wire();
-if(window.MV_PROJECT)cur=window.MV_PROJECT;
+if(window.MV_PROJECT)cur=window.MV_PROJECT;if(m.dataset.id){addRecent(m.dataset.id);favUI();calcRun()}
 try{if(m.dataset.id){const p=await fetchOne(m.dataset.id);if(p===null)gone();else if(p)show(p)}
 else{const s=(location.pathname.match(/^\/projects\/([a-z0-9-]{1,80})(?:\.html)?\/?$/)||[])[1];if(!s)return;
-m.innerHTML='<div class="gone mut">Loading project…</div>';const all=await fetchAll(),p=all.find(x=>pslug(x)===s);if(p)show(p);else gone()}}
+m.innerHTML='<div class="gone mut">Loading project…</div>';const all=allP=await fetchAll(),p=all.find(x=>pslug(x)===s);if(p)show(p);else gone()}}
 catch(x){console.warn("Could not load the latest project details",x);if(!m.dataset.id)gone()}}
 
-window.MVP={slug,pslug,pageUrl,sig,pageHtml,previewBlob,buildAll,zip,fetchAll,priceFrom,extra,EXTRA,isSitePhoto};
+window.MVP={slug,pslug,pageUrl,sig,pageHtml,previewBlob,buildAll,zip,fetchAll,priceFrom,extra,EXTRA,isSitePhoto,possLabel,isPoss,favs,toggleFav,addRecent,recent:()=>getIds("mvRecent")};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runPage);else runPage();
 })();
