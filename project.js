@@ -1,0 +1,226 @@
+// =====================================================================================
+// MAHAVRUKSHA PROJECT PAGES: one page per listing at www.mahavruksha.com/projects/<name>
+// Used by: projects/<name>.html (the pages), 404.html (pages not uploaded yet) and index.html
+// (Admin > "Project pages": makes the pages and their WhatsApp preview pictures).
+// Each page loads the latest details from the database when it opens, so prices and text
+// stay current. The WhatsApp preview (picture, name, price) is fixed inside the page file,
+// so download the pages again from Admin after changing a project's name, price or photo.
+// =====================================================================================
+(function(){
+"use strict";
+const SITE="https://www.mahavruksha.com",PHONE="919980802017",PHONE_TXT="+91-9980802017",EMAIL="mahavruksha.contact@gmail.com";
+const AGENT_RERA="PRM/KA/RERA/1251/446/AG/261103/008090";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=x=>Number(x).toLocaleString("en-IN");
+const fmt=p=>p>=1e7?"₹"+ +(p/1e7).toFixed(2)+" Cr":p>=1e5?"₹"+ +(p/1e5).toFixed(2)+" Lakh":"₹"+Number(p).toLocaleString("en-IN");
+const num=v=>+v||0;
+const slug=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70)||"project";
+// The page name in the link. Saved with the listing (so renaming a project keeps old links working);
+// older listings use their title.
+const pslug=p=>/^[a-z0-9-]{1,80}$/.test(p.slug||"")?p.slug:slug(p.title);
+const pageUrl=p=>SITE+"/projects/"+pslug(p);
+const isSitePhoto=s=>/^marketing(_[a-z0-9]{1,30})?\/[\w-]{1,80}\.(jpe?g|png|webp)$/i.test(s||"");
+const isData=s=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s||"");
+const photoSrc=s=>isData(s)?s:isSitePhoto(s)?"/"+s:"";
+const lines=s=>Array.isArray(s)?s.map(String):String(s||"").split(/\r?\n/);
+
+// Extra details for projects listed before the Configurations / Amenities / More photos boxes were added
+// to Admin. When the admin saves the project in Admin, the saved text is used instead of this.
+const EXTRA={
+"p1796938895589":{configs:"1, 2, 3 & 4 BHK apartments | 1,063 – 2,415 sq.ft | from ₹1.65 Cr",amenities:"Clubhouse\nSwimming pools\nCricket ground\nSports courts\nWellness gardens"},
+"p1797097645986":{configs:"Residential plots | 1,200 – 2,540 sq.ft | from ₹96 Lakh",amenities:"Sports amenities\nCommercial spaces within the community\n388 plots on 26.14 acres"},
+"p1797097691451":{configs:"2, 3 & 4 BHK apartments | 1,240 – 2,846 sq.ft | from ₹1.8 Cr",amenities:"New York-themed township on about 33 acres\nSOBHA Madison Heights towers\nSOBHA Hamptons towers"},
+"p1797100063215":{configs:"2 BHK | from 1,173 sq.ft | \n3 BHK | up to 1,866 sq.ft | ",amenities:"20,300 sq.ft clubhouse\n7,800 sq.ft swimming pool\n69 amenities\n504 homes on 8.6 acres\nClose to NICE Road"},
+"p1797100064682":{configs:"3 BHK | from 1,770 sq.ft | \n4 BHK | up to 2,773 sq.ft | ",amenities:"22,500 sq.ft clubhouse\n5.5 acres of open space\nNext to Kogilu Lake\nAbout 20 km from the airport\n429 homes on 7.32 acres"},
+"p1797100566852":{configs:"1 BHK | 718 – 768 sq.ft | from ₹77.56 Lakh\n2 BHK | 1,293 – 1,494 sq.ft | \n2.5 BHK | 1,787 – 1,811 sq.ft | \n3 BHK | 2,014 – 2,023 sq.ft | \n3.5 BHK | 2,295 – 2,333 sq.ft | up to ₹2.38 Cr",
+ amenities:"Swimming pool\nGym\nYoga studio\nParty hall\nCo-working space\nConference room\nIndoor games\nGuest lounge\nBasketball court\nTennis court\nBadminton court\nKids' play area\nElders' seating area\nDesigner landscapes",
+ photos:"marketing_meda/meda-the-water-edge.jpg"}
+};
+const extra=(p,k)=>p[k]!=null?p[k]:(EXTRA[p.id]||{})[k]||"";
+
+const pmax=p=>num(p.priceMax)>num(p.price)?num(p.priceMax):num(p.price);
+const isRent=p=>p.listing==="Rent";
+const priceFrom=p=>!num(p.price)?"Price on request":isRent(p)?fmt(num(p.price))+" /month":"From "+fmt(num(p.price));
+const priceRange=p=>!num(p.price)?"Price on request":fmt(num(p.price))+(pmax(p)>num(p.price)?" – "+fmt(pmax(p)):"")+(isRent(p)?" /month":"");
+const bhk=p=>num(p.beds)?num(p.beds)+(num(p.bedsMax)>num(p.beds)?"–"+num(p.bedsMax):"")+" BHK":"";
+const size=p=>num(p.area)?N(num(p.area))+(num(p.areaMax)>num(p.area)?" – "+N(num(p.areaMax)):"")+" sq.ft":"";
+const typeLabel=p=>(p.type||"Property")+(p.type==="Plot"?"s":p.type==="Farmland"||p.type==="Commercial"?"":"s");
+const place=p=>[p.loc,p.city].filter(Boolean).join(", ");
+function configs(p){const L=lines(extra(p,"configs")).map(l=>l.split("|").map(x=>x.trim())).filter(r=>r[0]);
+if(L.length)return L;return [[(bhk(p)?bhk(p)+" ":"")+(p.type||""),size(p),num(p.price)?priceRange(p):""]]}
+const amenities=p=>[...new Set(lines(extra(p,"amenities")).flatMap(l=>l.includes(",")&&!/\d,\d/.test(l)?l.split(","):[l]).map(x=>x.trim()).filter(Boolean))].slice(0,40);
+const photos=p=>[...new Set([p.img,...lines(extra(p,"photos")).map(x=>x.trim())].filter(x=>isData(x)||isSitePhoto(x)))].slice(0,12);
+const devName=p=>p.dev||"";
+const ogTitle=p=>p.title+" · "+priceFrom(p);
+function ogDesc(p){return [[bhk(p),typeLabel(p)].filter(Boolean).join(" "),size(p),place(p)].filter(Boolean).join(" · ")+"."+(devName(p)?" By "+devName(p)+".":"")+" Call or WhatsApp MahaVruksha Realty and Developers: "+PHONE_TXT+"."}
+// Changes to these fields change the page file or its preview picture (used to tell the admin a page needs uploading again)
+function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""]);
+let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+const waText=p=>"Hello MahaVruksha, I am interested in "+p.title+" ("+place(p)+"). Please share the price list, floor plans and site-visit details.\n"+pageUrl(p);
+const waLink=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+const mapLink=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([p.title,p.loc,p.city].filter(Boolean).join(", "));
+const stageNote=p=>p.stage==="Upcoming"?"🕒 Upcoming project: not open for booking yet. Call us to register your interest.":p.stage==="Pre-launch"?"🚀 Pre-launch project: early-bird prices before the official launch.":"";
+
+// ---------- The page content (the part between the site header and footer) ----------
+function body(p){
+const ph=photos(p),cf=configs(p),am=amenities(p),appr=(p.approvals||[]).filter(Boolean),d=String(p.desc||"").trim();
+const rera=(d.match(/K-RERA:\s*([^\n]+?)(?:\.\s|\.$|\n|$)/)||[])[1]||"";
+const facts=[["Price",priceRange(p)],["Configuration",bhk(p)?bhk(p)+" "+(p.type||""):p.type||""],["Size",size(p)],["Location",place(p)],["Developer",devName(p)],["Approvals",appr.join(", ")]].filter(f=>f[1]);
+const opt=cf.map(r=>r[0]).filter(Boolean);
+return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">Properties</a>${devName(p)?` › <a href="/#developer/${esc(slug(devName(p)))}">${esc(devName(p))}</a>`:""} › <span>${esc(p.title)}</span></nav>
+<div class="pgrid"><div class="pmain">
+<div class="gal">${ph.length?`<img id="gmain" src="${esc(photoSrc(ph[0]))}" alt="${esc(p.title)}">`:`<div class="noimg">🏙️</div>`}${p.stage?`<span class="stg${p.stage==="Upcoming"?" up":""}">${esc(p.stage)}</span>`:""}</div>
+${ph.length>1?`<div class="thumbs">${ph.map((s,i)=>`<button type="button" class="th${i?"":" on"}" data-src="${esc(photoSrc(s))}" aria-label="Photo ${i+1}"><img src="${esc(photoSrc(s))}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
+<div class="ptop">${devName(p)?`<div class="dev sans">${esc(devName(p))}</div>`:""}<h1>${esc(p.title)}</h1>
+<div class="loc sans">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">View on map</a></div>
+<div class="pr">${esc(priceFrom(p))}</div>${pmax(p)>num(p.price)?`<div class="sans mut">${esc(priceRange(p))}</div>`:""}
+<div class="badges sans">${p.listing?`<span>${isRent(p)?"For rent":"For sale"}</span>`:""}${p.type?`<span>${esc(p.type)}</span>`:""}${appr.map(a=>`<span class="ok">✓ ${esc(a)} approved</span>`).join("")}</div>
+${stageNote(p)?`<div class="note sans">${esc(stageNote(p))}</div>`:""}</div>
+<div class="facts sans">${facts.map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join("")}</div>
+<section><h2>Configurations &amp; prices</h2><div class="tw"><table class="sans"><tr><th>Home type</th><th>Size</th><th>Price</th></tr>${cf.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1]||"–")}</td><td>${esc(r[2]||"Call for price")}</td></tr>`).join("")}</table></div>
+<div class="mut sans small">${isRent(p)?"Rent per month; deposit and maintenance as agreed with the owner.":"Prices are starting prices published by the developer and can change. GST, stamp duty, registration and other charges are extra unless stated."}</div></section>
+${am.length?`<section><h2>Amenities &amp; highlights</h2><ul class="am sans">${am.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></section>`:""}
+${d?`<section><h2>About ${esc(p.title)}</h2>${d.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join("")}</section>`:""}
+${rera?`<section class="sans small mut">Project K-RERA: <b>${esc(rera)}</b></section>`:""}
+</div>
+<aside class="pside"><div class="enq" id="enquire"><div class="pr">${esc(priceFrom(p))}</div><div class="sans mut small">${esc(p.title)}, ${esc(p.loc||p.city||"")}</div>
+<a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp enquiry</a><a class="btn o" href="tel:+${PHONE}">📞 Call ${PHONE_TXT}</a>
+<form id="eqf" class="sans" onsubmit="return false"><b>Get the price list &amp; floor plans</b>
+<input id="eqn" placeholder="Your name" maxlength="60" autocomplete="name">
+${opt.length>1?`<select id="eqc"><option value="">Interested in (optional)</option>${opt.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:""}
+<select id="eqv"><option value="">Site visit (optional)</option><option>This week</option><option>This weekend</option><option>Next week</option><option>Just information for now</option></select>
+<textarea id="eqm" rows="2" maxlength="300" placeholder="Your question (optional)"></textarea>
+<button class="btn" id="eqs" type="button">Send enquiry on WhatsApp</button><div class="mut small">Opens WhatsApp with your message to MahaVruksha. We don't store these details on the website.</div></form>
+<div class="sans small mut">Or email <a href="mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: "+p.title)}">${EMAIL}</a></div>
+<button class="btn o" id="shr" type="button">🔗 Share this project</button><div class="sans small mut" id="shm"></div></div>
+${p.group?`<div class="gbox sans"><b>🤝 Group deal open</b><div class="small">Join other buyers of this project and let MahaVruksha ask the builder for a bulk deal. Discounts are not guaranteed.</div><a class="btn" href="/#join/${esc(p.id)}">Join group deal</a></div>`:""}
+</aside></div>
+<div class="mbar sans"><a class="btn o" href="tel:+${PHONE}">📞 Call</a><a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`}
+
+// ---------- The whole page file (projects/<name>.html), with the WhatsApp preview tags ----------
+const HEADER=`<header><a class="logo" href="/"><img class="lmk lmk-l" src="/logo-mark.svg" alt="" width="56" height="56"><img class="lmk lmk-d" src="/logo-mark-dark.svg" alt="" width="56" height="56"><span>MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></span></a><nav class="sans"><a href="/#properties">Properties</a><a href="#enquire">Enquire</a><a href="/#contact">Contact</a></nav></header>`;
+const FOOTER=`<footer>MahaVruksha Realty and Developers · Call <a href="tel:+${PHONE}">${PHONE_TXT}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/">www.mahavruksha.com</a> · <a href="/#privacy">Privacy Policy</a><br>K-RERA Agent Reg. No: ${AGENT_RERA} · © MahaVruksha Realty and Developers. All rights reserved.</footer>`;
+function headTags(p,ver){const u=pageUrl(p),img=SITE+"/projects/img/"+pslug(p)+".jpg?v="+ver,t=ogTitle(p),dsc=ogDesc(p);
+return `<title>${esc(p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha")}</title>
+<meta name="description" content="${esc(dsc)}">
+<link rel="canonical" href="${esc(u)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MahaVruksha Realty and Developers">
+<meta property="og:title" content="${esc(t)}">
+<meta property="og:description" content="${esc(dsc)}">
+<meta property="og:url" content="${esc(u)}">
+<meta property="og:image" content="${esc(img)}">
+<meta property="og:image:secure_url" content="${esc(img)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(t)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(t)}">
+<meta name="twitter:description" content="${esc(dsc)}">
+<meta name="twitter:image" content="${esc(img)}">`}
+function pageHtml(p){const v=sig(p),data={id:p.id,slug:pslug(p),title:p.title,loc:p.loc,city:p.city,listing:p.listing,price:num(p.price),priceMax:num(p.priceMax)};
+return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${headTags(p,v)}
+<meta name="mv-page" content="${esc(v)}">
+<meta name="theme-color" content="#0d3b73">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/project.css">
+</head>
+<body>
+${HEADER}
+<main id="pg" data-id="${esc(p.id)}">
+${body(p)}
+</main>
+${FOOTER}
+<script>window.MV_PROJECT=${JSON.stringify(data).replace(/</g,"\\u003c")};</script>
+<script src="/firebase-config.js"></script>
+<script src="/project.js"></script>
+</body>
+</html>
+`}
+
+// ---------- WhatsApp preview picture: 1200 x 630 photo with the name, place and price ----------
+function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error("Could not load "+String(src).slice(0,60)));im.src=src})}
+function fitText(c,t,max,font,startPx,minPx){let px=startPx;do{c.font=font.replace("{px}",px);if(c.measureText(t).width<=max)return px;px-=2}while(px>minPx);c.font=font.replace("{px}",minPx);return minPx}
+function wrap2(c,t,max){const w=String(t).split(/\s+/);let a="",i=0;for(;i<w.length;i++){const x=a?a+" "+w[i]:w[i];if(c.measureText(x).width>max&&a)break;a=x}
+let b=w.slice(i).join(" ");if(b&&c.measureText(b).width>max){while(b.length>1&&c.measureText(b+"…").width>max)b=b.slice(0,-1);b+="…"}return b?[a,b]:[a]}
+async function previewBlob(p){const W=1200,H=630,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+c.fillStyle="#0d3b73";c.fillRect(0,0,W,H);
+const src=photoSrc(photos(p)[0]||"");if(src){try{const im=await loadImg(src),k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,(W-w)/2,(H-h)/2,w,h)}catch(x){console.warn(x)}}
+let g=c.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,"rgba(8,28,54,0)");g.addColorStop(.45,"rgba(8,28,54,.72)");g.addColorStop(1,"rgba(8,28,54,.95)");c.fillStyle=g;c.fillRect(0,0,W,H);
+g=c.createLinearGradient(0,0,0,120);g.addColorStop(0,"rgba(8,28,54,.55)");g.addColorStop(1,"rgba(8,28,54,0)");c.fillStyle=g;c.fillRect(0,0,W,120);
+// brand pill, top left
+try{const lg=await loadImg("/logo-mark.svg");c.fillStyle="rgba(255,255,255,.94)";rr(c,28,24,330,64,32);c.fill();c.drawImage(lg,38,28,56,56)}catch(x){c.fillStyle="rgba(255,255,255,.94)";rr(c,28,24,330,64,32);c.fill()}
+c.fillStyle="#0d3b73";c.font="600 24px Georgia, serif";c.textBaseline="middle";c.fillText("MahaVruksha",100,48);c.font="italic 15px Georgia, serif";c.fillStyle="#62758a";c.fillText("Realty and Developers",101,72);
+if(p.stage){c.font="600 22px system-ui, sans-serif";const t=p.stage.toUpperCase(),w=c.measureText(t).width+36;c.fillStyle=p.stage==="Upcoming"?"#c2571a":"#6b3fa0";rr(c,W-28-w,30,w,44,22);c.fill();c.fillStyle="#fff";c.fillText(t,W-28-w+18,53)}
+// text, bottom left
+const X=48,MAXW=W-96;let y=H-48;c.textBaseline="alphabetic";
+c.font="500 26px system-ui, sans-serif";c.fillStyle="rgba(255,255,255,.9)";const pl="📍 "+place(p);let pls=pl;while(pls.length>3&&c.measureText(pls).width>MAXW-360)pls=pls.slice(0,-2);if(pls!==pl)pls=pls.replace(/.$/,"…");c.fillText(pls,X,y);
+c.font="600 24px system-ui, sans-serif";c.fillStyle="rgba(255,255,255,.85)";c.textAlign="right";c.fillText("mahavruksha.com",W-48,y);c.textAlign="left";
+y-=58;const pt=priceFrom(p);c.font="700 38px system-ui, sans-serif";const pw=c.measureText(pt).width+44;c.fillStyle="#c99a4b";rr(c,X,y-44,pw,62,31);c.fill();c.fillStyle="#fff";c.fillText(pt,X+22,y);
+const bt=[bhk(p),p.type].filter(Boolean).join(" ");if(bt){c.font="600 28px system-ui, sans-serif";c.fillStyle="#fff";c.fillText(bt,X+pw+22,y-2)}
+y-=58;c.fillStyle="#fff";const tf="700 {px}px Georgia, serif";const px=fitText(c,p.title,MAXW,tf,64,44);let tl=[p.title];if(c.measureText(p.title).width>MAXW){c.font=tf.replace("{px}",44);tl=wrap2(c,p.title,MAXW)}
+for(let i=tl.length-1;i>=0;i--){c.fillText(tl[i],X,y);y-=(tl.length>1?50:px+4)}
+if(devName(p)){c.font="700 22px system-ui, sans-serif";c.fillStyle="#e7c27f";c.fillText(("BY "+devName(p)).toUpperCase().split("").join(String.fromCharCode(8202)),X,y-4)}
+for(const q of [.86,.78,.7,.6,.5]){const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",q));if(b&&b.size<280000)return b}
+return await new Promise(r=>cv.toBlob(r,"image/jpeg",.45))}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+// ---------- Make every page + picture, and pack them into one .zip for GitHub ----------
+async function buildAll(list){const out=[],seen=new Set();
+for(const p of list){const s=pslug(p);if(seen.has(s))continue;seen.add(s);
+out.push({path:"projects/"+s+".html",data:new TextEncoder().encode(pageHtml(p))});
+out.push({path:"projects/img/"+s+".jpg",data:new Uint8Array(await (await previewBlob(p)).arrayBuffer())})}
+const urls=["/"].concat([...seen].map(s=>"/projects/"+s));
+out.push({path:"sitemap.xml",data:new TextEncoder().encode(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`)});
+return out}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const parts=[],cen=[];let off=0;const now=new Date(),dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF,dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+for(const f of files){const name=new TextEncoder().encode(f.path),d=f.data,crc=crc32(d);
+const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+parts.push(h.buffer,name,d);
+const cdh=new DataView(new ArrayBuffer(46));cdh.setUint32(0,0x02014b50,true);cdh.setUint16(4,20,true);cdh.setUint16(6,20,true);cdh.setUint16(8,0x0800,true);cdh.setUint16(10,0,true);cdh.setUint16(12,dt,true);cdh.setUint16(14,dd,true);cdh.setUint32(16,crc,true);cdh.setUint32(20,d.length,true);cdh.setUint32(24,d.length,true);cdh.setUint16(28,name.length,true);cdh.setUint32(42,off,true);
+cen.push(cdh.buffer,name);off+=30+name.length+d.length}
+const cs=cen.reduce((a,b)=>a+(b.byteLength??b.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob([...parts,...cen,e.buffer],{type:"application/zip"})}
+
+// ---------- Reading listings from the database (no login needed: listings are public) ----------
+function fromFs(v){if(!v)return null;if("stringValue" in v)return v.stringValue;if("integerValue" in v)return +v.integerValue;if("doubleValue" in v)return v.doubleValue;if("booleanValue" in v)return v.booleanValue;
+if("arrayValue" in v)return (v.arrayValue.values||[]).map(fromFs);if("mapValue" in v){const o={};for(const k in v.mapValue.fields||{})o[k]=fromFs(v.mapValue.fields[k]);return o}return null}
+// Same city spelling as the home page (Bangalore -> Bengaluru), see cityName in index.html
+const CITY={bangalore:"Bengaluru",bengalore:"Bengaluru",bengalooru:"Bengaluru",banglore:"Bengaluru",blr:"Bengaluru",bengaluru:"Bengaluru",mysore:"Mysuru",mangalore:"Mangaluru",hubli:"Hubballi",belgaum:"Belagavi",gulbarga:"Kalaburagi",tumkur:"Tumakuru",shimoga:"Shivamogga"};
+function docToProp(d){const o={};for(const k in d.fields||{})o[k]=fromFs(d.fields[k]);if(!o.id)o.id=d.name.split("/").pop();const c=String(o.city||"").trim();o.city=CITY[c.toLowerCase()]||c;return o}
+const fsBase=()=>typeof firebaseConfig!=="undefined"&&firebaseConfig.projectId&&!String(firebaseConfig.apiKey).startsWith("PASTE")?"https://firestore.googleapis.com/v1/projects/"+firebaseConfig.projectId+"/databases/(default)/documents/properties":"";
+async function fetchOne(id){const b=fsBase();if(!b)return undefined;const r=await fetch(b+"/"+encodeURIComponent(id)+"?key="+firebaseConfig.apiKey);if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return docToProp(await r.json())}
+async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{const r=await fetch(b+"?pageSize=300&key="+firebaseConfig.apiKey+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();out=out.concat((j.documents||[]).map(docToProp));tok=j.nextPageToken||""}while(tok);return out}
+
+// ---------- Running on a project page ----------
+function show(p){const m=document.getElementById("pg");m.dataset.id=p.id;m.innerHTML=body(p);
+document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p}
+let cur=null;
+function gone(){document.getElementById("pg").innerHTML=`<div class="gone"><h1>This project is no longer listed</h1><p class="mut">It may be sold out or replaced by a newer phase. Call or WhatsApp us on <a href="tel:+${PHONE}">${PHONE_TXT}</a> for similar projects.</p><p><a class="btn" href="/#properties">See all properties</a></p></div>`;document.title="Project not found | MahaVruksha"}
+function wire(){document.addEventListener("click",async e=>{const t=e.target,th=t.closest(".th");
+if(th){const g=document.getElementById("gmain");if(g)g.src=th.dataset.src;document.querySelectorAll(".th").forEach(x=>x.classList.toggle("on",x===th))}
+else if(t.closest("#eqs")&&cur){const v=id=>(document.getElementById(id)?.value||"").trim(),n=v("eqn");
+const msg="Hello MahaVruksha, I am interested in "+cur.title+" ("+place(cur)+")."+(n?"\nName: "+n:"")+(v("eqc")?"\nInterested in: "+v("eqc"):"")+(v("eqv")?"\nSite visit: "+v("eqv"):"")+(v("eqm")?"\nQuestion: "+v("eqm"):"")+"\nPlease share the price list and floor plans.\n"+pageUrl(cur);
+window.open(waLink(msg),"_blank","noopener")}
+else if(t.closest("#shr")&&cur){const u=pageUrl(cur),txt=cur.title+" · "+priceFrom(cur)+" · "+place(cur);
+if(navigator.share){try{await navigator.share({title:cur.title,text:txt,url:u})}catch(x){}return}
+try{await navigator.clipboard.writeText(u);document.getElementById("shm").innerHTML='Link copied ✓ · <a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt+"\n"+u)+'">Share on WhatsApp</a>'}catch(x){window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+u),"_blank","noopener")}}})}
+async function runPage(){const m=document.getElementById("pg");if(!m)return;wire();
+if(window.MV_PROJECT)cur=window.MV_PROJECT;
+try{if(m.dataset.id){const p=await fetchOne(m.dataset.id);if(p===null)gone();else if(p)show(p)}
+else{const s=(location.pathname.match(/^\/projects\/([a-z0-9-]{1,80})(?:\.html)?\/?$/)||[])[1];if(!s)return;
+m.innerHTML='<div class="gone mut">Loading project…</div>';const all=await fetchAll(),p=all.find(x=>pslug(x)===s);if(p)show(p);else gone()}}
+catch(x){console.warn("Could not load the latest project details",x);if(!m.dataset.id)gone()}}
+
+window.MVP={slug,pslug,pageUrl,sig,pageHtml,previewBlob,buildAll,zip,fetchAll,priceFrom,extra,EXTRA,isSitePhoto};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runPage);else runPage();
+})();

@@ -78,6 +78,27 @@ Keep each photo to one per property.
 - IMPORTANT: publish the new firestore.rules again (Firestore Database > Rules > paste > Publish).
 - Area prices and growth scores are still in index.html (the AREAS list near "VRUKSHA MITRA"). Review them every few months.
 
+## Project pages and WhatsApp previews (added later)
+Every listing has its own page, for example https://www.mahavruksha.com/projects/casagrand-moondance.
+Sharing that link on WhatsApp opens only that project and shows a preview with its photo, name and starting price.
+Clicking a project card on the home page opens its page.
+
+First upload (one time): upload these with index.html: `project.js`, `project.css`, `404.html`,
+`sitemap.xml` and the whole `projects` folder (drag the folder into GitHub's "Upload files" page).
+
+After adding a project, or changing a project's name, price, location or photo:
+1. Admin page > "Project pages & WhatsApp previews" > **Download project pages (.zip)**.
+2. Unzip it (right-click > Extract All). It has a `projects` folder and `sitemap.xml`.
+3. GitHub > your website repository > Add file > Upload files > drag in the `projects` folder and `sitemap.xml` > Commit changes.
+4. After 1 to 2 minutes the table in Admin shows "✅ Ready" for every project.
+
+Good to know:
+- A new project's link works straight away, even before step 3, but WhatsApp shows the preview only after the upload.
+- The page itself always shows the latest price and description from Admin. Only the WhatsApp preview needs the upload.
+- WhatsApp remembers a preview for a while. If an old preview still shows after an upload, it updates on its own later.
+- A project's link stays the same when you rename it, so links already shared keep working.
+- In Admin, each project now has optional boxes for Configurations, Amenities and More photos, shown on its page.
+
 ## Vruksha Mitra AI answers (free Gemini, added later)
 When this is on, customers can type any question (also in Kannada, Hindi, Tamil or Telugu) and Google's
 Gemini AI answers it using ONLY your Costs & rules answers, the area guide and your listings.

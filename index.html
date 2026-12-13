@@ -201,6 +201,7 @@ footer a{color:#fff}
 <button class="btn" id="vmfab">🌳 Ask Vruksha Mitra</button>
 
 <script src="firebase-config.js"></script>
+<script src="project.js"></script>
 <script>
 // Firebase config lives in firebase-config.js (so updating this file never erases it)
 // Only this email can add, edit and delete properties (must match firestore.rules)
@@ -341,7 +342,21 @@ $("#dbody").innerHTML=`<h2>${esc(p.title)}</h2><div class="price" style="margin:
 ${(p.approvals||[]).length?`<div class="meta" style="margin-top:6px">Approvals: <b>${p.approvals.map(a=>esc(a)).join(", ")}</b></div>`:""}
 ${imgSrc(p)?`<img src="${imgSrc(p)}" alt="" style="width:100%;border-radius:10px;margin-top:12px">`:""}<p>${esc(p.desc)}</p>${p.group?gBox(p):""}
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Hi, I am interested in: "+p.title)}">WhatsApp enquiry</a><a class="btn o" style="text-decoration:none" href="tel:+${PHONE}">Call</a><button class="btn o" onclick="dlg.close()">Close</button></div>`;$("#dlg").showModal()}
-function adminView(){adminView0();priceLabels()}
+// Each listing has its own page at /projects/<name> (project.js). Sample listings (no database yet) open in the pop-up instead.
+function openPage(id){const p=(demo?SAMPLE:props).find(x=>x.id===id);if(!p)return;if(demo||!window.MVP){open(id);return}location.href="projects/"+MVP.pslug(p)}
+// Admin > Project pages: share links, and the page files (with WhatsApp previews) to upload to GitHub
+function pagesAdminHtml(){if(!window.MVP)return "";const L=[...props].sort((a,b)=>(!!b.featured-!!a.featured)||(b.t||0)-(a.t||0));
+return `<h3 style="margin:30px 0 6px">🔗 Project pages &amp; WhatsApp previews</h3><div class="meta" style="margin-bottom:8px">Every listing has its own page. Share its link on WhatsApp and it opens only that project.
+The WhatsApp preview (photo, name, starting price) needs the page files on GitHub: click <b>Download project pages</b>, unzip the file, then in GitHub open the website repository, click <b>Add file &gt; Upload files</b>, drag in the <b>projects</b> folder and <b>sitemap.xml</b>, and click <b>Commit changes</b>. Do this again after adding a project or changing its name, price or photo.</div>
+<div style="margin:8px 0"><button class="btn" id="ppzip">Download project pages (.zip)</button> <span class="meta" id="ppmsg"></span></div>
+<div class="tw"><table><tr><th>Project</th><th>Link</th><th>WhatsApp preview</th><th></th></tr>${L.map(p=>{const u=MVP.pageUrl(p);return `<tr><td>${p.featured?"⭐ ":""}${esc(p.title)}</td><td><a href="projects/${esc(MVP.pslug(p))}" target="_blank" rel="noopener">${esc(u.replace("https://",""))}</a></td><td data-pst="${esc(MVP.pslug(p))}" data-sig="${esc(MVP.sig(p))}">Checking…</td><td><button class="btn o" data-pcopy="${esc(u)}" style="padding:4px 10px;font-size:12px">Copy link</button> <a class="btn o" style="padding:4px 10px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title+" · "+MVP.priceFrom(p)+"\n"+u)}">Share</a></td></tr>`}).join("")}</table></div>`}
+// Is each page on the website, and does it match the listing? (compares the "mv-page" tag in the uploaded page)
+async function checkPages(){for(const td of document.querySelectorAll("[data-pst]")){let s="";try{const r=await fetch("projects/"+td.dataset.pst+".html",{cache:"no-store"});
+if(!r.ok)s="⚠ Not uploaded yet (link works, no preview)";else{const m=(await r.text()).match(/name="mv-page" content="([^"]+)"/);s=m&&m[1]===td.dataset.sig?"✅ Ready":"⚠ Out of date: download and upload again"}}catch(x){s="Could not check"}td.textContent=s}}
+async function downloadPages(b){const m=$("#ppmsg");b.disabled=true;m.textContent="Making pages and preview pictures…";
+try{const files=await MVP.buildAll(props),a=document.createElement("a");a.href=URL.createObjectURL(MVP.zip(files));a.download="mahavruksha-project-pages.zip";a.click();m.textContent="Downloaded ✓ "+(files.length-1)/2+" project pages. Unzip it and upload the projects folder and sitemap.xml to GitHub."}
+catch(x){console.error(x);m.textContent="Could not make the pages: "+(x.message||x)}b.disabled=false}
+function adminView(){adminView0();priceLabels();if(user&&user.email===ADMIN_EMAIL&&$("[data-pst]"))checkPages()}
 function adminView0(){const b=$("#abody");if(!configured){b.innerHTML='<div class="note">Firebase is not set up yet. Open firebase-config.js, paste your firebaseConfig values and upload it. See FIREBASE-SETUP.md.</div>';return}
 if(!user){b.innerHTML='<div class="note">Admin login. Use the admin email and password created in Firebase.</div><div style="max-width:340px"><input id="em" type="email" placeholder="Admin email" value="'+ADMIN_EMAIL+'" autocomplete="username" style="margin-bottom:10px"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><div style="margin:10px 0"><button class="btn" id="lg">Login</button> <a href="#admin" id="fp" class="meta">Forgot password?</a></div><span class="meta" id="pm"></span></div>';return}
 if(user.email!==ADMIN_EMAIL){b.innerHTML='<div class="note">Signed in as '+esc(user.email)+'. This account is not allowed to manage properties. <a href="#admin" id="lg2">Log out</a></div>';return}
@@ -358,11 +373,14 @@ b.innerHTML=`<div class="note">Signed in as ${esc(user.email)}. Saved properties
 <div><label>Group size needed (default 3)</label><input id="gm" type="number" min="2" value="3"></div>
 <div class="w"><label class="ck" style="white-space:normal"><input type="checkbox" id="ft"> <span>⭐ Show on the home page (featured). The home page shows the ${FEAT} newest featured listings; every listing is always on the Properties page and its developer's page.</span></label></div>
 <div class="w"><label>Description</label><textarea id="de" rows="3"></textarea></div>
+<div class="w"><label>Configurations for the project page (optional, one per line: Home type | Size | Price)</label><textarea id="cfg" rows="3" maxlength="1500" placeholder="2 BHK | 1,173 – 1,350 sq.ft | from ₹80 Lakh&#10;3 BHK | 1,600 – 1,866 sq.ft | from ₹1.05 Cr"></textarea><div class="meta">Leave empty to show the bedrooms, area and price above.</div></div>
+<div class="w"><label>Amenities for the project page (optional, one per line)</label><textarea id="amn" rows="3" maxlength="1500" placeholder="Clubhouse&#10;Swimming pool&#10;Gym"></textarea></div>
+<div class="w"><label>More photos for the project page (optional, website photo files, one per line)</label><textarea id="mph" rows="2" maxlength="800" placeholder="marketing_casagrand/casagrand-moondance-2.jpg"></textarea></div>
 <div class="w"><label>Photo (auto-resized)</label><input id="ph" type="file" accept="image/*"><div class="meta" id="pn"></div></div>
 <div class="w"><label>Or photo file on the website (optional)</label><input id="phf" placeholder="e.g. marketing_sobha/sobha-ayana.jpg"><div class="meta">For photos uploaded to GitHub in a marketing folder (marketing or marketing_name). Leave empty to use the photo chosen above.</div></div>
 <div class="w"><button class="btn" id="sv">Save property</button> <button class="btn o" id="cl">Clear</button> <span class="meta" id="msg"></span></div></form>
 <h3 style="margin:26px 0 6px">Your properties (${props.length})</h3><div class="meta">⭐ = shown on the home page (${props.filter(p=>p.featured).length} ticked; the ${FEAT} newest are shown${props.some(p=>p.featured)?"":". None ticked yet, so the home page shows the "+FEAT+" newest listings"}).</div><div id="al">${props.map(p=>`<div class="li"><span>${p.featured?"⭐ ":""}${esc(p.title)} <span class="meta">· ${p.listing}${p.stage?" · "+p.stage:""} · ${fmtP(p)}${p.dev?" · "+esc(p.dev):""}</span></span><span><button class="btn o" data-e="${esc(p.id)}">Edit</button> <button class="btn d" data-x="${esc(p.id)}">Delete</button></span></div>`).join("")||'<div class="meta">Nothing added yet.</div>'}</div>
-<h3 style="margin:30px 0 6px">Group deals: interested buyers</h3><div class="meta" style="margin-bottom:8px">Contact details are visible only to you. Call each buyer, then click "Mark verified". Share details with a builder only after the buyer agrees, and never promise a discount until the builder confirms it in writing.</div>${groupAdminHtml()}${leadsAdminHtml()}${aiAdminHtml()}${kbAdminHtml()}`}
+<h3 style="margin:30px 0 6px">Group deals: interested buyers</h3><div class="meta" style="margin-bottom:8px">Contact details are visible only to you. Call each buyer, then click "Mark verified". Share details with a builder only after the buyer agrees, and never promise a discount until the builder confirms it in writing.</div>${groupAdminHtml()}${pagesAdminHtml()}${leadsAdminHtml()}${aiAdminHtml()}${kbAdminHtml()}`}
 let curImg="";
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw")$("#lg").click()});
 document.addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);
@@ -378,8 +396,10 @@ else if(g(".chip")){F.city=g(".chip").dataset.c;if(VIEW==="home")location.hash="
 else if(g("[data-join]"))joinView(g("[data-join]").dataset.join);
 else if(g("#jx"))$("#dlg").close();
 else if(g("#jsub"))await submitJoin();
-else if(g(".gi"))open(g(".gi").dataset.gid);
-else if(g(".card"))open(g(".card").dataset.id);
+else if(g(".gi"))openPage(g(".gi").dataset.gid);
+else if(g(".card"))openPage(g(".card").dataset.id);
+else if(g("#ppzip"))await downloadPages(t);
+else if(g("[data-pcopy]")){try{await navigator.clipboard.writeText(t.dataset.pcopy);t.textContent="Copied ✓"}catch(x){prompt("Copy this link:",t.dataset.pcopy)}}
 else if(g("#lg")){if(!auth){$("#pm").textContent="Still loading, try again in a moment.";return}$("#pm").textContent="Signing in...";try{await FB.U.signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(x){$("#pm").textContent="Login failed. Check email and password."}}
 else if(g("#fp")){e.preventDefault();const em=$("#em").value.trim();if(!auth||!em){$("#pm").textContent="Enter your email first.";return}try{await FB.U.sendPasswordResetEmail(auth,em);$("#pm").textContent="Password reset email sent."}catch(x){$("#pm").textContent="Could not send reset email."}}
 else if(g("#lg2")){e.preventDefault();if(auth)FB.U.signOut(auth)}
@@ -388,11 +408,14 @@ else if(g("#sv")){const v=i=>$("#"+i).value;if(!v("t")||!v("c")||!v("pr")){$("#m
 if((+v("prx")&&+v("prx")<+v("pr"))||(+v("arx")&&+v("arx")<+v("ar"))||(+v("bdx")&&+v("bdx")<+v("bd"))){$("#msg").textContent="The \"up to\" value must be higher than the \"from\" value.";return}
 if(!db||!user){$("#msg").textContent="Please log in first.";return}
 if(v("phf").trim()&&!isSitePhoto(v("phf").trim())){$("#msg").textContent="Photo file must look like marketing_sobha/name.jpg";return}
+const badPh=v("mph").split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!isSitePhoto(x));if(badPh.length){$("#msg").textContent="More photos: each line must look like marketing_sobha/name.jpg ("+badPh[0]+")";return}
 const id=v("id")||"p"+Date.now(),old=props.find(p=>p.id===id);
-const d={id,title:v("t"),listing:v("l"),type:v("ty"),city:cityName(v("c")),loc:v("lo"),price:+v("pr"),priceMax:+v("prx")||0,area:+v("ar")||0,areaMax:+v("arx")||0,beds:+v("bd")||0,bedsMax:+v("bdx")||0,approvals:[...document.querySelectorAll("#apprA input:checked")].map(x=>x.value),group:$("#gr").checked,groupMin:+v("gm")||3,featured:$("#ft").checked,stage:v("stg"),dev:v("dv"),desc:v("de"),img:curImg||(isSitePhoto(v("phf").trim())?v("phf").trim():"")||old?.img||"",t:old?.t||Date.now()};
+// The project page link keeps its first name, so links already shared on WhatsApp keep working after a rename
+let pslug=old&&window.MVP?MVP.pslug(old):window.MVP?MVP.slug(v("t")):"";if(!old&&pslug){const used=new Set(props.map(p=>MVP.pslug(p)));let s=pslug,n=2;while(used.has(s))s=pslug+"-"+n++;pslug=s}
+const d={id,title:v("t"),listing:v("l"),type:v("ty"),city:cityName(v("c")),loc:v("lo"),price:+v("pr"),priceMax:+v("prx")||0,area:+v("ar")||0,areaMax:+v("arx")||0,beds:+v("bd")||0,bedsMax:+v("bdx")||0,approvals:[...document.querySelectorAll("#apprA input:checked")].map(x=>x.value),group:$("#gr").checked,groupMin:+v("gm")||3,featured:$("#ft").checked,stage:v("stg"),dev:v("dv"),desc:v("de"),img:curImg||(isSitePhoto(v("phf").trim())?v("phf").trim():"")||old?.img||"",t:old?.t||Date.now(),configs:v("cfg").trim(),amenities:v("amn").trim(),photos:v("mph").trim()};if(pslug)d.slug=pslug;
 try{$("#msg").textContent="Saving...";await FB.S.setDoc(FB.S.doc(db,"properties",id),d);curImg="";adminView();$("#msg").textContent="Saved ✓"}catch(x){$("#msg").textContent=x.code==="permission-denied"?"Not allowed. Log in with the admin account.":"Could not save: "+(x.message||x.code)}}
 else if(g("[data-e]")){const p=props.find(x=>x.id===t.dataset.e);const set=(i,v)=>$("#"+i).value=v;
-set("id",p.id);set("t",p.title);set("l",p.listing);set("ty",p.type);set("c",p.city);set("lo",p.loc);set("pr",p.price);set("prx",p.priceMax||"");set("ar",p.area);set("arx",p.areaMax||"");set("bd",p.beds);set("bdx",p.bedsMax||"");document.querySelectorAll("#apprA input").forEach(c=>c.checked=(p.approvals||[]).includes(c.value));ddLabel($("#apprA"));set("dv",p.dev||"");set("de",p.desc);$("#gr").checked=!!p.group;set("gm",p.groupMin||3);$("#ft").checked=!!p.featured;set("stg",p.stage||"");set("phf",isSitePhoto(p.img)?p.img:"");priceLabels();curImg="";scrollTo(0,0)}
+set("id",p.id);set("t",p.title);set("l",p.listing);set("ty",p.type);set("c",p.city);set("lo",p.loc);set("pr",p.price);set("prx",p.priceMax||"");set("ar",p.area);set("arx",p.areaMax||"");set("bd",p.beds);set("bdx",p.bedsMax||"");document.querySelectorAll("#apprA input").forEach(c=>c.checked=(p.approvals||[]).includes(c.value));ddLabel($("#apprA"));set("dv",p.dev||"");set("de",p.desc);$("#gr").checked=!!p.group;set("gm",p.groupMin||3);$("#ft").checked=!!p.featured;set("stg",p.stage||"");set("phf",isSitePhoto(p.img)?p.img:"");const ex=k=>window.MVP?MVP.extra(p,k):p[k]||"";set("cfg",ex("configs"));set("amn",ex("amenities"));set("mph",ex("photos"));priceLabels();curImg="";scrollTo(0,0)}
 else if(g("[data-x]")){if(t.dataset.x&&t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Confirm?";return}try{await FB.S.deleteDoc(FB.S.doc(db,"properties",t.dataset.x));for(const m of members.filter(m=>m.campaignId===t.dataset.x))await FB.S.deleteDoc(FB.S.doc(db,"members",m.id));for(const i of ints.filter(i=>i.campaignId===t.dataset.x))await FB.S.deleteDoc(FB.S.doc(db,"interests",i.id))}catch(x){alert("Could not delete. Log in with the admin account.")}}
 else if(g("[data-ri]")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Confirm?";return}const id=t.dataset.ri;try{await FB.S.deleteDoc(FB.S.doc(db,"interests",id));await FB.S.deleteDoc(FB.S.doc(db,"members",id))}catch(x){alert("Could not remove.")}}
 else if(g("[data-vf]")){const i=ints.find(x=>x.id===t.dataset.vf);if(i)try{await FB.S.updateDoc(FB.S.doc(db,"interests",i.id),{verified:!i.verified})}catch(x){alert("Could not update.")}}
@@ -420,10 +443,13 @@ function goBuy(){document.querySelectorAll(".tabs button").forEach(x=>x.classLis
 F={listing:"Buy",type:"",bud:"",beds:0,q:"",sort:"new",city:"",dev:"",appr:[],group:false};setup();
 $("#q").value="";$("#type").value="";$("#beds").value="0";$("#sort").value="new";
 document.querySelectorAll("#apprF input").forEach(c=>c.checked=false);ddLabel($("#apprF"))}
-let wasAway=false;
+let wasAway=false,pendingJoin="";
+function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
 const showRes=()=>$("#home .wrap").scrollIntoView({behavior:"smooth"});
 function route(){const h=location.hash,away=h==="#admin"||h==="#privacy";$("#home").hidden=away;$("#admin").hidden=h!=="#admin";$("#privacy").hidden=h!=="#privacy";if(h==="#admin")adminView();
 if(away){scrollTo(0,0);wasAway=true;document.title=TITLE0;return}
+// "Join group deal" on a project page links to /#join/<id>: open the join form once the listings have loaded
+const jm=h.match(/^#join\/([\w-]{1,40})$/);if(jm){pendingJoin=jm[1];history.replaceState(null,"",location.pathname+location.search);tryJoin()}
 if(wasAway)goBuy();wasAway=false;
 const dm=h.match(/^#developer\/([a-z0-9-]{1,40})$/),d=dm?devName(dm[1]):"",prev=VIEW,prevDev=F.dev;
 VIEW=d?"dev":h==="#properties"?"all":"home";
@@ -440,7 +466,7 @@ goBuy();render();route();
 const B="https://www.gstatic.com/firebasejs/10.12.2/";
 const [A,S,U]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js"),import(B+"firebase-auth.js")]);
 const app=A.initializeApp(firebaseConfig);db=S.getFirestore(app);auth=U.getAuth(app);FB={S,U};
-S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>{const p=d.data();return{...p,city:cityName(p.city)}});demo=!props.length;render();if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
+S.onSnapshot(S.collection(db,"properties"),s=>{props=s.docs.map(d=>{const p=d.data();return{...p,city:cityName(p.city)}});demo=!props.length;render();tryJoin();if(location.hash==="#admin"&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.doc(db,"settings","advisor"),d=>{advisorKB=d.exists()?d.data():null;if(location.hash==="#admin"&&user&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.doc(db,"settings","ai"),d=>{aiOn=!!(d.exists()&&d.data().on===true);if(location.hash==="#admin"&&user&&!document.activeElement?.closest("#f,#kbf"))adminView()},()=>{});
 S.onSnapshot(S.collection(db,"members"),s=>{members=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});
