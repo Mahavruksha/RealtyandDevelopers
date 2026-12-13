@@ -215,7 +215,7 @@ const SAMPLE=[
 {id:"s2",dev:"Casagrand",title:"Green Acre Villa",listing:"Buy",type:"Villa",city:"Bengaluru",loc:"Sarjapur Road",price:21500000,area:3200,beds:4,desc:"Independent villa with private garden.",approvals:["RERA","BDA"],group:true,groupMin:3,t:5},
 {id:"s3",dev:"Nambiar Builders",title:"DTCP Approved Plot",listing:"Buy",type:"Plot",city:"Hosur",loc:"Bagalur",price:3600000,area:1200,beds:0,desc:"East facing corner plot, clear title.",approvals:["DTCP"],t:4},
 {id:"s4",title:"Mango Farmland",listing:"Buy",type:"Farmland",city:"Chikkaballapur",loc:"Nandi Hills",price:7500000,area:43560,beds:0,desc:"One acre farmland with borewell and fencing.",t:3},
-{id:"s5",dev:"Mana Homes",title:"2 BHK Furnished Flat",listing:"Rent",type:"Apartment",city:"Bengaluru",loc:"HSR Layout",price:32000,area:1100,beds:2,desc:"Fully furnished, near metro and IT parks.",t:2},
+{id:"s5",dev:"Mana Projects",title:"2 BHK Furnished Flat",listing:"Rent",type:"Apartment",city:"Bengaluru",loc:"HSR Layout",price:32000,area:1100,beds:2,desc:"Fully furnished, near metro and IT parks.",t:2},
 {id:"s6",title:"Corner Retail Shop",listing:"Rent",type:"Commercial",city:"Bengaluru",loc:"Indiranagar",price:85000,area:900,beds:0,desc:"Ground floor shop on a main road.",t:1}];
 // A photo can also be a file uploaded with the website, in a marketing folder (e.g. marketing_sobha/sobha-ayana.jpg)
 const isSitePhoto=s=>/^marketing(_[a-z0-9]{1,30})?\/[\w-]{1,80}\.(jpe?g|png|webp)$/i.test(s||"");
@@ -473,7 +473,7 @@ document.title=VIEW==="dev"?devLabel(d)+" projects in Bengaluru | MahaVruksha Re
 render();if(VIEW!=="home"&&(prev!==VIEW||d!==prevDev))showRes();else if(VIEW==="home"&&prev!=="home"&&h!=="#contact")scrollTo({top:0,behavior:"smooth"})}
 addEventListener("hashchange",route);
 addEventListener("pageshow",e=>{if(e.persisted){goBuy();render()}});
-const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Homes"];
+const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Projects"];
 const half=Array(4).fill(DEV).flat().map(n=>`<span data-d="${n}">${n}</span>`).join("");$("#trk").innerHTML=half+half;
 $("#apprF .ddp").innerHTML=apprBoxes();
 goBuy();render();route();
