@@ -52,8 +52,13 @@ const amenities=p=>[...new Set(lines(extra(p,"amenities")).flatMap(l=>l.includes
 const photos=p=>[...new Set([p.img,...lines(extra(p,"photos")).map(x=>x.trim())].filter(x=>isData(x)||isSitePhoto(x)))].slice(0,12);
 const devName=p=>p.dev||"";
 const ogTitle=p=>p.title+" · "+priceFrom(p);
-// Deal entered in Admin (e.g. "Pay 20% now, rest on possession"); also shown in the home page's top banner
-const offer=p=>String(p.offer||"").trim().slice(0,70);
+// Deal entered in Admin (e.g. "Pay 20% now, rest on possession"); also shown in the home page's top banner.
+// With an end date (offerEnd "2026-12-31") the deal disappears on its own after that day.
+const isDay=s=>/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s||"");
+const todayIso=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const offer=p=>isDay(p.offerEnd)&&p.offerEnd<todayIso()?"":String(p.offer||"").trim().slice(0,70);
+const dayLabel=s=>isDay(s)?+s.slice(8)+" "+MON[+s.slice(5,7)-1]+" "+s.slice(0,4):"";
+const offerTill=p=>offer(p)&&isDay(p.offerEnd)?` <small>· valid till ${dayLabel(p.offerEnd)}</small>`:"";
 function ogDesc(p){return (offer(p)?"🎉 "+offer(p)+". ":"")+[[bhk(p),typeLabel(p)].filter(Boolean).join(" "),size(p),place(p)].filter(Boolean).join(" · ")+"."+(devName(p)?" By "+devName(p)+".":"")+" Call or WhatsApp MahaVruksha Realty and Developers: "+PHONE_TXT+"."}
 // Changes to these fields change the page file or its preview picture (used to tell the admin a page needs uploading again)
 function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""])+(offer(p)?"|"+offer(p):"");
@@ -166,6 +171,105 @@ return all.filter(x=>x.id!==p.id&&isRent(x)===isRent(p)&&x.city===p.city&&x.titl
 if(pr&&xp){const k=xp/pr;s+=k>.7&&k<1.4?2:k>.5&&k<2?1:0}if(x.type===p.type)s+=1;if(x.stage===p.stage)s+=.5;return [s,x]}).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1])}
 function simHtml(L){return `<h2>Similar projects</h2><div class="simg sans">${L.map(x=>{const ph=photoSrc(photos(x)[0]||"");return `<a class="sc" href="/projects/${esc(pslug(x))}"><div class="si"${ph?` style="background-image:url('${esc(ph)}')"`:""}>${ph?"":"🏙️"}</div><div class="sb"><b>${esc(x.title)}</b><span class="mut small">${esc(place(x))}</span><span class="spr">${esc(priceFrom(x))}</span>${possLabel(x)?`<span class="small mut">🔑 ${possLabel(x)==="Ready to move"?"Ready to move":"Possession "+esc(possLabel(x))}</span>`:""}</div></a>`}).join("")}</div>`}
 
+// ---------- Locality pages: www.mahavruksha.com/localities/<s>, one per Bengaluru area in areas.js ----------
+// Each page shows the area's indicative prices, Vruksha Mitra's growth view and the projects we list there.
+const AREAS=()=>Array.isArray(window.MV_AREAS)?window.MV_AREAS:[];
+const ASOF=()=>window.MV_AREAS_ASOF||"";
+const areaUrl=a=>SITE+"/localities/"+a.s;
+const BLR_CITY=/^(bengaluru|hoskote|devanahalli|anekal|attibele|chandapura|doddaballapur|nelamangala)$/i;
+// The area a listing belongs to: the area word that appears first in its locality (then in its title)
+function areaOf(p){if(!BLR_CITY.test(String(p.city||"").trim()))return null;
+for(const t of [p.loc,p.title]){const s=String(t||"").toLowerCase();let best=null,bi=1e9;
+for(const a of AREAS())for(const k of a.k||[]){const i=s.indexOf(k);if(i>=0&&i<bi){bi=i;best=a}}if(best)return best}return null}
+const areaProjects=(a,all)=>all.filter(p=>p.title&&areaOf(p)===a).sort((x,y)=>(!!y.featured-!!x.featured)||(y.t||0)-(x.t||0));
+const gLbl=g=>g>=8?"High":g>=6?"Good":"Steady",yLbl=y=>y>=8?"Strong":y>=6?"Good":y>=4?"Moderate":"Low",iLbl=i=>i>=8?"Well developed":i>=6?"Developing well":i>=4?"Developing":"Early stage";
+const rng=r=>r?"₹"+N(r[0])+" – "+N(r[1]):"";
+const est=(r,sq)=>r?fmt(Math.round(r[0]*sq/1e5)*1e5)+" – "+fmt(Math.round(r[1]*sq/1e5)*1e5):"";
+const areaTitle=a=>a.n+", Bengaluru: property prices, growth outlook and projects";
+function areaFaqs(a,L){const n=a.n,d=a.d||[],metro=d.find(x=>/metro|rail|road|expressway|strr/i.test(x));
+const out=[[`Is ${n} a good place to buy property?`,`Vruksha Mitra rates the growth outlook in ${n} as ${gLbl(a.g).toLowerCase()} (${a.g}/10), with ${a.r.toLowerCase()} risk. ${d.join(". ")}. This is a general view, not financial advice: the right choice depends on your budget, how long you plan to hold and the project itself.`],
+[`What is the price per sq.ft in ${n}?`,`Apartments are indicatively ${rng(a.apt)} per sq.ft${a.plot?` and plots ${rng(a.plot)} per sq.ft`:""}${ASOF()?" (as of "+ASOF()+")":""}. Prices vary by project, floor and facing; call us for current prices of specific projects.`],
+[`Is ${n} good for rental income?`,`Rental demand in ${n} is ${yLbl(a.y).toLowerCase()} (${a.y}/10)${a.y>=7?", helped by nearby job hubs":""}.`]];
+if(metro)out.push([`How is the connectivity in ${n}?`,metro+"."]);
+out.push([`Which projects in ${n} does MahaVruksha offer?`,L.length?L.slice(0,8).map(p=>p.title).join(", ")+(L.length>8?" and more":"")+". See the list on this page, or call us on "+PHONE_TXT+".":`We have no listed projects in ${n} right now. Call or WhatsApp us on ${PHONE_TXT} and we'll share current options.`]);
+return out}
+const areaFaqLd=(a,L)=>JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:areaFaqs(a,L).map(([q,x])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:x}}))}).replace(/</g,"\\u003c");
+const meter=(lbl,v,txt)=>`<div class="mt"><span>${lbl}</span><div class="mb"><i style="width:${Math.max(0,Math.min(10,v))*10}%"></i></div><b>${esc(txt)}</b></div>`;
+function areaCard(x){const ph=photoSrc(photos(x)[0]||"");return `<a class="sc" href="/projects/${esc(pslug(x))}"><div class="si"${ph?` style="background-image:url('${esc(ph)}')"`:""}>${ph?"":"🏙️"}</div><div class="sb"><b>${esc(x.title)}</b><span class="mut small">${esc(place(x))}</span><span class="spr">${esc(priceFrom(x))}</span>${possLabel(x)?`<span class="small mut">🔑 ${possLabel(x)==="Ready to move"?"Ready to move":"Possession "+esc(possLabel(x))}</span>`:""}</div></a>`}
+function areaBody(a,L){const others=AREAS().filter(x=>x!==a).sort((x,y)=>(y.z===a.z)-(x.z===a.z));
+const wa=waLink("Hello MahaVruksha, I am looking for property in "+a.n+", Bengaluru. Please share suitable options.\n"+areaUrl(a));
+return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/localities/">Bengaluru localities</a> › <span>${esc(a.n)}</span></nav>
+<div class="loc-hd"><div class="dev sans">${esc(a.z)} Bengaluru</div><h1>${esc(a.n)}</h1><p class="sans mut">Property prices, Vruksha Mitra's growth view and the projects we offer in ${esc(a.n)}.</p></div>
+<div class="pgrid"><div class="pmain">
+<section class="lgv sans"><h2>🌳 Vruksha Mitra's growth view</h2>
+<div class="mts">${meter("Growth outlook",a.g,gLbl(a.g))}${meter("Rental demand",a.y,yLbl(a.y))}${meter("Infrastructure",a.i,iLbl(a.i))}</div>
+<div class="lrisk">Risk: <b>${esc(a.r)}</b></div>
+<ul class="why">${(a.d||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+<div class="small mut">An indicative view from public infrastructure plans and market rates${ASOF()?" as of "+esc(ASOF()):""}. Not financial advice; we confirm current prices and approvals before you decide.</div></section>
+<section><h2>Indicative prices</h2><div class="tw"><table class="sans"><tr><th>Property</th><th>Per sq.ft</th><th>Example</th></tr>
+<tr><td><b>Apartment</b></td><td>${rng(a.apt)}</td><td>1,200 sq.ft ≈ ${est(a.apt,1200)}</td></tr>
+${a.plot?`<tr><td><b>Plot</b></td><td>${rng(a.plot)}</td><td>1,200 sq.ft (30×40) ≈ ${est(a.plot,1200)}</td></tr>`:""}</table></div>
+<div class="mut sans small">Ranges vary by project, floor, facing and approvals. GST, stamp duty and registration are extra.</div></section>
+<section><h2>Projects in ${esc(a.n)}</h2><div id="lproj">${L.length?`<div class="simg sans">${L.map(areaCard).join("")}</div>`:`<p class="sans mut">No projects listed here right now. <a href="${esc(wa)}" target="_blank" rel="noopener">Ask us on WhatsApp</a> for current options.</p>`}</div></section>
+<section class="faq"><h2>Frequently asked questions</h2>${areaFaqs(a,L).map(([q,x],i)=>`<details class="sans"${i?"":" open"}><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join("")}</section>
+<section><h2>Other Bengaluru localities</h2><div class="lchips sans">${others.map(x=>`<a href="/localities/${esc(x.s)}">${esc(x.n)}</a>`).join("")}</div></section>
+</div>
+<aside class="pside"><div class="enq" id="enquire"><b class="sans">Looking in ${esc(a.n)}?</b><div class="sans mut small">Tell us your budget; we'll share projects that fit, with current prices.</div>
+<a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn o" href="tel:+${PHONE}">📞 Call ${PHONE_TXT}</a><a class="btn o" href="/#mitra">🌳 Ask Vruksha Mitra</a></div></aside></div>
+<div class="mbar sans"><a class="btn o" href="tel:+${PHONE}">📞 Call</a><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`}
+// The list of all localities (www.mahavruksha.com/localities/)
+function areasIndexBody(all){const Z=["North","East","South","West","Central"];
+return `<nav class="crumb sans"><a href="/">Home</a> › <span>Bengaluru localities</span></nav>
+<div class="loc-hd"><h1>Bengaluru localities</h1><p class="sans mut">Indicative prices, Vruksha Mitra's growth view and our projects in each part of Bengaluru${ASOF()?" (rates as of "+esc(ASOF())+")":""}.</p></div>
+${Z.map(z=>{const L=AREAS().filter(a=>a.z===z);return L.length?`<section><h2>${z} Bengaluru</h2><div class="lgrid sans">${L.map(a=>{const c=areaProjects(a,all).length;return `<a class="lcard" href="/localities/${esc(a.s)}"><b>${esc(a.n)}</b><span>Flats ${rng(a.apt)}/sq.ft</span><span>Growth: ${gLbl(a.g)} · Rent: ${yLbl(a.y)}</span><small>${c?c+" project"+(c>1?"s":"")+" listed":"Ask us for options"} →</small></a>`}).join("")}</div></section>`:""}).join("")}
+<p class="sans small mut">Not financial advice. Prices are indicative ranges; we confirm current prices before you decide.</p>`}
+function areaHead(a,L){const u=a?areaUrl(a):SITE+"/localities/",t=a?a.n+" Bengaluru: Property Prices, Projects & Growth | MahaVruksha":"Bengaluru Localities: Property Prices & Growth Outlook | MahaVruksha";
+const dsc=a?`${a.n}, Bengaluru: flats ${rng(a.apt)} per sq.ft${a.plot?", plots "+rng(a.plot)+" per sq.ft":""}. Growth outlook ${gLbl(a.g).toLowerCase()}, rental demand ${yLbl(a.y).toLowerCase()}. ${L.length?L.length+" projects listed. ":""}Call MahaVruksha: ${PHONE_TXT}.`:"Compare Bengaluru localities: indicative prices per sq.ft, growth outlook, rental demand and the projects we offer in each area.";
+return `<title>${esc(t)}</title>
+<meta name="description" content="${esc(dsc)}">
+<link rel="canonical" href="${esc(u)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MahaVruksha Realty and Developers">
+<meta property="og:title" content="${esc(t)}">
+<meta property="og:description" content="${esc(dsc)}">
+<meta property="og:url" content="${esc(u)}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta name="twitter:card" content="summary_large_image">${a?`\n<script type="application/ld+json" id="faqld">${areaFaqLd(a,L)}</script>`:""}`}
+function areaPageHtml(a,all){const L=a?areaProjects(a,all):[];
+return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${areaHead(a,L)}
+<meta name="theme-color" content="#0d3b73">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/project.css">
+</head>
+<body>
+${HEADER}
+<main id="pg" data-area="${a?esc(a.s):"*"}">
+${a?areaBody(a,L):areasIndexBody(all)}
+</main>
+${FOOTER}
+<script src="/firebase-config.js"></script>
+<script src="/areas.js"></script>
+<script src="/project.js"></script>
+</body>
+</html>
+`}
+// On a locality page: shows the latest projects from the database
+async function runArea(s){const m=document.getElementById("pg");const a=s==="*"?null:AREAS().find(x=>x.s===s);
+if(s!=="*"&&!a){m.innerHTML=`<div class="gone"><h1>Locality not found</h1><p><a class="btn" href="/localities/">See all Bengaluru localities</a></p></div>`;document.title="Locality not found | MahaVruksha";return}
+let all=[];try{all=allP=await fetchAll()}catch(x){console.warn("Could not load projects",x)}
+if(a){m.innerHTML=areaBody(a,areaProjects(a,all));document.title=a.n+" Bengaluru: Property Prices, Projects & Growth | MahaVruksha";
+let ld=document.getElementById("faqld");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="faqld";document.head.appendChild(ld)}ld.textContent=areaFaqLd(a,areaProjects(a,all))}
+else{m.innerHTML=areasIndexBody(all);document.title="Bengaluru Localities: Property Prices & Growth Outlook | MahaVruksha"}}
+// Project pages uploaded before locality pages existed don't load areas.js: load it when needed
+function needAreas(){return window.MV_AREAS?Promise.resolve():new Promise(r=>{const s=document.createElement("script");s.src="/areas.js";s.onload=s.onerror=()=>r();document.head.appendChild(s)})}
+async function fillAreaLink(p){await needAreas();const a=areaOf(p),el=document.getElementById("arl");if(el&&a&&cur&&cur.id===p.id)el.innerHTML=`<a href="/localities/${esc(a.s)}">📈 ${esc(a.n)}: prices and growth outlook →</a>`}
+
 // ---------- The page content (the part between the site header and footer) ----------
 function body(p){
 const ph=photos(p),cf=configs(p),am=amenities(p),appr=(p.approvals||[]).filter(Boolean),d=String(p.desc||"").trim();
@@ -178,7 +282,7 @@ return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">
 ${ph.length>1?`<div class="thumbs">${ph.map((s,i)=>`<button type="button" class="th${i?"":" on"}" data-src="${esc(photoSrc(s))}" aria-label="Photo ${i+1}"><img src="${esc(photoSrc(s))}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
 <div class="ptop">${devName(p)?`<div class="dev sans">${esc(devName(p))}</div>`:""}<h1>${esc(p.title)}</h1>
 <div class="loc sans">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">View on map</a></div>
-<div class="pr">${esc(priceFrom(p))}</div>${pmax(p)>num(p.price)?`<div class="sans mut">${esc(priceRange(p))}</div>`:""}${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}</div>`:""}
+<div class="pr">${esc(priceFrom(p))}</div>${pmax(p)>num(p.price)?`<div class="sans mut">${esc(priceRange(p))}</div>`:""}${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}${offerTill(p)}</div>`:""}
 <div class="badges sans">${p.listing?`<span>${isRent(p)?"For rent":"For sale"}</span>`:""}${p.type?`<span>${esc(p.type)}</span>`:""}${possLabel(p)&&p.stage!=="Ready to move"?`<span>🔑 Possession ${esc(possLabel(p))}</span>`:""}${appr.map(a=>`<span class="ok">✓ ${esc(a)} approved</span>`).join("")}</div>
 ${stageNote(p)?`<div class="note sans">${esc(stageNote(p))}</div>`:""}</div>
 <div class="facts sans">${facts.map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join("")}</div>
@@ -189,7 +293,7 @@ ${am.length?`<section><h2>Amenities &amp; highlights</h2><ul class="am sans">${a
 ${plans(p).length?`<section><h2>Floor plans</h2><div class="plans sans">${plans(p).map(r=>`<a href="${esc(photoSrc(r[1]))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(r[1]))}" alt="${esc(r[0])} floor plan" loading="lazy"><span>${esc(r[0])}</span></a>`).join("")}</div></section>`:""}
 ${isRent(p)?"":`<div class="bro sans"><span>📄 Want the full brochure and all floor plans?</span><a class="btn wa" href="${esc(waLink(brochureText(p)))}" target="_blank" rel="noopener">Get brochure on WhatsApp</a></div>`}
 <section><h2>Location</h2><div class="mapw"><iframe src="${esc(mapEmbed(p))}" title="Map: ${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-<div class="sans small mut mapl">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div>
+<div class="sans small mut mapl">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div><div class="sans small arl" id="arl"></div>
 ${nearby(p).length?`<h3 class="sans nh">Nearby</h3><ul class="near sans">${nearby(p).map(r=>`<li><i>${nearIcon(r[0],r[1])}</i><span><b>${esc(r[1])}</b><small>${esc(r[0])}</small></span>${r[2]?`<em>${esc(r[2])}</em>`:""}</li>`).join("")}</ul><div class="sans small mut">Distances and travel times are approximate, as published by the developer${nearby(p).some(r=>/≈/.test(r[2]||""))?"; ≈ marks a straight-line distance measured from the developer's map, and the road is usually longer":""}.</div>`:""}</section>
 ${d?`<section><h2>About ${esc(p.title)}</h2>${d.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join("")}</section>`:""}
 ${rera?`<section class="sans small mut">Project K-RERA: <b>${esc(rera)}</b></section>`:""}
@@ -197,7 +301,7 @@ ${!isRent(p)&&num(p.price)?calcHtml(p):""}
 <section class="faq"><h2>Frequently asked questions</h2>${faqs(p).map(([q,a],i)=>`<details class="sans"${i?"":" open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <section id="sim" hidden></section>
 </div>
-<aside class="pside"><div class="enq" id="enquire"><div class="pr">${esc(priceFrom(p))}</div>${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}</div>`:""}<div class="sans mut small">${esc(p.title)}, ${esc(p.loc||p.city||"")}</div>
+<aside class="pside"><div class="enq" id="enquire"><div class="pr">${esc(priceFrom(p))}</div>${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}${offerTill(p)}</div>`:""}<div class="sans mut small">${esc(p.title)}, ${esc(p.loc||p.city||"")}</div>
 <a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp enquiry</a><a class="btn o" href="tel:+${PHONE}">📞 Call ${PHONE_TXT}</a>
 <form id="eqf" class="sans" onsubmit="return false"><b>Get the price list &amp; floor plans</b>
 <input id="eqn" placeholder="Your name" maxlength="60" autocomplete="name">
@@ -255,6 +359,7 @@ ${body(p)}
 ${FOOTER}
 <script>window.MV_PROJECT=${JSON.stringify(data).replace(/</g,"\\u003c")};</script>
 <script src="/firebase-config.js"></script>
+<script src="/areas.js"></script>
 <script src="/project.js"></script>
 </body>
 </html>
@@ -293,6 +398,9 @@ for(const p of list){const s=pslug(p);if(seen.has(s))continue;seen.add(s);
 out.push({path:"projects/"+s+".html",data:new TextEncoder().encode(pageHtml(p))});
 out.push({path:"projects/img/"+s+".jpg",data:new Uint8Array(await (await previewBlob(p)).arrayBuffer())})}
 const urls=["/"].concat([...seen].map(s=>"/projects/"+s));
+// Locality pages: localities/index.html (the list) and one page per area
+if(AREAS().length){out.push({path:"localities/index.html",data:new TextEncoder().encode(areaPageHtml(null,list))});urls.push("/localities/");
+for(const a of AREAS()){out.push({path:"localities/"+a.s+".html",data:new TextEncoder().encode(areaPageHtml(a,list))});urls.push("/localities/"+a.s)}}
 out.push({path:"sitemap.xml",data:new TextEncoder().encode(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`)});
 return out}
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -319,7 +427,7 @@ async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{
 
 // ---------- Running on a project page ----------
 function show(p){const m=document.getElementById("pg");m.dataset.id=p.id;m.innerHTML=body(p);
-document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p;addRecent(p.id);favUI();calcRun();loadSimilar(p);
+document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p;addRecent(p.id);favUI();calcRun();loadSimilar(p);fillAreaLink(p);
 // FAQ details for Google search results
 let ld=document.getElementById("faqld");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="faqld";document.head.appendChild(ld)}ld.textContent=faqLd(p)}
 let cur=null,allP=null;
@@ -339,13 +447,16 @@ window.open(waLink(msg),"_blank","noopener")}
 else if(t.closest("#shr")&&cur){const u=pageUrl(cur),txt=cur.title+" · "+priceFrom(cur)+" · "+place(cur);
 if(navigator.share){try{await navigator.share({title:cur.title,text:txt,url:u})}catch(x){}return}
 try{await navigator.clipboard.writeText(u);document.getElementById("shm").innerHTML='Link copied ✓ · <a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt+"\n"+u)+'">Share on WhatsApp</a>'}catch(x){window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+u),"_blank","noopener")}}})}
-async function runPage(){const m=document.getElementById("pg");if(!m)return;wire();
+async function runPage(){const m=document.getElementById("pg");if(!m)return;
+const ls=m.dataset.area||(location.pathname.match(/^\/localities(?:\/([a-z0-9-]{1,80}))?(?:\.html|\/)?$/)||[])[1]||(/^\/localities\/?$/.test(location.pathname)?"*":"");
+if(ls){await needAreas();await runArea(ls);return}
+wire();
 if(window.MV_PROJECT)cur=window.MV_PROJECT;if(m.dataset.id){addRecent(m.dataset.id);favUI();calcRun()}
 try{if(m.dataset.id){const p=await fetchOne(m.dataset.id);if(p===null)gone();else if(p)show(p)}
 else{const s=(location.pathname.match(/^\/projects\/([a-z0-9-]{1,80})(?:\.html)?\/?$/)||[])[1];if(!s)return;
 m.innerHTML='<div class="gone mut">Loading project…</div>';const all=allP=await fetchAll(),p=all.find(x=>pslug(x)===s);if(p)show(p);else gone()}}
 catch(x){console.warn("Could not load the latest project details",x);if(!m.dataset.id)gone()}}
 
-window.MVP={slug,pslug,pageUrl,sig,pageHtml,previewBlob,buildAll,zip,fetchAll,priceFrom,extra,EXTRA,isSitePhoto,possLabel,isPoss,favs,toggleFav,addRecent,show,current:()=>cur,recent:()=>getIds("mvRecent")};
+window.MVP={slug,pslug,pageUrl,sig,pageHtml,previewBlob,buildAll,zip,fetchAll,priceFrom,extra,EXTRA,isSitePhoto,possLabel,isPoss,favs,toggleFav,addRecent,show,current:()=>cur,areaOf,areaProjects,recent:()=>getIds("mvRecent")};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runPage);else runPage();
 })();
