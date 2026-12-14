@@ -1,0 +1,57 @@
+# Rebuilds the project pages, locality pages, WhatsApp preview pictures and sitemap.xml
+# from the live listings, so you never have to download and upload them from Admin.
+# Runs by itself twice a day. To run it now: GitHub > Actions > "Build project pages" > Run workflow.
+name: Build project pages
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # 2:00 am India time
+    - cron: "30 8 * * *"    # 2:00 pm India time
+  workflow_dispatch:
+    inputs:
+      force_pictures:
+        description: "Redraw every WhatsApp preview picture (only needed after a design change)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fonts for the preview pictures
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-dejavu-core fonts-liberation > /dev/null
+
+      - name: Picture library
+        run: npm install --no-save --no-audit --no-fund @napi-rs/canvas@0.1
+
+      - name: Build pages
+        env:
+          FORCE_PICTURES: ${{ inputs.force_pictures }}
+        run: node .github/build-pages.mjs
+
+      - name: Save changes to the website
+        run: |
+          git add projects localities sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "MahaVruksha page builder"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update project and locality pages"
+          git pull -q --rebase
+          git push -q
