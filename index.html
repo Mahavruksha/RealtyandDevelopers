@@ -206,7 +206,7 @@ footer a{color:#fff}
 .vm-dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mut);animation:vmd 1s infinite}.vm-dots i:nth-child(2){animation-delay:.15s}.vm-dots i:nth-child(3){animation-delay:.3s}
 @keyframes vmd{0%,80%,100%{opacity:.25}40%{opacity:1}}
 #vmfab{position:fixed;right:16px;bottom:16px;z-index:49;display:none;border-radius:28px;padding:12px 18px;box-shadow:0 8px 24px rgba(10,40,25,.3)}
-#vmfab.show{display:block}
+#vmfab.show{display:block}@media(max-width:600px){#vmfab span{display:none}#vmfab{width:56px;height:56px;padding:0;border-radius:50%;font-size:27px;line-height:56px;text-align:center}#vmfab.show{display:block}}
 @media(max-width:600px){#vm{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;height:100dvh;border-radius:0;border:0}.vm-in input{font-size:16px}#vmfab{right:12px;bottom:12px}}
 /* ===== Redesign (December 2026): green, cream and gold; works on phones ===== */
 a{color:var(--g)}
@@ -263,7 +263,7 @@ header{display:flex;align-items:center;gap:18px;padding:10px 4vw;border-bottom:1
 /* Search box and Vruksha Mitra card, overlapping the bottom of the banner */
 .hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:30px 4vw 22px;text-align:center}.hero h1{font-size:clamp(28px,4.4vw,44px);color:var(--navy)}.hero>p{color:var(--mut);margin:8px 0 20px}
 .hv .hero{background:none;padding:0 4vw 6px;margin-top:-64px;position:relative;z-index:3;text-align:left}.hv .hero>h1,.hv .hero>p{display:none}
-body:not(.hv) .hero2,body:not(.hv) .why2,body:not(.hv) .about{display:none}.pw:has(.promo[hidden]){display:none}
+body:not(.hv) .hero2,body:not(.hv) .why2,body:not(.va) .about,body:not(.hv) .qs,body:not(.hv) #lstrip,body:not(.vs) #sellw{display:none}.pw:has(.promo[hidden]){display:none}
 .hv .hero .box{box-shadow:0 16px 44px rgba(10,40,25,.16);border-radius:18px}
 .vmh{background:linear-gradient(160deg,var(--cream),var(--soft));border:1px solid var(--gold2)!important}
 .vm-nm{font-size:20px}
@@ -305,12 +305,46 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 .flegal{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:14px 4vw calc(14px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:#a9c2b4}
 @media(max-width:760px){.fw{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 5vw}.flegal{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.qs{position:relative;z-index:4;max-width:1240px;width:calc(100% - 8vw);margin:-56px auto 0;background:var(--card);border-radius:18px;box-shadow:0 16px 44px rgba(10,40,25,.16);display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:center;padding:10px 10px 10px 4px}
+.qf{display:flex;align-items:center;gap:12px;padding:8px 16px;border-right:1px solid var(--line);min-width:0;cursor:pointer;border-radius:0}
+.qf:nth-child(4){border-right:0}.qf>svg{width:22px;height:22px;flex:none;color:var(--g)}
+.qf span{display:flex;flex-direction:column;min-width:0;flex:1}.qf small{font:13px var(--tx);color:var(--mut);margin-bottom:2px}
+.qs .qf select,.qs .qf input{border:0;background:transparent;padding:2px 0;font:600 16px var(--tx);color:var(--ink);width:100%;min-height:0;box-shadow:none;border-radius:0;text-overflow:ellipsis}
+.qs .qf input::placeholder{color:var(--ink);opacity:.8;font-weight:600}
+.qf:focus-within{background:var(--soft);border-radius:12px}.qs .qf :focus-visible{outline:0}
+.qgo{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;margin-left:6px;font-size:16px}.qgo svg{width:18px;height:18px}
+.hv .hero{margin-top:0;padding:16px 4vw 6px}.hv .hero .sx{display:none}.hv .hgrid{grid-template-columns:minmax(0,1fr);max-width:1240px}
+.hv .vmh{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;padding:14px 20px;box-shadow:none}.hv .vmh .vm-hd{align-items:center}.hv .vmh .vm-kb{margin:0;padding:0;border:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hv .vmh .vm-kbl{margin:0}.hv .vmh .btn{width:auto;flex:none}
+.hv #side{display:none!important}.hv #chips{display:none}
+.hv .main>.bar{display:flex;align-items:center;gap:18px;margin:6px 0 20px}.hv .main>.bar:before,.hv .main>.bar:after{content:"";flex:1;height:1px;background:var(--line)}
+.hv #count{order:1;margin:0;font-size:clamp(26px,3vw,34px);color:var(--navy);text-align:center}.hv .main>.bar:after{order:2}
+.hv #viewall{order:3;background:none;border:0;color:var(--g);padding:0;font-weight:600;box-shadow:none;min-height:0;white-space:nowrap}
+.hv #grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card.hc{border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 22px rgba(10,40,25,.10);border:1px solid var(--line);cursor:pointer;transition:transform .2s,box-shadow .2s;padding:0}
+.card.hc:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,40,25,.16)}
+.hci{position:relative;aspect-ratio:16/10;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center}.hci i{font-style:normal;font-size:40px}
+.hci:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.hct{position:absolute;top:12px;left:12px;background:#0f4a32;color:#fff;font:600 12.5px var(--tx);padding:4px 11px;border-radius:999px;z-index:1}
+.hcl{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;color:#fff;font:600 13px var(--tx);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.5)}.hcl svg{width:14px;height:14px;flex:none}
+.hcb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}.hcb>div{min-width:0}
+.hcb b{display:block;font:600 15.5px/1.3 var(--tx);color:var(--ink)}.hcb small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.hcg{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:var(--onG);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+@media(max-width:1200px){.hv #grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.hv #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hv .main>.bar:before{display:none}.hv #count{text-align:left}}
+@media(max-width:820px){.hv .main>.bar{flex-wrap:nowrap;gap:10px}.hv .main>.bar:after{display:none}.hv #count{font-size:24px;flex:1}}
+@media(max-width:600px){.hv .vmh .vm-kb{display:none}.hv .vmh{padding:12px 14px;gap:10px}.hv .vmh .vm-sub{font-size:12.5px}
+.why2 .wy{display:grid;grid-template-columns:1fr 1fr;gap:8px}.why2 .wy>div{margin:0;padding:10px;font-size:13px;line-height:1.3;border:0;min-width:0}.why2 .wy>div:last-child{grid-column:1/-1}.why2 .wy>div:before,.why2 .wy>div:after{display:none}}
+@media(max-width:480px){.hcb{padding:9px 10px;gap:6px}.hcb b{font-size:14px}.hcb small{font-size:12px}.hcg{width:28px;height:28px;font-size:15px}.hcl{font-size:11.5px;left:8px;bottom:7px}.hct{top:8px;left:8px;font-size:11.5px;padding:3px 9px}.hv #viewall{font-size:14px}}.hv .cols{grid-template-columns:minmax(0,1fr)}
+.lst{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding:22px 26px;border:1px solid var(--gold2);border-radius:18px;background:var(--cream);margin:30px 0 34px}.lst b{display:block;font:400 24px/1.25 var(--hd);color:var(--navy);margin-bottom:4px}.lst span{color:var(--mut)}
+.va #home>:not(.about),.vs #home>:not(#sellw){display:none!important}.vs #sellw{padding-top:22px;padding-bottom:44px}.vs #sellw .sell{margin-top:0}
+@media(max-width:900px){.qs{grid-template-columns:1fr 1fr;width:calc(100% - 6vw);margin-top:-44px;padding:8px;gap:6px}.qf{border-right:0;padding:8px 10px;background:var(--soft);border-radius:12px;gap:8px}.qf>svg{width:18px;height:18px}.qs .qf select,.qs .qf input{font-size:15px}.qf small{font-size:12px}.qgo{grid-column:1/-1;margin:2px 0 0;padding:13px}}
+@media(max-width:600px){.hv .vmh{flex-direction:column;align-items:stretch}.hv .vmh .btn{width:100%}.lst{padding:18px}.lst .btn{width:100%;justify-content:center}}
 #about,#sell,#why,#trust{scroll-margin-top:84px}@media(max-width:1240px){#about,#sell,#why,#trust{scroll-margin-top:104px}}</style>
 </head>
 <body class="hp">
-<div class="topbar"><div class="tb"><span class="r">K-RERA<span class="rl"> Agent Reg. No</span>: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></span><span class="tbx"><a id="tbr" href="https://share.google/CyGmuWKH6llvCCUhg" target="_blank" rel="noopener"><span class="st">★</span> 5.0 on Google · 56 reviews</a><a class="ph" href="tel:+919980802017">Call +91-99808 02017</a></span></div></div>
+<div class="topbar"><div class="tb"><span class="r">K-RERA<span class="rl"> Agent Reg. No</span>: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></span><span class="tbx"><a id="tbr" href="https://share.google/CyGmuWKH6llvCCUhg" target="_blank" rel="noopener"><span class="st">★</span> 5.0 on Google · 65 reviews</a><a class="ph" href="tel:+919980802017">Call +91-99808 02017</a></span></div></div>
 <header><a class="logo" href="#" aria-label="MahaVruksha Realty and Developers, home"><img class="lmk lmk-l" src="./logo-mark.svg" alt="" width="52" height="52"><img class="lmk lmk-d" src="./logo-mark-dark.svg" alt="" width="52" height="52"><span><b>MahaVruksha</b><small>Realty &amp; Developers</small></span></a><span class="tagl">Your Trust, Our Commitment</span>
-<nav id="mainnav" aria-label="Main"><a href="#" id="navh">Home</a><a href="#properties" id="navp">Properties</a><a href="/localities/">Localities</a><a href="#groupdeals" id="navg">Group Deals</a><a href="#mitra" class="vmn">🌳 Vruksha Mitra</a><a href="#sell">List Property</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#shortlist" id="navs" hidden>❤️ Shortlist <b id="favn"></b></a></nav>
+<nav id="mainnav" aria-label="Main"><a href="#" id="navh">Home</a><a href="#properties" id="navp">Properties</a><a href="/localities/">Localities</a><a href="#groupdeals" id="navg">Group Deals</a><a href="#mitra" class="vmn">🌳 Vruksha Mitra</a><a href="#sell" id="navl">List Property</a><a href="#about" id="nava">About</a><a href="#contact">Contact</a><a href="#shortlist" id="navs" hidden>❤️ Shortlist <b id="favn"></b></a></nav>
 <a class="hwa" href="https://wa.me/919980802017?text=Hello%20MahaVruksha%2C%20I%20am%20looking%20for%20a%20property." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp Us</span></a></header>
 
 <section id="home">
@@ -321,6 +355,12 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 <div class="cta"><a class="p" href="#properties">Explore Properties <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="o" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z"/></svg>Contact Us</a></div></div></div></div>
 <div class="h2d" id="h2d"><button type="button" class="on" aria-label="Photo 1"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button></div>
 </div>
+<form class="qs" id="qs" role="search" aria-label="Quick property search">
+<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><small>Property Type</small><select id="qsT"><option value="">All Types</option></select></span></label>
+<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><input id="qsL" list="qsLl" placeholder="Area, project or builder" autocomplete="off"><datalist id="qsLl"></datalist></span></label>
+<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h11M7 9.5h11M9 5c5 0 7 1.4 7 4.5S14 14 9 14h-2l8 7"/></svg><span><small>Budget</small><select id="qsB"><option value="">Any Budget</option></select></span></label>
+<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><small>Property Status</small><select id="qsS"><option value="">All Status</option><option>Ready to move</option><option>Ongoing</option><option>New launch</option><option>Pre-launch</option><option>Upcoming</option><option value="Rent">For rent</option></select></span></label>
+<button class="btn qgo" id="qsgo" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search</span></button></form>
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
 <div class="hgrid"><div class="box sx"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button><button data-l="Pre-launch">Pre-launch</button><button data-l="New launch">New launch</button><button data-l="Ongoing">Ongoing</button><button data-l="Ready to move">Ready to move</button><button data-l="Upcoming">Upcoming</button></div>
 <div class="row"><div class="q"><input id="q" placeholder="City, locality, project or developer" aria-label="Search city, locality, project or developer" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug"><div class="sug" id="sug" role="listbox" hidden></div></div>
@@ -331,12 +371,14 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 <div class="vm-kb"><div class="vm-kbl">Know before you buy:</div><div class="vm-tp"><button data-vmt="approvals">Approvals</button><button data-vmt="khata">e-Khata</button><button data-vmt="stamp">Stamp duty</button><button data-vmt="loan">Home loans</button><button data-vmt="more" class="vm-more">More…</button></div></div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
 <section class="why2" id="why" aria-labelledby="whyh"><div class="ttl"><h2 id="whyh">Why Choose MahaVruksha?</h2></div><div class="wy">
 <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Zm-1.3 14.2-3.9-3.9 1.4-1.4 2.5 2.5 5.1-5.1 1.4 1.4Z"/></svg>Trusted &amp; Transparent Services</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a5.8 5.8 0 0 1 7.2-.8l.5.3a3.6 3.6 0 0 0 2.6.5L22 6"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1.4 1.4 0 0 0 2-2M3 4h8"/></svg>Expert Guidance</div><div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Prime Locations in Bengaluru</div><div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M12 11.5c-3.3 0-6 1.8-6 4.5V19h12v-3c0-2.7-2.7-4.5-6-4.5ZM5 12.5c-2.2 0-4 1.2-4 3V18h3.5v-2c0-1.3.5-2.5 1.4-3.4A6 6 0 0 0 5 12.5Zm14 0a6 6 0 0 0-.9.1c.9.9 1.4 2.1 1.4 3.4v2H23v-2.5c0-1.8-1.8-3-4-3Z"/></svg>Group Deals for Better Opportunities</div><div><svg viewBox="0 0 120 120" aria-hidden="true"><mask id="wym" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M60 27.5 L78.5 44 L73 44 L73 63 L47 63 L47 44 L41.5 44 Z" fill="#000"/></mask><g fill="currentColor" mask="url(#wym)"><circle cx="60" cy="42" r="27"/><circle cx="37" cy="55" r="19.5"/><circle cx="83" cy="55" r="19.5"/><circle cx="45.5" cy="32" r="16"/><circle cx="74.5" cy="32" r="16"/><circle cx="60" cy="58" r="19"/><path d="M54.5 74 L65.5 74 C65 84 67 92 79 99.5 L41 99.5 C53 92 55 84 54.5 74 Z"/></g><path d="M14 103.5 Q60 99.8 106 103.5 Q60 107.2 14 103.5 Z" fill="#c99a4b"/></svg>Building a Greener Tomorrow</div></div></section>
-<div class="wrap pw"><div class="ttl"><h2>Offers &amp; Featured Projects</h2></div><div class="promo" id="promo" aria-roledescription="carousel" aria-label="Offers and featured projects"><div class="psk"><div></div><div><i></i><i></i><i></i></div></div></div></div>
-<div class="partners"><div class="pt">Our Partner Developers</div><div class="mq"><div class="track" id="trk"></div></div></div>
 <div class="wrap"><div class="gban" id="gban" hidden></div><div class="cols"><div class="main"><div class="bar"><h2 id="count"></h2><a class="btn o" id="viewall" href="#properties" hidden>View all</a><select id="sort" style="width:auto"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
 <div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
 <div class="grid" id="grid"></div><div id="homex"></div></div>
 <aside class="side" id="side" hidden><div class="gp"><div class="gh">🤝 Group Deals</div><div class="gs">Join other buyers of the same project. When enough join, we try to negotiate a bulk deal with the builder for the whole group. A discount is not guaranteed and applies only if the builder confirms it in writing.</div><div class="vt" id="gvt"><div class="vtr" id="gtrk"></div></div></div></aside></div></div>
+<div class="wrap pw"><div class="ttl"><h2>Current Offers</h2></div><div class="promo" id="promo" aria-roledescription="carousel" aria-label="Offers and featured projects"><div class="psk"><div></div><div><i></i><i></i><i></i></div></div></div></div>
+<div class="wrap" id="trust"><div id="tsm"></div></div>
+<div class="partners"><div class="pt">Our Partner Developers</div><div class="mq"><div class="track" id="trk"></div></div></div>
+<div class="wrap" id="lstrip"><div class="lst"><div><b>Own a flat, villa or plot?</b><span>List it with us. We verify it and bring you genuine buyers or tenants. Free to send.</span></div><a class="btn" href="#sell">List your property →</a></div></div>
 <section class="about" id="about" aria-labelledby="abh"><div class="ab"><div>
 <span class="kick">About us</span><h2 id="abh">MahaVruksha Realty &amp; Developers</h2>
 <p>We are a K-RERA registered real estate agency based in Whitefield, Bengaluru. We help families and investors find the right apartment, villa, plot or farmland in Bengaluru, with honest advice from the first call to registration.</p>
@@ -347,13 +389,13 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Group deals</b>Buyers of the same project join together so we can ask the builder for a better price.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Know before you buy</b>Approvals, e-Khata, stamp duty and home loans explained in plain words.</span></li>
 </ul></div>
-<div class="abc"><div class="rt"><b id="abr">5.0</b><div><div class="stars" aria-hidden="true">★★★★★</div><div id="abn">56 reviews on Google</div></div></div>
+<div class="abc"><div class="rt"><b id="abr">5.0</b><div><div class="stars" aria-hidden="true">★★★★★</div><div id="abn">65 reviews on Google</div></div></div>
 <dl><div><dt>Office</dt><dd>D-211, 3rd Cross Road, Kaveri Layout, Kodigehalli, Whitefield, Bengaluru 560067</dd></div>
 <div><dt>Call or WhatsApp</dt><dd><a href="tel:+919980802017">+91-99808 02017</a></dd></div>
 <div><dt>K-RERA Agent Reg. No</dt><dd>PRM/KA/RERA/1251/446/AG/261103/008090</dd></div></dl>
 <div class="btns"><a class="btn" href="https://wa.me/919980802017?text=Hello%20MahaVruksha%2C%20I%20am%20looking%20for%20a%20property." target="_blank" rel="noopener">WhatsApp Us</a><a class="btn o" href="https://share.google/CyGmuWKH6llvCCUhg" target="_blank" rel="noopener">Read Google reviews</a></div></div>
 </div></section>
-<div class="wrap" id="trust"><div id="tsm"></div>
+<div class="wrap" id="sellw">
 <div class="sell" id="sell"><div class="sl"><h2>🏡 List your property with us</h2><p>Selling or renting out a flat, villa, house or plot? Tell us about it. We call you to check the details and agree terms, then bring you genuine buyers or tenants.</p><ul><li>Free to send, no obligation</li><li>We verify the documents before we list it</li><li>Your number is never shown on the website</li></ul></div>
 <form id="sf" class="sr" onsubmit="return false"><input id="sw" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="sg"><label>I want to<select id="sp"><option>Sell</option><option>Rent out</option></select></label><label>Property type<select id="st"><option>Apartment</option><option>Villa</option><option>Independent house</option><option>Plot</option><option>Commercial</option><option>Farmland</option></select></label></div>
@@ -391,7 +433,7 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 <div class="vm-log" id="vmlog" aria-live="polite"></div>
 <form class="vm-in" onsubmit="return false"><input id="vmt" placeholder="Type your answer or question..." maxlength="200" autocomplete="off"><button class="btn" id="vmsend">Send</button></form>
 <div class="vm-dis">Guidance only, not financial advice. Prices are indicative and change over time. Typed questions may be answered by AI; don't type personal details.</div></div>
-<button class="btn" id="vmfab">🌳 Ask Vruksha Mitra</button>
+<button class="btn" id="vmfab" aria-label="Ask Vruksha Mitra">🌳<span> Ask Vruksha Mitra</span></button>
 
 <script src="firebase-config.js"></script>
 <script src="areas.js"></script>
@@ -426,7 +468,7 @@ function priceLabels(){const l=$("#l");if(!l)return;const r=l.value==="Rent";$("
 const fmt=p=>p>=1e7?"₹"+ +(p/1e7).toFixed(2)+" Cr":p>=1e5?"₹"+ +(p/1e5).toFixed(2)+" Lakh":"₹"+Number(p).toLocaleString("en-IN");
 // loading: the listings have not arrived yet. The page shows placeholders (and the last banner this visitor saw) instead of the sample listings.
 let loading=!!configured;setTimeout(()=>{if(loading){loading=false;render()}},8000);
-let props=[],allProps=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",type:"",bud:"",beds:0,poss:"",q:"",sort:"new",city:"",dev:"",appr:[],group:false};
+let props=[],allProps=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",type:"",bud:"",beds:0,poss:"",q:"",area:"",sort:"new",city:"",dev:"",appr:[],group:false};
 // Possession (Admin field, saved as "2028-12"). Ready-to-move projects count as ready whatever the date says.
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],YEAR0=new Date().getFullYear();
 const isPoss=s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s||"");
@@ -454,6 +496,9 @@ const favList=()=>byIds(favIds());
 const recentList=()=>window.MVP?byIds(MVP.recent()).slice(0,8):[];
 let cmpSel=null; // ids ticked for "Compare" on the shortlist page (up to 3)
 function favCount(){const n=favIds().length;$("#navs").hidden=!n;$("#favn").textContent=n}
+// Home page "Featured Properties": photo, type, place, name and an arrow
+const TPL={Apartment:"Apartments",Villa:"Villas",Plot:"Plots",Farmland:"Farmland",Commercial:"Commercial"};
+function homeCard(p){const s=imgSrc(p);return `<div class="card hc" data-id="${esc(p.id)}"><div class="hci" style="${s?`background-image:url('${s}')`:""}">${s?"":`<i>${ICON[p.type]||"🏠"}</i>`}${p.type?`<span class="hct">${esc(TPL[p.type]||p.type)}</span>`:""}<span class="hcl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(String(p.loc||cityName(p.city)||"").replace(/\s*\([^)]*\)/g,""))}</span></div><div class="hcb"><div><b>${esc(p.title)}</b><small>${p.price?"From "+esc(fmt(p.price)):"Price on request"}${p.beds?" · "+fmtB(p)+" BHK":""}</small></div><span class="hcg" aria-hidden="true">→</span></div></div>`}
 function cardHtml(p){const on=favIds().includes(p.id),pt=possTxt(p);
 return `<div class="card" data-id="${esc(p.id)}"><div class="img" style="${imgSrc(p)?`background-image:url('${imgSrc(p)}')`:""}">${imgSrc(p)?"":ICON[p.type]||"🏠"}${stgTag(p)}${(p.approvals||[]).length?`<span class="tag">${esc(p.approvals[0])} Approved${p.approvals.length>1?" +"+(p.approvals.length-1):""}</span>`:""}<button class="fv${on?" on":""}" data-fv="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?"Remove from":"Save to"} shortlist: ${esc(p.title)}" title="${on?"Remove from shortlist":"Save to shortlist"}">${on?"❤️":"♡"}</button></div>
 <div class="cb"><div class="price">${fmtP(p)}${p.listing==="Rent"?" /mo":""}</div><h3 style="font-size:16px;margin:2px 0">${esc(p.title)}</h3>
@@ -479,7 +524,7 @@ const normPlace=s=>PLACE.reduce((t,[re,to])=>t.replace(re,to),String(s||"").toLo
 const cityName=c=>{c=String(c||"").trim();const n=normPlace(c);const hit=PLACE.find(([re,to])=>to===n);return hit?n.charAt(0).toUpperCase()+n.slice(1):c};
 // Pages: "home" (featured projects + developer tiles), "all" (#properties, every listing with filters)
 // and "dev" (#developer/sobha etc., one developer's projects). F.dev "~" = listings without a developer.
-let VIEW="home";const FEAT=6,TITLE0=document.title;
+let VIEW="home";const FEAT=8,TITLE0=document.title;
 const slug=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 const devName=s=>s==="others"?"~":DEV.find(d=>slug(d)===s)||"";
 const devSlug=d=>d==="~"?"others":slug(d);
@@ -532,7 +577,7 @@ return [...G.entries()].sort((a,b)=>(a[0]==="~")-(b[0]==="~")||b[1].length-a[1].
 return `<a class="dt" href="#developer/${devSlug(d)}"><div class="img" style="${pic?`background-image:url('${imgSrc(pic)}')`:""}">${pic?"":"🏙️"}</div><div class="cb"><h3>${esc(devLabel(d))}${d==="~"?" projects":""}</h3><div class="meta">${L.length} propert${L.length==1?"y":"ies"} · from ${min}</div><div class="meta">${esc(locs.slice(0,3).join(", "))}${locs.length>3?" and more":""}</div><div class="go">View projects →</div></div></a>`}).join("")}
 function list(){let a=(demo?SAMPLE:props).filter(inTab);
 const q=normPlace(F.q).split(/[\s,]+/).filter(Boolean);if(q.length)a=a.filter(p=>{const h=normPlace([p.title,p.city,p.loc,p.dev].join(" "));return q.every(w=>h.includes(w))});
-if(F.type)a=a.filter(p=>p.type===F.type);if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
+if(F.area&&window.MVP&&MVP.areaOf)a=a.filter(p=>(MVP.areaOf(p)||{}).n===F.area);if(F.type)a=a.filter(p=>p.type===F.type);if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
 if(F.beds)a=a.filter(p=>(p.bedsMax||p.beds)>=F.beds);if(F.poss&&F.listing!=="Rent")a=a.filter(possOk);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>pmax(p)>=l&&p.price<=h)}
 a.sort((x,y)=>F.sort==="lo"?x.price-y.price:F.sort==="hi"?y.price-x.price:(y.t||0)-(x.t||0));return a}
 function render0(){const base=(demo?SAMPLE:props).filter(inTab),cities=[...new Set((demo?SAMPLE:props).map(p=>cityName(p.city)).filter(Boolean))].sort(); // chips list every city we have projects in, whichever tab is open
@@ -541,12 +586,12 @@ const home=VIEW==="home",fav=VIEW==="fav",a=home?homeList():fav?favList():list()
 $("#chips").hidden=fav;if(fav){$("#sort").hidden=true;$("#viewall").hidden=true;$("#devbar").hidden=true;$("#demo").hidden=!demo;$("#count").textContent="Your shortlist"+(a.length?" ("+a.length+")":"");
 $("#homex").innerHTML=a.length?compareHtml(a)+`<div class="favbar"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Hello MahaVruksha, these are the projects on my shortlist. Please share prices, floor plans and site-visit details:\n"+a.map((p,i)=>(i+1)+". "+p.title+" ("+[p.loc,p.city].filter(Boolean).join(", ")+")"+(window.MVP&&!demo?" "+MVP.pageUrl(p):"")).join("\n"))}">💬 Send my shortlist on WhatsApp</a><button class="btn o" id="favclr">Clear shortlist</button></div><div class="meta" style="margin-top:8px">Your shortlist is saved only in this browser, on this device.</div>`:"";
 $("#grid").innerHTML=a.length?a.map(cardHtml).join(""):`<div class="empty" style="grid-column:1/-1">Your shortlist is empty. Tap the ♡ on any project to save it here, then compare up to 3 side by side. <a href="#properties">See all properties</a></div>`;return}
-$("#sort").hidden=home;$("#viewall").hidden=!home||total<=a.length;$("#viewall").textContent="View all "+total+" →";
-$("#count").textContent=home?"Featured projects":F.dev==="~"?a.length+" propert"+(a.length==1?"y":"ies")+": our own & other projects":!F.dev&&isStageTab(F.listing)?a.length+" "+F.listing.toLowerCase()+" project"+(a.length==1?"":"s"):a.length+" propert"+(a.length==1?"y":"ies")+(F.dev?" by "+F.dev:F.listing==="All"?" available":F.listing==="Rent"?" for rent":" for sale");
+$("#sort").hidden=home;$("#viewall").hidden=!home||total<=a.length;$("#viewall").textContent="View All Projects →";
+$("#count").textContent=home?"Featured Properties":F.dev==="~"?a.length+" propert"+(a.length==1?"y":"ies")+": our own & other projects":!F.dev&&isStageTab(F.listing)?a.length+" "+F.listing.toLowerCase()+" project"+(a.length==1?"":"s"):a.length+" propert"+(a.length==1?"y":"ies")+(F.dev?" by "+F.dev:F.listing==="All"?" available":F.listing==="Rent"?" for rent":" for sale");
 $("#devbar").hidden=!F.dev||home;$("#devbar").innerHTML=F.dev?`${F.dev==="~"?"Projects by MahaVruksha and other developers. Call us for current prices and a site visit.":`All <b>${esc(F.dev)}</b> projects we offer. Prices are starting prices published by the developer; GST, registration and other charges are extra. Call us for current offers and a site visit.`} · <a href="#properties">See all properties</a>`:"";$("#demo").hidden=!demo;
 const rv=home?recentList():[];$("#trust").hidden=!home;
-$("#homex").innerHTML=home?(rv.length?`<div class="bar" style="margin-top:30px"><h2>Recently viewed</h2></div><div class="rv">${rv.map(cardHtml).join("")}</div>`:"")+`<div class="bar" style="margin-top:30px"><h2>Browse by developer</h2></div><div class="devs">${devTiles()}</div>${locTiles()}<div class="allbtn"><a class="btn" href="#properties">See all ${total} properties</a></div>`:"";
-$("#grid").innerHTML=a.length?a.map(cardHtml).join(""):`<div class="empty" style="grid-column:1/-1">${!F.dev&&isStageTab(F.listing)&&!base.length?`No ${F.listing.toLowerCase()} projects are listed right now. New launches come to us first: call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you before they open.`:"No properties match your filters. Try widening your search."}</div>`}
+$("#homex").innerHTML=home?(rv.length?`<div class="bar" style="margin-top:30px"><h2>Recently viewed</h2></div><div class="rv">${rv.map(cardHtml).join("")}</div>`:"")+`<div class="allbtn"><a class="btn" href="#properties">See all ${total} properties</a></div>`:"";
+$("#grid").innerHTML=a.length?a.map(home?homeCard:cardHtml).join(""):`<div class="empty" style="grid-column:1/-1">${!F.dev&&isStageTab(F.listing)&&!base.length?`No ${F.listing.toLowerCase()} projects are listed right now. New launches come to us first: call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you before they open.`:"No properties match your filters. Try widening your search."}</div>`}
 let members=[],ints=[],leads=[],advisorKB=null; // advisorKB = Vruksha Mitra answers saved by the admin (Firestore settings/advisor)
 function kbAdminHtml(){return `<h3 style="margin:30px 0 6px">🌳 Vruksha Mitra answers (Costs &amp; rules)</h3><div class="meta" style="margin-bottom:8px">These answers show in the chat when customers tap "Costs &amp; rules" or ask about these topics. Update them when rules or rates change; customers see the new text straight away. Use **double stars** for bold. Clear a box to go back to the built-in text. Last updated: <b>${kbDate()}</b></div>
 <form id="kbf" class="form" onsubmit="return false">${KBKEYS.map(k=>`<div class="w"><label for="kb_${k}">${KB_DEFAULT[k].t}</label><textarea id="kb_${k}" rows="4" maxlength="2000">${esc(kbText(k))}</textarea></div>`).join("")}
@@ -587,12 +632,12 @@ catch(x){console.warn("Owner listing not saved",x);done(false)}} // e.g. already
 const GREV_URL="https://share.google/CyGmuWKH6llvCCUhg",GREV_WRITE="https://g.page/r/CdkYGoRzlTyFEAE/review";
 const GURL_OK=/^https:\/\/(share\.google|g\.page|maps\.app\.goo\.gl|g\.co|(www\.|maps\.|search\.)?google\.(com|co\.in))\/[^\s"'<>]{1,180}$/;
 let reviews=null;
-const GREV_RATING="5.0",GREV_COUNT=56; // from our Google Business Profile, 14 Dec 2026. Admin > Google reviews overrides these.
+const GREV_RATING="5.0",GREV_COUNT=65; // from our Google Business Profile, 14 Dec 2026. Admin > Google reviews overrides these.
 const read0=u=>/\/review\/?$/.test(u)?GREV_URL:u;
 const revItems=()=>(reviews&&Array.isArray(reviews.items)?reviews.items:[]).filter(r=>r&&r.n&&r.t).slice(0,12);
 // The link saved in Admin replaces the profile link; a ".../review" link replaces the write-a-review link instead
 const revUrl=()=>reviews&&typeof reviews.gurl==="string"&&GURL_OK.test(reviews.gurl)?reviews.gurl:GREV_URL;
-function renderTrust(){const el=$("#tsm");if(!el)return;const I=revItems(),u=revUrl(),r=reviews&&/^[1-5](\.\d)?$/.test(reviews.rating||"")?reviews.rating:GREV_RATING,c=reviews&&+reviews.count>0?+reviews.count:GREV_COUNT;
+function renderTrust(){const el=$("#tsm");if(!el)return;const I=revItems(),u=revUrl(),r=reviews&&/^[1-5](\.\d)?$/.test(reviews.rating||"")?reviews.rating:GREV_RATING,c=Math.max(reviews&&+reviews.count>0?+reviews.count:0,GREV_COUNT);
 const tb=$("#tbr");if(tb){tb.href=read0(u);tb.innerHTML=`<span class="st">★</span> ${esc(r)} on Google${c?" · "+c+" reviews":""}`}if($("#abr")){$("#abr").textContent=r;$("#abn").textContent=c?c+" reviews on Google":"on Google"}
 const isW=/\/review\/?$/.test(u),read=isW?GREV_URL:u,w=isW?u:GREV_WRITE,any=I.length;
 el.innerHTML=`<div class="bar" style="margin-top:8px"><h2>${any?"What our clients say":"Our clients on Google"}</h2></div>${any?`<div class="tsm">${I.map(x=>`<figure><blockquote>${esc(x.t)}</blockquote><figcaption><b>${esc(x.n)}</b>${x.p?" · "+esc(x.p):""}</figcaption></figure>`).join("")}</div>`:""}
@@ -630,7 +675,7 @@ const gprops=()=>(demo?SAMPLE:props).filter(p=>p.group);
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" days ago"};
 function gProg(p){const c=gcount(p.id),m=gmin(p),ok=c>=m;return `<div class="pg ${ok?"ok":""}"><i style="width:${Math.min(100,Math.round(c/m*100))}%"></i></div><div class="meta">${ok?"✅ Group formed! ":""}${c} of ${m} buyers joined${ok?"":" · "+(m-c)+" more needed"}</div>`}
 function gBox(p){return `<div class="gbox"><b>🤝 Group deal</b>${gProg(p)}<div class="meta">Join other buyers of this project and let MahaVruksha ask the builder for a bulk deal. Discounts are not guaranteed.</div><button class="btn" data-join="${esc(p.id)}" style="margin-top:8px">Join group deal</button></div>`}
-function render(){document.body.classList.toggle("hv",VIEW==="home");navOn(location.hash);render0();renderGroups();renderPromo();favCount();
+function render(){document.body.classList.toggle("hv",VIEW==="home");document.body.classList.toggle("va",VIEW==="about");document.body.classList.toggle("vs",VIEW==="sell");qsFill();navOn(location.hash);render0();renderGroups();renderPromo();favCount();
 if(loading){$("#grid").innerHTML='<div class="skc"></div>'.repeat(VIEW==="home"?FEAT:9);$("#homex").innerHTML="";$("#chips").innerHTML="";$("#demo").hidden=true;$("#viewall").hidden=true;$("#gban").hidden=true;$("#side").hidden=true}}
 function renderGroups(){const gs=gprops(),ban=$("#gban");$("#side").hidden=!gs.length;document.querySelector(".cols").classList.toggle("nog",!gs.length);
 if(!gs.length){ban.hidden=true;$("#gtrk").innerHTML="";return}
@@ -737,7 +782,7 @@ else if(g("#favclr")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textCo
 else if(g("#navp")){goBuy();if(location.hash==="#properties"){render();showRes()}}
 // Buy/Rent: on the home page it only switches the search form; on the listing pages it shows the results straight away
 else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));t.classList.add("on");F.listing=t.dataset.l;F.dev="";F.bud="";F.city="";setup();if(isStageTab(F.listing)){if(VIEW==="all"){render();showRes()}else location.hash="#properties"}else if(VIEW==="dev")location.hash="#properties";else if(VIEW==="all")render()}
-else if(g("#go")){F.dev="";F.q=$("#q").value;F.type=$("#type").value;F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=+$("#beds").value;F.poss=$("#poss").value;if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
+else if(g("#go")){F.dev="";placeQ($("#q").value);F.type=$("#type").value;F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=+$("#beds").value;F.poss=$("#poss").value;if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
 else if(g(".track span")){const h="#developer/"+devSlug(g(".track span").dataset.d);if(location.hash===h)showRes();else location.hash=h}
 else if(g("#devclr")){e.preventDefault();F.dev="";render()}
 else if(g("#grpchip")){F.group=VIEW==="home"?true:!F.group;if(VIEW==="home")location.hash="#properties";else render()}
@@ -844,9 +889,18 @@ else if(e.key==="Escape")sugHide();
 else if(e.key==="Enter"){e.preventDefault();if(open&&sugI>=0)sugPick(sugI);else{sugHide();$("#go").click()}}});
 // Buy is always the default: on first load, when coming back from another page, and on the Properties link
 function goBuy(){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l==="Buy"));
-F={listing:"Buy",type:"",bud:"",beds:0,poss:"",q:"",sort:"new",city:"",dev:"",appr:[],group:false};setup();
+F={listing:"Buy",type:"",bud:"",beds:0,poss:"",q:"",area:"",sort:"new",city:"",dev:"",appr:[],group:false};setup();
 $("#q").value="";$("#type").value="";$("#beds").value="0";$("#sort").value="new";
 document.querySelectorAll("#apprF input").forEach(c=>c.checked=false);ddLabel($("#apprF"))}
+// A typed place that is one of our Bengaluru areas shows every project in that area; anything else is a text search
+function placeQ(v){v=String(v||"").trim();const a=(window.MV_AREAS||[]).find(a=>a.n.toLowerCase()===v.toLowerCase());F.area=a?a.n:"";F.q=a?"":v}
+// Home page quick search (4 fields) opens the Properties page with the full filters
+function qsGo(){const st=$("#qsS").value,loc=$("#qsL").value;goBuy();F.listing=st||"Buy";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();
+F.type=$("#qsT").value;$("#type").value=F.type;F.bud=F.listing==="Rent"?"":$("#qsB").value;$("#bud").value=F.bud;placeQ(loc);$("#q").value=loc.trim();
+if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
+let qsKey="";function qsFill(){if(!window.MVP||!MVP.areaOf)return;const c=new Map();(demo?SAMPLE:props).forEach(p=>{const a=MVP.areaOf(p);if(a)c.set(a.n,(c.get(a.n)||0)+1)});
+const k=[...c].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])),key=JSON.stringify(k);if(key===qsKey)return;qsKey=key;
+$("#qsLl").innerHTML=k.map(([n,v])=>`<option value="${esc(n)}">${v} project${v>1?"s":""}</option>`).join("")}
 let wasAway=false,pendingJoin="";
 function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
 const showRes=()=>$("#home .wrap").scrollIntoView({behavior:"smooth"});
@@ -857,14 +911,14 @@ const jm=h.match(/^#join\/([\w-]{1,40})$/);if(jm){pendingJoin=jm[1];history.repl
 if(wasAway)goBuy();wasAway=false;
 if(h==="#groupdeals"){F.group=true;history.replaceState(null,"",location.pathname+location.search+"#properties");return route()}
 const dm=h.match(/^#developer\/([a-z0-9-]{1,40})$/),d=dm?devName(dm[1]):"",prev=VIEW,prevDev=F.dev;
-VIEW=d?"dev":h==="#properties"?"all":h==="#shortlist"?"fav":"home";
+VIEW=d?"dev":h==="#properties"?"all":h==="#shortlist"?"fav":h==="#about"?"about":h==="#sell"?"sell":"home";
 if(VIEW==="dev"){F.dev=d;if(d!==prevDev)F.city=""}else F.dev="";
-document.title=VIEW==="dev"?devLabel(d)+" projects in Bengaluru | MahaVruksha Realty and Developers":VIEW==="all"?"All properties | MahaVruksha Realty and Developers":VIEW==="fav"?"My shortlist | MahaVruksha Realty and Developers":TITLE0;
-render();navOn(h);if(h==="#sell"||h==="#about")setTimeout(()=>$(h).scrollIntoView({behavior:"smooth"}),50);else if(VIEW!=="home"&&(prev!==VIEW||d!==prevDev))showRes();else if(VIEW==="home"&&prev!=="home"&&h!=="#contact")scrollTo({top:0,behavior:"smooth"})}
+document.title=VIEW==="dev"?devLabel(d)+" projects in Bengaluru | MahaVruksha Realty and Developers":VIEW==="all"?"All properties | MahaVruksha Realty and Developers":VIEW==="fav"?"My shortlist | MahaVruksha Realty and Developers":VIEW==="about"?"About us | MahaVruksha Realty and Developers":VIEW==="sell"?"List your property | MahaVruksha Realty and Developers":TITLE0;
+render();navOn(h);if(VIEW==="about"||VIEW==="sell")scrollTo(0,0);else if(VIEW!=="home"&&(prev!==VIEW||d!==prevDev))showRes();else if(VIEW==="home"&&prev!=="home"&&h!=="#contact")scrollTo({top:0,behavior:"smooth"})}
 document.addEventListener("change",e=>{if(e.target.id==="sp")$("#spl").firstChild.textContent=e.target.value==="Sell"?"Expected price":"Expected rent per month"});
 addEventListener("hashchange",route);
 // Underline the menu item for the page being shown
-function navOn(h){const id=VIEW==="all"?(F.group?"navg":"navp"):VIEW==="fav"?"navs":VIEW==="home"&&!/^#(sell|about|contact)$/.test(h)?"navh":"";document.querySelectorAll("#mainnav a").forEach(a=>a.classList.toggle("on",!!id&&a.id===id))}
+function navOn(h){const id=VIEW==="about"?"nava":VIEW==="sell"?"navl":VIEW==="all"?(F.group?"navg":"navp"):VIEW==="fav"?"navs":VIEW==="home"&&!/^#(sell|about|contact)$/.test(h)?"navh":"";document.querySelectorAll("#mainnav a").forEach(a=>a.classList.toggle("on",!!id&&a.id===id))}
 $("#navp").addEventListener("click",()=>{if(F.group){F.group=false;if(location.hash==="#properties")render()}});
 $("#navh").addEventListener("click",()=>{if(location.hash===""||location.hash==="#")scrollTo({top:0,behavior:"smooth"})});
 addEventListener("pageshow",e=>{if(e.persisted){goBuy();render()}});
@@ -872,6 +926,9 @@ addEventListener("storage",e=>{if(e.key==="mvFav"||e.key==="mvRecent")render()})
 const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Projects"];
 const half=Array(4).fill(DEV).flat().map(n=>`<span data-d="${n}">${n}</span>`).join("");$("#trk").innerHTML=half+half;
 $("#apprF .ddp").innerHTML=apprBoxes();
+$("#qsT").innerHTML='<option value="">All Types</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
+$("#qsB").innerHTML=BUD.Buy.map(b=>`<option value="${b[0]}">${b[0]?b[1]:"Any Budget"}</option>`).join("");
+$("#qs").addEventListener("submit",e=>{e.preventDefault();qsGo()});
 goBuy();render();renderTrust();route();
 {const s=$("#h2s"),D=[...document.querySelectorAll("#h2d button")];if(s&&D.length){let cur=0,tm=null;
 const go=i=>{cur=(i+D.length)%D.length;D.forEach((d,k)=>d.classList.toggle("on",k===cur));const x=s.clientWidth*cur;s.scrollTo({left:x,behavior:"smooth"});setTimeout(()=>{if(Math.abs(s.scrollLeft-x)>4)s.scrollTo({left:x,behavior:"auto"})},700)};
@@ -1190,7 +1247,9 @@ function vmClose(){$("#vm").hidden=true;VM.gen=(VM.gen||0)+1;VM.busy=false;VM.s=
 if(!VM.saved)VM.lead={};vmLog().innerHTML="";$("#vmt").value="";vmFab()}
 // Floating "Ask Vruksha Mitra" button: only when the one in the search box is scrolled out of view
 let vmHeroSeen=true;
-function vmFab(){$("#vmfab").classList.toggle("show",!vmHeroSeen&&$("#vm").hidden&&!$("#home").hidden)}
+// ...and not at the top of the page, where it would cover the search bar
+function vmFab(){$("#vmfab").classList.toggle("show",!vmHeroSeen&&scrollY>innerHeight*.75&&$("#vm").hidden&&!$("#home").hidden)}
+addEventListener("scroll",()=>{if(!vmFab._t)vmFab._t=requestAnimationFrame(()=>{vmFab._t=0;vmFab()})},{passive:true});
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{vmHeroSeen=es[0].isIntersecting;vmFab()}).observe($("#vmhero"));
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
 if(g("[data-vmt]"))vmOpen(g("[data-vmt]").dataset.vmt);
