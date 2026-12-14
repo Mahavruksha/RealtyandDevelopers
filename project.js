@@ -104,6 +104,61 @@ if(s.dataset.gst==="1"&&v)extra.push(["GST 5% if not included in the price (1% f
 document.getElementById("cout").innerHTML=`<div class="ce"><small>Monthly EMI</small><b>${emi?R(emi):"–"}</b></div><table>${rows.slice(0,1).concat(rows.slice(2),extra).map(x=>`<tr><td>${esc(x[0])}</td><td><b>${esc(x[1])}</b></td></tr>`).join("")}
 ${v?`<tr class="tot"><td>Cash needed before the loan starts (down payment${s.dataset.ka==="1"?", duty and registration":""})</td><td><b>${esc(fmt(up))}</b></td></tr>`:""}</table>`}
 
+// ---------- Group B: floor plans, location, "Why buy here", FAQs, site visits ----------
+// Admin boxes, one item per line:  plans  "2 BHK, 1,250 sq.ft | marketing_sobha/plan-2bhk.jpg"
+//   nearby "IT park | Wipro Sarjapur campus | 2.5 km"   why "Short reason"   faqs "Question? | Answer"
+const rows=(p,k,n)=>lines(extra(p,k)).map(l=>l.split("|").map(x=>x.trim())).filter(r=>r[0]&&r.length>=n);
+const plans=p=>rows(p,"plans",2).filter(r=>isSitePhoto(r[1])).slice(0,12);
+const nearby=p=>rows(p,"nearby",2).slice(0,20);
+const whyList=p=>lines(extra(p,"why")).map(x=>x.trim().replace(/^[-•*]\s*/,"")).filter(Boolean).slice(0,10);
+const NEAR_ICON=[[/metro|rail|station|bus|transport/i,"🚇"],[/airport/i,"✈️"],[/nature|lake|garden|beach/i,"🌳"],[/\bit\b|tech|office|business|sez|campus|corridor/i,"💼"],[/school|college|university|academy/i,"🎓"],[/hospital|clinic|medical|health/i,"🏥"],[/mall|shop|market|retail|leisure/i,"🛍️"],[/road|highway|ring|expressway|junction|flyover/i,"🛣️"]];
+// Icon from the type first ("Hospital"), then from the place name
+const nearIcon=(c,n)=>(NEAR_ICON.find(([re])=>re.test(c))||NEAR_ICON.find(([re])=>re.test(n))||[,"📍"])[1];
+const mapEmbed=p=>"https://maps.google.com/maps?q="+encodeURIComponent([p.title,p.loc,p.city].filter(Boolean).join(", "))+"&z=14&output=embed";
+const reraNo=p=>(String(p.desc||"").match(/(?:K-RERA|RERA)[^:\n]{0,30}:\s*([^\n]+?)(?:\.\s|\.$|\n|$)/)||[])[1]||"";
+// FAQs: the admin's own questions first, then answers made from the listing's details
+function faqs(p){const own=rows(p,"faqs",2).map(r=>[r[0],r.slice(1).join(" | ")]),t=p.title,cf=configs(p).filter(r=>r[0]),pl=possLabel(p),appr=(p.approvals||[]).filter(Boolean),out=[...own];
+const has=q=>own.some(r=>r[0].toLowerCase().includes(q));
+if(!has("price")&&num(p.price))out.push([`What is the price of ${t}?`,`${isRent(p)?"Rent starts at":"Prices start at"} ${priceRange(p)}${isRent(p)?"":", as published by the developer. GST, stamp duty, registration and other charges are extra unless stated"}. Prices change; call or WhatsApp us for the current price list.`]);
+if(!has("configur")&&cf.length)out.push([`What home types are available in ${t}?`,cf.map(r=>[r[0],r[1]].filter(Boolean).join(", ")).join("; ")+"."]);
+if(!has("possession")&&!isRent(p))out.push([`When is possession of ${t}?`,pl==="Ready to move"?"It is ready to move: construction is complete. Call us to see the homes.":pl?`Possession is planned for ${pl}, as published by the developer. Dates can change; we confirm the latest date before you book.`:"The developer has not published a date we can confirm yet. Call or WhatsApp us for the latest possession date."]);
+if(!has("rera")&&appr.includes("RERA"))out.push([`Is ${t} RERA registered?`,"Yes."+(reraNo(p)?" RERA number: "+reraNo(p)+".":"")+" You can check the registration on the state RERA website."]);
+if(!has("where")&&!has("locat"))out.push([`Where is ${t}?`,`${t} is at ${place(p)}${devName(p)?", by "+devName(p):""}. See the map above for directions.`]);
+if(!has("loan")&&!isRent(p)&&num(p.price))out.push(["Can I get a home loan for this project?","Home loans depend on the bank's approval of the project and your own eligibility. Use the EMI calculator above for an estimate, and ask us which banks have approved this project."]);
+if(!has("visit"))out.push(["How do I book a site visit?","Pick a date and time in the \"Book a site visit\" box on this page, or call or WhatsApp us on "+PHONE_TXT+". We call you to confirm the visit."]);
+return out.slice(0,14)}
+function faqLd(p){return JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs(p).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}).replace(/</g,"\\u003c")}
+const brochureText=p=>"Hello MahaVruksha, please send me the brochure and floor plans of "+p.title+" ("+place(p)+").\n"+pageUrl(p);
+const SLOTS=["Morning (10 am – 1 pm)","Afternoon (1 – 4 pm)","Evening (4 – 6 pm)"];
+const dayStr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function visitHtml(p){const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1),b=new Date(t.getFullYear(),t.getMonth(),t.getDate()+60);
+return `<div class="visit sans" id="visit"><b>📅 Book a site visit</b><div class="mut small">Pick a day and time. We call you to confirm, and can arrange a meeting at the site with the builder's team.</div>
+<form id="vf" onsubmit="return false" data-t="${Date.now()}"><input id="vw" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<div class="vr"><label>Date<input id="vd" type="date" min="${dayStr(a)}" max="${dayStr(b)}" value="${dayStr(a)}"></label><label>Time<select id="vs">${SLOTS.map(s=>`<option>${s}</option>`).join("")}</select></label></div>
+<input id="vn" placeholder="Your name" maxlength="60" autocomplete="name"><input id="vp" inputmode="numeric" placeholder="10-digit mobile number" maxlength="14" autocomplete="tel">
+<label class="ck small"><input type="checkbox" id="vc"> <span>I agree to be contacted by MahaVruksha Realty and Developers about this visit. See our <a href="/#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+<button class="btn" id="vb" type="button">Book site visit</button><div class="small" id="vm" role="status"></div></form></div>`}
+async function bookVisit(){const g=id=>document.getElementById(id),m=g("vm"),p=cur;if(!p)return;
+const name=g("vn").value.trim(),date=g("vd").value,slot=g("vs").value;let ph=g("vp").value.replace(/\D/g,"");if(ph.length===12&&ph.startsWith("91"))ph=ph.slice(2);
+if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<g("vd").min||date>g("vd").max){m.textContent="Please pick a date from tomorrow up to 60 days ahead.";return}
+if(name.length<2){m.textContent="Please enter your name.";return}
+if(!/^[6-9]\d{9}$/.test(ph)){m.textContent="Enter a valid 10-digit mobile number.";return}
+if(!g("vc").checked){m.textContent="Please tick the box to agree to be contacted.";return}
+const when=new Date(date+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}),wa=waLink("Hello MahaVruksha, I booked a site visit.\nProject: "+p.title+" ("+place(p)+")\nDate: "+when+"\nTime: "+slot+"\nName: "+name+"\nMobile: "+ph+"\n"+pageUrl(p));
+const done=saved=>{g("visit").innerHTML=`<b>📅 ${saved?"Site visit booked ✓":"Almost done"}</b><div class="small">${esc(p.title)}<br>${esc(when)}, ${esc(slot)}</div><div class="small mut">${saved?"We'll call you on "+esc(ph)+" to confirm. To reach us faster, send it on WhatsApp too:":"We couldn't save your booking just now. Please send it to us on WhatsApp:"}</div><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 Send on WhatsApp</a>`};
+if(g("vw").value){done(true);return}
+if(Date.now()-+g("vf").dataset.t<2500){m.textContent="Please check your details and press the button again.";return}
+let hist=[];try{hist=JSON.parse(localStorage.getItem("mvv")||"[]").filter(t=>Date.now()-t<864e5)}catch(x){}
+if(hist.length>=5){m.textContent="Daily limit reached on this device. Please call us on "+PHONE_TXT+".";return}
+const b=fsRoot();if(!b){done(false);return}
+g("vb").disabled=true;m.textContent="Booking…";
+const S=v=>({stringValue:v}),id=p.id+"_"+ph+"_"+date.replace(/-/g,"");
+try{const r=await fetch(b+"/visits?documentId="+encodeURIComponent(id)+"&key="+firebaseConfig.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({fields:{projectId:S(p.id),project:S(String(p.title).slice(0,120)),name:S(name),phone:S(ph),date:S(date),slot:S(slot),consent:{booleanValue:true},createdAt:{integerValue:String(Date.now())}}})});
+if(r.status===409){m.textContent="";done(true);return} // already booked this day: treat as booked
+if(!r.ok)throw new Error("HTTP "+r.status);try{hist.push(Date.now());localStorage.setItem("mvv",JSON.stringify(hist))}catch(x){}done(true)}
+catch(x){console.warn("Site visit not saved",x);done(false)}}
+
 // ---------- Similar projects: same city, then nearby locality, similar budget and type ----------
 const words=s=>new Set(String(s||"").toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!/^(road|near|main|cross|layout|phase|nagar|bengaluru|north|south|east|west|greater|city|sector|off)$/.test(w)));
 function similar(p,all){const pl=words(p.loc),pr=num(p.price);
@@ -129,10 +184,17 @@ ${stageNote(p)?`<div class="note sans">${esc(stageNote(p))}</div>`:""}</div>
 <div class="facts sans">${facts.map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join("")}</div>
 <section><h2>Configurations &amp; prices</h2><div class="tw"><table class="sans"><tr><th>Home type</th><th>Size</th><th>Price</th></tr>${cf.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1]||"–")}</td><td>${esc(r[2]||"Call for price")}</td></tr>`).join("")}</table></div>
 <div class="mut sans small">${isRent(p)?"Rent per month; deposit and maintenance as agreed with the owner.":"Prices are starting prices published by the developer and can change. GST, stamp duty, registration and other charges are extra unless stated."}</div></section>
+${whyList(p).length?`<section><h2>Why buy here</h2><ul class="why sans">${whyList(p).map(a=>`<li>${esc(a)}</li>`).join("")}</ul></section>`:""}
 ${am.length?`<section><h2>Amenities &amp; highlights</h2><ul class="am sans">${am.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></section>`:""}
+${plans(p).length?`<section><h2>Floor plans</h2><div class="plans sans">${plans(p).map(r=>`<a href="${esc(photoSrc(r[1]))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(r[1]))}" alt="${esc(r[0])} floor plan" loading="lazy"><span>${esc(r[0])}</span></a>`).join("")}</div></section>`:""}
+${isRent(p)?"":`<div class="bro sans"><span>📄 Want the full brochure and all floor plans?</span><a class="btn wa" href="${esc(waLink(brochureText(p)))}" target="_blank" rel="noopener">Get brochure on WhatsApp</a></div>`}
+<section><h2>Location</h2><div class="mapw"><iframe src="${esc(mapEmbed(p))}" title="Map: ${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div class="sans small mut mapl">📍 ${esc(place(p))} · <a href="${esc(mapLink(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div>
+${nearby(p).length?`<h3 class="sans nh">Nearby</h3><ul class="near sans">${nearby(p).map(r=>`<li><i>${nearIcon(r[0],r[1])}</i><span><b>${esc(r[1])}</b><small>${esc(r[0])}</small></span>${r[2]?`<em>${esc(r[2])}</em>`:""}</li>`).join("")}</ul><div class="sans small mut">Distances and travel times are approximate, as published by the developer${nearby(p).some(r=>/≈/.test(r[2]||""))?"; ≈ marks a straight-line distance measured from the developer's map, and the road is usually longer":""}.</div>`:""}</section>
 ${d?`<section><h2>About ${esc(p.title)}</h2>${d.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join("")}</section>`:""}
 ${rera?`<section class="sans small mut">Project K-RERA: <b>${esc(rera)}</b></section>`:""}
 ${!isRent(p)&&num(p.price)?calcHtml(p):""}
+<section class="faq"><h2>Frequently asked questions</h2>${faqs(p).map(([q,a],i)=>`<details class="sans"${i?"":" open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <section id="sim" hidden></section>
 </div>
 <aside class="pside"><div class="enq" id="enquire"><div class="pr">${esc(priceFrom(p))}</div>${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}</div>`:""}<div class="sans mut small">${esc(p.title)}, ${esc(p.loc||p.city||"")}</div>
@@ -140,15 +202,15 @@ ${!isRent(p)&&num(p.price)?calcHtml(p):""}
 <form id="eqf" class="sans" onsubmit="return false"><b>Get the price list &amp; floor plans</b>
 <input id="eqn" placeholder="Your name" maxlength="60" autocomplete="name">
 ${opt.length>1?`<select id="eqc"><option value="">Interested in (optional)</option>${opt.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:""}
-<select id="eqv"><option value="">Site visit (optional)</option><option>This week</option><option>This weekend</option><option>Next week</option><option>Just information for now</option></select>
 <textarea id="eqm" rows="2" maxlength="300" placeholder="Your question (optional)"></textarea>
 <button class="btn" id="eqs" type="button">Send enquiry on WhatsApp</button><div class="mut small">Opens WhatsApp with your message to MahaVruksha. We don't store these details on the website.</div></form>
 <div class="sans small mut">Or email <a href="mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: "+p.title)}">${EMAIL}</a></div>
 <button class="btn o fav" id="fav" type="button" data-id="${esc(p.id)}" aria-pressed="false">♡ Save to shortlist</button><a class="sans small" id="favl" href="/#shortlist" hidden>View your shortlist &amp; compare →</a>
 <button class="btn o" id="shr" type="button">🔗 Share this project</button><div class="sans small mut" id="shm"></div></div>
+${visitHtml(p)}
 ${p.group?`<div class="gbox sans"><b>🤝 Group deal open</b><div class="small">Join other buyers of this project and let MahaVruksha ask the builder for a bulk deal. Discounts are not guaranteed.</div><a class="btn" href="/#join/${esc(p.id)}">Join group deal</a></div>`:""}
 </aside></div>
-<div class="mbar sans"><a class="btn o" href="tel:+${PHONE}">📞 Call</a><a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`}
+<div class="mbar sans"><a class="btn o" href="tel:+${PHONE}">📞 Call</a><a class="btn o" href="#visit">📅 Visit</a><a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`}
 
 // ---------- The whole page file (projects/<name>.html), with the WhatsApp preview tags ----------
 const HEADER=`<header><a class="logo" href="/"><img class="lmk lmk-l" src="/logo-mark.svg" alt="" width="56" height="56"><img class="lmk lmk-d" src="/logo-mark-dark.svg" alt="" width="56" height="56"><span>MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></span></a><nav class="sans"><a href="/#properties">Properties</a><a href="#enquire">Enquire</a><a href="/#contact">Contact</a></nav></header>`;
@@ -251,12 +313,15 @@ if("arrayValue" in v)return (v.arrayValue.values||[]).map(fromFs);if("mapValue" 
 const CITY={bangalore:"Bengaluru",bengalore:"Bengaluru",bengalooru:"Bengaluru",banglore:"Bengaluru",blr:"Bengaluru",bengaluru:"Bengaluru",mysore:"Mysuru",mangalore:"Mangaluru",hubli:"Hubballi",belgaum:"Belagavi",gulbarga:"Kalaburagi",tumkur:"Tumakuru",shimoga:"Shivamogga"};
 function docToProp(d){const o={};for(const k in d.fields||{})o[k]=fromFs(d.fields[k]);if(!o.id)o.id=d.name.split("/").pop();const c=String(o.city||"").trim();o.city=CITY[c.toLowerCase()]||c;return o}
 const fsBase=()=>typeof firebaseConfig!=="undefined"&&firebaseConfig.projectId&&!String(firebaseConfig.apiKey).startsWith("PASTE")?"https://firestore.googleapis.com/v1/projects/"+firebaseConfig.projectId+"/databases/(default)/documents/properties":"";
+const fsRoot=()=>fsBase().replace(/\/properties$/,"");
 async function fetchOne(id){const b=fsBase();if(!b)return undefined;const r=await fetch(b+"/"+encodeURIComponent(id)+"?key="+firebaseConfig.apiKey);if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return docToProp(await r.json())}
 async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{const r=await fetch(b+"?pageSize=300&key="+firebaseConfig.apiKey+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();out=out.concat((j.documents||[]).map(docToProp));tok=j.nextPageToken||""}while(tok);return out}
 
 // ---------- Running on a project page ----------
 function show(p){const m=document.getElementById("pg");m.dataset.id=p.id;m.innerHTML=body(p);
-document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p;addRecent(p.id);favUI();calcRun();loadSimilar(p)}
+document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p;addRecent(p.id);favUI();calcRun();loadSimilar(p);
+// FAQ details for Google search results
+let ld=document.getElementById("faqld");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="faqld";document.head.appendChild(ld)}ld.textContent=faqLd(p)}
 let cur=null,allP=null;
 function favUI(){const b=document.getElementById("fav");if(!b)return;const on=favs().includes(b.dataset.id),n=favs().length;
 b.textContent=on?"❤️ Saved to shortlist":"♡ Save to shortlist";b.setAttribute("aria-pressed",on);b.classList.toggle("on",on);const l=document.getElementById("favl");if(l){l.hidden=!n;l.textContent="View your shortlist"+(n>1?" ("+n+") & compare":"")+" →"}}
@@ -266,6 +331,7 @@ function gone(){document.getElementById("pg").innerHTML=`<div class="gone"><h1>T
 function wire(){document.addEventListener("input",e=>{if(e.target.closest("#calc"))calcRun()});
 document.addEventListener("click",async e=>{const t=e.target,th=t.closest(".th");
 if(t.closest("#fav")){toggleFav(t.closest("#fav").dataset.id);favUI();return}
+if(t.closest("#vb")){await bookVisit();return}
 if(th){const g=document.getElementById("gmain");if(g)g.src=th.dataset.src;document.querySelectorAll(".th").forEach(x=>x.classList.toggle("on",x===th))}
 else if(t.closest("#eqs")&&cur){const v=id=>(document.getElementById(id)?.value||"").trim(),n=v("eqn");
 const msg="Hello MahaVruksha, I am interested in "+cur.title+" ("+place(cur)+")."+(n?"\nName: "+n:"")+(v("eqc")?"\nInterested in: "+v("eqc"):"")+(v("eqv")?"\nSite visit: "+v("eqv"):"")+(v("eqm")?"\nQuestion: "+v("eqm"):"")+"\nPlease share the price list and floor plans.\n"+pageUrl(cur);
@@ -280,6 +346,6 @@ else{const s=(location.pathname.match(/^\/projects\/([a-z0-9-]{1,80})(?:\.html)?
 m.innerHTML='<div class="gone mut">Loading project…</div>';const all=allP=await fetchAll(),p=all.find(x=>pslug(x)===s);if(p)show(p);else gone()}}
 catch(x){console.warn("Could not load the latest project details",x);if(!m.dataset.id)gone()}}
 
-window.MVP={slug,pslug,pageUrl,sig,pageHtml,previewBlob,buildAll,zip,fetchAll,priceFrom,extra,EXTRA,isSitePhoto,possLabel,isPoss,favs,toggleFav,addRecent,recent:()=>getIds("mvRecent")};
+window.MVP={slug,pslug,pageUrl,sig,pageHtml,previewBlob,buildAll,zip,fetchAll,priceFrom,extra,EXTRA,isSitePhoto,possLabel,isPoss,favs,toggleFav,addRecent,show,current:()=>cur,recent:()=>getIds("mvRecent")};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runPage);else runPage();
 })();
