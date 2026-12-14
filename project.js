@@ -393,10 +393,11 @@ return await new Promise(r=>cv.toBlob(r,"image/jpeg",.45))}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 
 // ---------- Make every page + picture, and pack them into one .zip for GitHub ----------
-async function buildAll(list){const out=[],seen=new Set();
+// opt.pic(p) = false skips that project's picture (used by the automatic GitHub build for unchanged projects)
+async function buildAll(list,opt){const out=[],seen=new Set(),pic=opt&&opt.pic||(()=>true);
 for(const p of list){const s=pslug(p);if(seen.has(s))continue;seen.add(s);
 out.push({path:"projects/"+s+".html",data:new TextEncoder().encode(pageHtml(p))});
-out.push({path:"projects/img/"+s+".jpg",data:new Uint8Array(await (await previewBlob(p)).arrayBuffer())})}
+if(pic(p))out.push({path:"projects/img/"+s+".jpg",data:new Uint8Array(await (await previewBlob(p)).arrayBuffer())})}
 const urls=["/"].concat([...seen].map(s=>"/projects/"+s));
 // Locality pages: localities/index.html (the list) and one page per area
 if(AREAS().length){out.push({path:"localities/index.html",data:new TextEncoder().encode(areaPageHtml(null,list))});urls.push("/localities/");
