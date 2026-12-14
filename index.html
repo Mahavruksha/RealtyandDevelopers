@@ -357,7 +357,7 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 </div>
 <form class="qs" id="qs" role="search" aria-label="Quick property search">
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><small>Property Type</small><select id="qsT"><option value="">All Types</option></select></span></label>
-<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><input id="qsL" list="qsLl" placeholder="Area, project or builder" autocomplete="off"><datalist id="qsLl"></datalist></span></label>
+<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><select id="qsL"><option value="">Select Location</option></select></span></label>
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h11M7 9.5h11M9 5c5 0 7 1.4 7 4.5S14 14 9 14h-2l8 7"/></svg><span><small>Budget</small><select id="qsB"><option value="">Any Budget</option></select></span></label>
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><small>Property Status</small><select id="qsS"><option value="">All Status</option><option>Ready to move</option><option>Ongoing</option><option>New launch</option><option>Pre-launch</option><option>Upcoming</option><option value="Rent">For rent</option></select></span></label>
 <button class="btn qgo" id="qsgo" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search</span></button></form>
@@ -895,12 +895,12 @@ document.querySelectorAll("#apprF input").forEach(c=>c.checked=false);ddLabel($(
 // A typed place that is one of our Bengaluru areas shows every project in that area; anything else is a text search
 function placeQ(v){v=String(v||"").trim();const a=(window.MV_AREAS||[]).find(a=>a.n.toLowerCase()===v.toLowerCase());F.area=a?a.n:"";F.q=a?"":v}
 // Home page quick search (4 fields) opens the Properties page with the full filters
-function qsGo(){const st=$("#qsS").value,loc=$("#qsL").value;goBuy();F.listing=st||"Buy";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();
+function qsGo(){const st=$("#qsS").value,loc=$("#qsL").value.replace("*","");goBuy();F.listing=st||"Buy";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();
 F.type=$("#qsT").value;$("#type").value=F.type;F.bud=F.listing==="Rent"?"":$("#qsB").value;$("#bud").value=F.bud;placeQ(loc);$("#q").value=loc.trim();
 if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
-let qsKey="";function qsFill(){if(!window.MVP||!MVP.areaOf)return;const c=new Map();(demo?SAMPLE:props).forEach(p=>{const a=MVP.areaOf(p);if(a)c.set(a.n,(c.get(a.n)||0)+1)});
-const k=[...c].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])),key=JSON.stringify(k);if(key===qsKey)return;qsKey=key;
-$("#qsLl").innerHTML=k.map(([n,v])=>`<option value="${esc(n)}">${v} project${v>1?"s":""}</option>`).join("")}
+// Location list: every Bengaluru area (areas.js), then Tirupati, where projects are planned
+let qsKey="";function qsFill(){if(qsKey)return;const A=(window.MV_AREAS||[]).map(a=>a.n).sort((x,y)=>x.localeCompare(y));if(!A.length)return;qsKey="1";const v=$("#qsL").value;
+$("#qsL").innerHTML='<option value="">Select Location</option><optgroup label="Bengaluru">'+A.map(n=>`<option>${esc(n)}</option>`).join("")+'<option value="*">All of Bengaluru</option></optgroup><optgroup label="Tirupati"><option value="" disabled>Projects coming soon</option></optgroup>';$("#qsL").value=v}
 let wasAway=false,pendingJoin="";
 function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
 const showRes=()=>$("#home .wrap").scrollIntoView({behavior:"smooth"});
