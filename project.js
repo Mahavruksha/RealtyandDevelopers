@@ -61,7 +61,7 @@ const dayLabel=s=>isDay(s)?+s.slice(8)+" "+MON[+s.slice(5,7)-1]+" "+s.slice(0,4)
 const offerTill=p=>offer(p)&&isDay(p.offerEnd)?` <small>· valid till ${dayLabel(p.offerEnd)}</small>`:"";
 function ogDesc(p){return (offer(p)?"🎉 "+offer(p)+". ":"")+[[bhk(p),typeLabel(p)].filter(Boolean).join(" "),size(p),place(p)].filter(Boolean).join(" · ")+"."+(devName(p)?" By "+devName(p)+".":"")+" Call or WhatsApp MahaVruksha Realty and Developers: "+PHONE_TXT+"."}
 // Changes to these fields change the page file or its preview picture (used to tell the admin a page needs uploading again)
-function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""])+(offer(p)?"|"+offer(p):"");
+function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""])+(offer(p)?"|"+offer(p):"")+"|d2";
 let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 const waText=p=>"Hello MahaVruksha, I am interested in "+p.title+" ("+place(p)+"). Please share the price list, floor plans and site-visit details.\n"+pageUrl(p);
 const waLink=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
@@ -233,7 +233,7 @@ return `<title>${esc(t)}</title>
 <meta property="og:title" content="${esc(t)}">
 <meta property="og:description" content="${esc(dsc)}">
 <meta property="og:url" content="${esc(u)}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">${a?`\n<script type="application/ld+json" id="faqld">${areaFaqLd(a,L)}</script>`:""}`}
 function areaPageHtml(a,all){const L=a?areaProjects(a,all):[];
 return `<!DOCTYPE html>
@@ -242,9 +242,10 @@ return `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${areaHead(a,L)}
-<meta name="theme-color" content="#0d3b73">
+<meta name="theme-color" content="#0f4a32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/project.css">
 </head>
 <body>
@@ -317,8 +318,10 @@ ${p.group?`<div class="gbox sans"><b>🤝 Group deal open</b><div class="small">
 <div class="mbar sans"><a class="btn o" href="tel:+${PHONE}">📞 Call</a><a class="btn o" href="#visit">📅 Visit</a><a class="btn wa" href="${esc(waLink(waText(p)))}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`}
 
 // ---------- The whole page file (projects/<name>.html), with the WhatsApp preview tags ----------
-const HEADER=`<header><a class="logo" href="/"><img class="lmk lmk-l" src="/logo-mark.svg" alt="" width="56" height="56"><img class="lmk lmk-d" src="/logo-mark-dark.svg" alt="" width="56" height="56"><span>MahaVruksha Realty and Developers<small>Your Trust, Our Commitment</small></span></a><nav class="sans"><a href="/#properties">Properties</a><a href="#enquire">Enquire</a><a href="/#contact">Contact</a></nav></header>`;
-const FOOTER=`<footer>MahaVruksha Realty and Developers · Call <a href="tel:+${PHONE}">${PHONE_TXT}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/">www.mahavruksha.com</a> · <a href="/#privacy">Privacy Policy</a><br>K-RERA Agent Reg. No: ${AGENT_RERA} · © MahaVruksha Realty and Developers. All rights reserved.</footer>`;
+const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const GREV="https://share.google/CyGmuWKH6llvCCUhg";
+const HEADER=`<header><a class="logo" href="/" aria-label="MahaVruksha Realty and Developers, home"><img class="lmk lmk-l" src="/logo-mark.svg" alt="" width="48" height="48"><img class="lmk lmk-d" src="/logo-mark-dark.svg" alt="" width="48" height="48"><span><b>MahaVruksha</b><small>Realty &amp; Developers</small></span></a><nav aria-label="Main"><a href="/">Home</a><a href="/#properties">Properties</a><a href="/localities/">Localities</a><a href="/#groupdeals">Group Deals</a><a class="vmn" href="/#mitra">🌳 Vruksha Mitra</a><a href="/#sell">List Property</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav><a class="hwa" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Hello MahaVruksha, I am looking for a property.")}" rel="noopener">${WA_SVG}<span>WhatsApp Us</span></a></header>`;
+const FOOTER=`<footer><div class="fw"><div><h3>MahaVruksha Realty &amp; Developers</h3><p>Your Trust, Our Commitment. Apartments, villas, plots and farmland across Bengaluru, with group deals and honest guidance.</p><p>Call or WhatsApp: <a href="tel:+${PHONE}">${PHONE_TXT}</a></p><p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p></div><div><h3>Explore</h3><p><a href="/#properties">All projects</a></p><p><a href="/localities/">Bengaluru localities</a></p><p><a href="/#groupdeals">Group deals</a></p><p><a href="/#sell">List your property</a></p></div><div><h3>Company</h3><p><a href="/#about">About us</a></p><p><a href="${GREV}" rel="noopener">Google reviews</a></p><p><a href="/#mitra">Ask Vruksha Mitra</a></p><p><a href="/#privacy">Privacy Policy</a></p></div></div><div class="flegal">K-RERA Agent Reg. No: ${AGENT_RERA} · © MahaVruksha Realty and Developers. All rights reserved.</div></footer>`;
 function headTags(p,ver){const u=pageUrl(p),img=SITE+"/projects/img/"+pslug(p)+".jpg?v="+ver,t=ogTitle(p),dsc=ogDesc(p);
 return `<title>${esc(p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha")}</title>
 <meta name="description" content="${esc(dsc)}">
@@ -346,9 +349,10 @@ return `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${headTags(p,v)}
 <meta name="mv-page" content="${esc(v)}">
-<meta name="theme-color" content="#0d3b73">
+<meta name="theme-color" content="#0f4a32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/project.css">
 </head>
 <body>
@@ -371,13 +375,13 @@ function fitText(c,t,max,font,startPx,minPx){let px=startPx;do{c.font=font.repla
 function wrap2(c,t,max){const w=String(t).split(/\s+/);let a="",i=0;for(;i<w.length;i++){const x=a?a+" "+w[i]:w[i];if(c.measureText(x).width>max&&a)break;a=x}
 let b=w.slice(i).join(" ");if(b&&c.measureText(b).width>max){while(b.length>1&&c.measureText(b+"…").width>max)b=b.slice(0,-1);b+="…"}return b?[a,b]:[a]}
 async function previewBlob(p){const W=1200,H=630,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
-c.fillStyle="#0d3b73";c.fillRect(0,0,W,H);
+c.fillStyle="#0f4a32";c.fillRect(0,0,W,H);
 const src=photoSrc(photos(p)[0]||"");if(src){try{const im=await loadImg(src),k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,(W-w)/2,(H-h)/2,w,h)}catch(x){console.warn(x)}}
-let g=c.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,"rgba(8,28,54,0)");g.addColorStop(.45,"rgba(8,28,54,.72)");g.addColorStop(1,"rgba(8,28,54,.95)");c.fillStyle=g;c.fillRect(0,0,W,H);
-g=c.createLinearGradient(0,0,0,120);g.addColorStop(0,"rgba(8,28,54,.55)");g.addColorStop(1,"rgba(8,28,54,0)");c.fillStyle=g;c.fillRect(0,0,W,120);
+let g=c.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,"rgba(6,30,19,0)");g.addColorStop(.45,"rgba(6,30,19,.72)");g.addColorStop(1,"rgba(6,30,19,.95)");c.fillStyle=g;c.fillRect(0,0,W,H);
+g=c.createLinearGradient(0,0,0,120);g.addColorStop(0,"rgba(6,30,19,.55)");g.addColorStop(1,"rgba(6,30,19,0)");c.fillStyle=g;c.fillRect(0,0,W,120);
 // brand pill, top left
 try{const lg=await loadImg("/logo-mark.svg");c.fillStyle="rgba(255,255,255,.94)";rr(c,28,24,330,64,32);c.fill();c.drawImage(lg,38,28,56,56)}catch(x){c.fillStyle="rgba(255,255,255,.94)";rr(c,28,24,330,64,32);c.fill()}
-c.fillStyle="#0d3b73";c.font="600 24px Georgia, serif";c.textBaseline="middle";c.fillText("MahaVruksha",100,48);c.font="italic 15px Georgia, serif";c.fillStyle="#62758a";c.fillText("Realty and Developers",101,72);
+c.fillStyle="#0f4a32";c.font="600 24px Georgia, serif";c.textBaseline="middle";c.fillText("MahaVruksha",100,48);c.font="italic 15px Georgia, serif";c.fillStyle="#62758a";c.fillText("Realty and Developers",101,72);
 if(STAGE[p.stage]){c.font="600 22px system-ui, sans-serif";const t=p.stage.toUpperCase(),w=c.measureText(t).width+36;c.fillStyle=STAGE[p.stage][1];rr(c,W-28-w,30,w,44,22);c.fill();c.fillStyle="#fff";c.fillText(t,W-28-w+18,53)}
 // text, bottom left
 const X=48,MAXW=W-96;let y=H-48;c.textBaseline="alphabetic";
@@ -423,8 +427,10 @@ const CITY={bangalore:"Bengaluru",bengalore:"Bengaluru",bengalooru:"Bengaluru",b
 function docToProp(d){const o={};for(const k in d.fields||{})o[k]=fromFs(d.fields[k]);if(!o.id)o.id=d.name.split("/").pop();const c=String(o.city||"").trim();o.city=CITY[c.toLowerCase()]||c;return o}
 const fsBase=()=>typeof firebaseConfig!=="undefined"&&firebaseConfig.projectId&&!String(firebaseConfig.apiKey).startsWith("PASTE")?"https://firestore.googleapis.com/v1/projects/"+firebaseConfig.projectId+"/databases/(default)/documents/properties":"";
 const fsRoot=()=>fsBase().replace(/\/properties$/,"");
-async function fetchOne(id){const b=fsBase();if(!b)return undefined;const r=await fetch(b+"/"+encodeURIComponent(id)+"?key="+firebaseConfig.apiKey);if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return docToProp(await r.json())}
-async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{const r=await fetch(b+"?pageSize=300&key="+firebaseConfig.apiKey+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();out=out.concat((j.documents||[]).map(docToProp));tok=j.nextPageToken||""}while(tok);return out}
+async function fetchOne(id){const b=fsBase();if(!b)return undefined;const r=await fetch(b+"/"+encodeURIComponent(id)+"?key="+firebaseConfig.apiKey);if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);const p=docToProp(await r.json());return inSite(p)?p:null}
+// Only the projects the public website shows (see MV_SITE_CITY in areas.js)
+const inSite=p=>typeof window.MV_inSite!=="function"||window.MV_inSite(p);
+async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{const r=await fetch(b+"?pageSize=300&key="+firebaseConfig.apiKey+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();out=out.concat((j.documents||[]).map(docToProp));tok=j.nextPageToken||""}while(tok);return out.filter(inSite)}
 
 // ---------- Running on a project page ----------
 function show(p){const m=document.getElementById("pg");m.dataset.id=p.id;m.innerHTML=body(p);
@@ -436,7 +442,8 @@ function favUI(){const b=document.getElementById("fav");if(!b)return;const on=fa
 b.textContent=on?"❤️ Saved to shortlist":"♡ Save to shortlist";b.setAttribute("aria-pressed",on);b.classList.toggle("on",on);const l=document.getElementById("favl");if(l){l.hidden=!n;l.textContent="View your shortlist"+(n>1?" ("+n+") & compare":"")+" →"}}
 // Loads every listing once (in the background) to suggest similar projects
 async function loadSimilar(p){try{if(!allP)allP=await fetchAll();const L=similar(p,allP),s=document.getElementById("sim");if(s&&L.length&&cur&&cur.id===p.id){s.innerHTML=simHtml(L);s.hidden=false}}catch(x){console.warn("Similar projects not available",x)}}
-function gone(){document.getElementById("pg").innerHTML=`<div class="gone"><h1>This project is no longer listed</h1><p class="mut">It may be sold out or replaced by a newer phase. Call or WhatsApp us on <a href="tel:+${PHONE}">${PHONE_TXT}</a> for similar projects.</p><p><a class="btn" href="/#properties">See all properties</a></p></div>`;document.title="Project not found | MahaVruksha"}
+// A project that is not on the website (sold out, removed or outside Bengaluru): go straight to the property list
+function gone(){location.replace("/#properties")}
 function wire(){document.addEventListener("input",e=>{if(e.target.closest("#calc"))calcRun()});
 document.addEventListener("click",async e=>{const t=e.target,th=t.closest(".th");
 if(t.closest("#fav")){toggleFav(t.closest("#fav").dataset.id);favUI();return}

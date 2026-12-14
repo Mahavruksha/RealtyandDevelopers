@@ -15,3 +15,4 @@ const aiSettings={
   recaptchaSiteKey: "6LfIr0UuAAAAALHTld9aeedwMWpt9ts9nSPjyT4m",
   model: "gemini-3.5-flash-lite"
 };
+

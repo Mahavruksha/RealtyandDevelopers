@@ -10,6 +10,10 @@
 // =====================================================================================
 // The month the rates were last checked: shown on the locality pages. Change it when you update the rates.
 window.MV_AREAS_ASOF="December 2026";
+// The public website shows only projects in this city. Admin still sees every listing.
+// To show all cities again, change it to "" (empty) and upload this file.
+window.MV_SITE_CITY="Bengaluru";
+window.MV_inSite=function(p){var c=String(window.MV_SITE_CITY||"").trim().toLowerCase();if(!c)return true;var x=String(p&&p.city||"").trim().toLowerCase().replace(/^bangalore\b/,"bengaluru");return x===c||x.indexOf(c+" ")===0};
 window.MV_AREAS=[
 {n:"Devanahalli & Airport Road",s:"devanahalli-airport-road",z:"North",apt:[6500,9500],plot:[3500,7000],g:9,y:4,i:5,r:"Medium",k:["devanahalli","airport","chikkajala","bettahalasur"],
  d:["Next to Kempegowda International Airport, with the Aerospace Park and IT parks of KIADB","Airport metro line (Blue line) under construction, targeted around 2028","Satellite Town Ring Road (STRR) under construction; big employers such as Foxconn coming up nearby"]},

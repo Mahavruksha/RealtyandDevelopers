@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="MahaVruksha">
 <title>MahaVruksha</title>
-<g transform="scale(0.5333333333333333)"><circle cx="60" cy="60" r="59" fill="#0d3b73"/><g transform="translate(60 61) scale(0.86) translate(-60 -62)"><mask id="b64" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/>
+<g transform="scale(0.5333333333333333)"><circle cx="60" cy="60" r="59" fill="#0f4a32"/><g transform="translate(60 61) scale(0.86) translate(-60 -62)"><mask id="b64" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/>
 <path d="M60 27.5 L78.5 44 L73 44 L73 63 L47 63 L47 44 L41.5 44 Z" fill="#000"/></mask>
 <g fill="#fff" mask="url(#b64)">
 <circle cx="60" cy="42" r="27"/><circle cx="37" cy="55" r="19.5"/><circle cx="83" cy="55" r="19.5"/>
