@@ -1,12 +1,20 @@
 # Rebuilds the project pages, locality pages, WhatsApp preview pictures and sitemap.xml
 # from the live listings, so you never have to download and upload them from Admin.
-# Runs by itself twice a day. To run it now: GitHub > Actions > "Build project pages" > Run workflow.
+# Runs by itself twice a day, and right after you upload project.js, project.css or areas.js.
+# To run it now: GitHub > Actions > "Build project pages" > Run workflow.
+# It also deletes any files listed in .github/remove-files.txt (one path per line), then deletes that list.
 name: Build project pages
 
 on:
   schedule:
     - cron: "30 20 * * *"   # 2:00 am India time
     - cron: "30 8 * * *"    # 2:00 pm India time
+  push:
+    paths:
+      - project.js
+      - project.css
+      - areas.js
+      - .github/remove-files.txt
   workflow_dispatch:
     inputs:
       force_pictures:
@@ -37,6 +45,13 @@ jobs:
 
       - name: Picture library
         run: npm install --no-save --no-audit --no-fund @napi-rs/canvas@0.1
+
+      - name: Remove old files listed in .github/remove-files.txt
+        run: |
+          if [ -f .github/remove-files.txt ]; then
+            (grep -v '^\s*#' .github/remove-files.txt || true) | sed 's/\r$//' | (grep -v '^\s*$' || true) | while IFS= read -r f; do git rm -q -r --ignore-unmatch -- "$f"; done
+            git rm -q .github/remove-files.txt
+          fi
 
       - name: Build pages
         env:

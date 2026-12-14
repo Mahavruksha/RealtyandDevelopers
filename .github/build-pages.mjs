@@ -99,4 +99,18 @@ for (const f of files) {
   fs.writeFileSync(dest, buf);
   console.log("Updated", f.path);
 }
-console.log(`Done: ${pages} page(s) and ${pics} picture(s) updated.`);
+// Remove the page and picture of any project that is no longer on the website
+// (deleted in Admin, or outside the city set in areas.js)
+const live = new Set(list.map(p => MVP.pslug(p)));
+let gone = 0;
+for (const [dir, ext] of [["projects", ".html"], ["projects/img", ".jpg"]]) {
+  let names = [];
+  try { names = fs.readdirSync(path.join(ROOT, dir)) } catch { continue }
+  for (const n of names) {
+    if (!n.endsWith(ext) || live.has(n.slice(0, -ext.length))) continue;
+    fs.unlinkSync(path.join(ROOT, dir, n));
+    gone++;
+    console.log("Removed", dir + "/" + n);
+  }
+}
+console.log(`Done: ${pages} page(s) and ${pics} picture(s) updated, ${gone} old file(s) removed.`);
