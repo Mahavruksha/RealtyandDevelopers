@@ -258,7 +258,7 @@ header{display:flex;align-items:center;gap:18px;padding:10px 4vw;border-bottom:1
 .h2d button{width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;box-shadow:0 0 4px rgba(0,0,0,.45)}.h2d button.on{background:#fff;width:26px;border-radius:8px}
 @media(max-width:760px){.h2f,:root[data-theme="dark"] .h2f{background:linear-gradient(180deg,rgba(250,246,238,.96) 0%,rgba(250,246,238,.86) 52%,rgba(250,246,238,0) 82%)}
 :root[data-theme="dark"] .h2f{background:linear-gradient(180deg,rgba(10,18,14,.93) 0%,rgba(10,18,14,.78) 55%,rgba(10,18,14,0) 85%)}
-.h2t{align-items:flex-start}.h2t .in{margin:0 auto;padding:22px 5vw 0}.h2s figure{height:560px}.h2s figcaption{display:none}.h2t p{font-size:15.5px;margin:10px 0 18px}.h2d{bottom:78px}.cta a{min-height:46px;padding:0 18px;font-size:14.5px}}
+.h2t{align-items:flex-start}.h2t .in{margin:0 auto;padding:22px 5vw 0;text-align:center}.h2t .tx{margin:0 auto}.h2t .kick{justify-content:center;flex-wrap:wrap;gap:4px 8px}.h2t .kick:before{display:none}.h2t p{margin-left:auto;margin-right:auto}.h2t .cta{justify-content:center}.h2s figure{height:var(--h2h,440px)}.h2s figcaption{display:none}.h2t p{font-size:15.5px;margin:10px 0 18px}.h2d{bottom:70px}.cta a{min-height:46px;padding:0 18px;font-size:14.5px}}
 @media(max-width:760px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h2f{background:linear-gradient(180deg,rgba(10,18,14,.93) 0%,rgba(10,18,14,.78) 55%,rgba(10,18,14,0) 85%)}}
 /* Search box and Vruksha Mitra card, overlapping the bottom of the banner */
 .hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:30px 4vw 22px;text-align:center}.hero h1{font-size:clamp(28px,4.4vw,44px);color:var(--navy)}.hero>p{color:var(--mut);margin:8px 0 20px}
@@ -272,7 +272,7 @@ body:not(.hv) .hero2,body:not(.hv) .why2,body:not(.va) .about,body:not(.hv) .qs,
 .ttl:before,.ttl:after{content:"";flex:1;height:1px;background:var(--line);max-width:240px}
 .ttl h2{font-size:clamp(26px,3vw,36px);color:var(--navy)}
 /* Why choose us */
-.why2{max-width:1320px;margin:auto;padding:34px 4vw 8px}
+.why2{max-width:1320px;margin:auto;padding:14px 4vw 8px}
 .wy{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .wy div{display:flex;align-items:center;gap:12px;padding:6px 16px;border-left:1px solid var(--line);font:500 15px/1.35 var(--tx)}
 .wy div:first-child{border-left:0}.wy svg{width:34px;height:34px;color:var(--g);flex:none}
@@ -305,7 +305,7 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 .flegal{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:14px 4vw calc(14px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:#a9c2b4}
 @media(max-width:760px){.fw{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 5vw}.flegal{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-@media(min-width:761px){.h2s figure{height:clamp(380px,47vh,490px)}.h2t .tx{max-width:860px}.h2t h1{white-space:nowrap;font-size:clamp(30px,3.3vw,48px)}.h2t .in{padding-bottom:50px}.h2t p{margin:12px 0 20px}.h2d{bottom:68px}}
+@media(min-width:761px){.h2s figure{height:clamp(400px,50vh,520px)}.h2t .tx{max-width:860px}.h2t h1{white-space:nowrap;font-size:clamp(30px,3.3vw,48px)}.h2t .in{padding-bottom:84px}.h2t p{margin:12px 0 20px}.h2d{bottom:68px}}
 .qs{position:relative;z-index:4;max-width:1240px;width:calc(100% - 8vw);margin:-56px auto 0;background:var(--card);border-radius:18px;box-shadow:0 16px 44px rgba(10,40,25,.16);display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:center;padding:10px 10px 10px 4px}
 .qf{display:flex;align-items:center;gap:12px;padding:8px 16px;border-right:1px solid var(--line);min-width:0;cursor:pointer;border-radius:0}
 .qf:nth-child(4){border-right:0}.qf>svg{width:22px;height:22px;flex:none;color:var(--g)}
@@ -933,6 +933,7 @@ $("#qsT").innerHTML='<option value="">All Types</option>'+TYPES.map(t=>`<option>
 $("#qsB").innerHTML=BUD.Buy.map(b=>`<option value="${b[0]}">${b[0]?b[1]:"Any Budget"}</option>`).join("");
 $("#qs").addEventListener("submit",e=>{e.preventDefault();qsGo()});
 goBuy();render();renderTrust();route();
+{const H=document.querySelector(".hero2"),T=document.querySelector(".h2t .tx");const fit=()=>{if(!H||!T)return;if(innerWidth<=760)H.style.setProperty("--h2h",Math.ceil(T.offsetHeight+22+26+11+70)+"px");else H.style.removeProperty("--h2h")};fit();addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit)}
 {const s=$("#h2s"),D=[...document.querySelectorAll("#h2d button")];if(s&&D.length){let cur=0,tm=null;
 const go=i=>{cur=(i+D.length)%D.length;D.forEach((d,k)=>d.classList.toggle("on",k===cur));const x=s.clientWidth*cur;s.scrollTo({left:x,behavior:"smooth"});setTimeout(()=>{if(Math.abs(s.scrollLeft-x)>4)s.scrollTo({left:x,behavior:"auto"})},700)};
 s.addEventListener("scroll",()=>{clearTimeout(s._t);s._t=setTimeout(()=>{cur=Math.round(s.scrollLeft/Math.max(1,s.clientWidth));D.forEach((d,k)=>d.classList.toggle("on",k===cur))},80)},{passive:true});
