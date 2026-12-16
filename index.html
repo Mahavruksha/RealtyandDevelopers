@@ -953,7 +953,7 @@ $("#navp").addEventListener("click",()=>{if(F.group){F.group=false;if(location.h
 $("#navh").addEventListener("click",()=>{if(location.hash===""||location.hash==="#")scrollTo({top:0,behavior:"smooth"})});
 addEventListener("pageshow",e=>{if(e.persisted){goBuy();qsReset();render()}});
 addEventListener("storage",e=>{if(e.key==="mvFav"||e.key==="mvRecent")render()}); // shortlist changed on a project page in another tab
-const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Projects"];
+const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Projects","Ample Infracon"];
 const half=Array(4).fill(DEV).flat().map(n=>`<span data-d="${n}">${n}</span>`).join("");$("#trk").innerHTML=half+half;
 $("#apprF .ddp").innerHTML=apprBoxes();
 $("#qsT").innerHTML='<option value="">All Types</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
