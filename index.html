@@ -148,7 +148,8 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);
 .partners .ttl{margin-bottom:16px}.plg{max-width:1240px;margin:auto;padding:0 4vw;display:flex;flex-wrap:wrap;justify-content:center}
 .plg button{flex:1 1 0;min-width:130px;max-width:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:none;border:0;border-left:1px solid var(--gold2);cursor:pointer;color:var(--g2);font:400 17px/1.2 var(--hd);text-align:left;transition:color .2s,transform .2s}.plg button:first-child{border-left:0}.plg button:hover{color:var(--g);transform:translateY(-2px)}
 .plg i{font:600 14px var(--tx);font-style:normal;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--card);border:1px solid var(--gold2);color:var(--gold);box-shadow:0 4px 12px rgba(10,40,25,.08)}
-@media(max-width:700px){.plg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plg button{max-width:none;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;justify-content:flex-start}}
+.plg img{display:block;height:54px;width:auto;max-width:100%;object-fit:contain;border-radius:8px;box-shadow:0 4px 12px rgba(10,40,25,.10)}
+@media(max-width:700px){.plg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plg button{max-width:none;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;justify-content:flex-start}.plg button.hl{justify-content:center}.plg img{height:46px}}
 .track span:after{content:"◆";position:absolute;right:-6px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--gold)}
 @keyframes mv{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
@@ -999,7 +1000,9 @@ $("#navh").addEventListener("click",()=>{if(location.hash===""||location.hash===
 addEventListener("pageshow",e=>{if(e.persisted){goBuy();qsReset();render()}});
 addEventListener("storage",e=>{if(e.key==="mvFav"||e.key==="mvRecent")render()}); // shortlist changed on a project page in another tab
 const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Projects","Ample Infracon"];
-$("#trk").innerHTML=DEV.map(n=>`<button type="button" data-d="${n}" aria-label="Projects by ${n}"><i aria-hidden="true">${n.split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase()}</i><span>${n}</span></button>`).join("");
+// Builder logos (cut from the builders' own brochures) in assets/logos/. A builder without a logo file shows its initials and name.
+const DEV_LOGO={"Casagrand":"assets/logos/casagrand.png","Meda Constructions":"assets/logos/meda-constructions.png","Nambiar Builders":"assets/logos/nambiar-builders.png","Ample Infracon":"assets/logos/ample-infracon.png"};
+$("#trk").innerHTML=DEV.map(n=>`<button type="button" data-d="${n}" aria-label="Projects by ${n}"${DEV_LOGO[n]?' class="hl"':""}>${DEV_LOGO[n]?`<img src="${DEV_LOGO[n]}" alt="${n} logo" loading="lazy">`:`<i aria-hidden="true">${n.split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase()}</i><span>${n}</span>`}</button>`).join("");
 $("#apprF .ddp").innerHTML=apprBoxes();
 $("#qsT").innerHTML='<option value="">All Types</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
 $("#qsB").innerHTML=BUD.Buy.map(b=>`<option value="${b[0]}">${b[0]?b[1]:"Any Budget"}</option>`).join("");
