@@ -165,7 +165,7 @@ footer a{color:#fff}
 .hgrid>.box{max-width:none;margin:0}
 .hgrid>.sx{display:flex;flex-direction:column;justify-content:center}
 /* Desktop: search box and Search button on the first line, the five filters on the second */
-@media(min-width:801px){.hgrid .row{grid-template-columns:repeat(5,minmax(0,1fr)) auto;grid-auto-flow:row dense}.hgrid .row .q{grid-column:1/6}.hgrid .row #go{grid-column:6;grid-row:1;padding-left:30px;padding-right:30px}}
+@media(min-width:801px){.hgrid .row{grid-template-columns:repeat(5,minmax(0,1fr)) auto;grid-auto-flow:row dense}.hgrid .row .q{grid-column:1/4}.hgrid .row #locF{grid-column:4/6}.hgrid .row #go{grid-column:6;grid-row:1;padding-left:30px;padding-right:30px}}
 .row select,.row .dd summary{font-size:15px}.row input{text-overflow:ellipsis}
 .vmh{background:var(--soft);padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .vmh .btn{width:100%}
@@ -183,7 +183,7 @@ footer a{color:#fff}
 .vmh .vm-kb{border-top-color:rgba(31,107,69,.25)}
 @media(max-width:1250px){.hgrid{max-width:1000px;grid-template-columns:minmax(0,1fr);gap:14px}.vmh{flex-direction:row;align-items:center;justify-content:space-between}.vmh .btn{width:auto;flex:none}}
 @media(max-width:560px){.vmh{flex-direction:column;align-items:stretch}.vmh .btn{width:100%}}
-@media(max-width:800px){.row #go{grid-column:1/-1}}
+@media(max-width:800px){.row #go,.row #locF{grid-column:1/-1}}
 #vm{position:fixed;right:20px;bottom:20px;width:410px;max-width:calc(100vw - 24px);height:min(660px,calc(100vh - 40px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(10,40,25,.28);display:flex;flex-direction:column;z-index:50;overflow:hidden}
 #vm[hidden],#vmfab[hidden]{display:none!important}
 .vm-top{background:#0f4a32;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.vm-top .vm-av{background:rgba(255,255,255,.18)}
@@ -310,8 +310,17 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 .qf{display:flex;align-items:center;gap:12px;padding:8px 16px;border-right:1px solid var(--line);min-width:0;cursor:pointer;border-radius:0}
 .qf:nth-child(4){border-right:0}.qf>svg{width:22px;height:22px;flex:none;color:var(--g)}
 .qf span{display:flex;flex-direction:column;min-width:0;flex:1}.qf small{font:13px var(--tx);color:var(--mut);margin-bottom:2px}
-.qs .qf select,.qs .qf input{border:0;background:transparent;padding:2px 0;font:600 16px var(--tx);color:var(--ink);width:100%;min-height:0;box-shadow:none;border-radius:0;text-overflow:ellipsis}
-.qs .qf input::placeholder{color:var(--ink);opacity:.8;font-weight:600}
+.qs .qf select{border:0;background:transparent;padding:2px 0;font:600 16px var(--tx);color:var(--ink);width:100%;min-height:0;box-shadow:none;border-radius:0;text-overflow:ellipsis}
+.qs .loc .ck{font-size:14px;margin:0}.qs .loc .ck input{width:16px;height:16px;min-height:0;padding:0;accent-color:var(--g)}
+.loc .ddp{width:min(340px,88vw);max-height:min(340px,48vh);overscroll-behavior:contain;text-align:left}
+.loc .lz{border-top:1px solid var(--line);padding:2px 0}.loc .lzh{font-weight:700}.loc .lza{padding-left:24px;white-space:normal}.loc .ck input{flex:none}
+.loc .locbar{position:sticky;bottom:-8px;display:flex;justify-content:space-between;gap:8px;background:var(--card);padding:8px 0;border-top:1px solid var(--line)}
+.loc .locbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px var(--tx);cursor:pointer}.loc .locbar .locok{background:var(--g);border-color:var(--g);color:#fff}
+.qs .dd summary{border:0;background:transparent;padding:2px 0;font:600 16px var(--tx);color:var(--ink);border-radius:0;text-overflow:ellipsis}
+.multi summary{padding-right:28px}.dd.off{opacity:.55;pointer-events:none}
+.loc summary,.multi summary{position:relative}.loc summary:after,.multi summary:after{position:absolute;right:12px;top:50%;transform:translateY(-50%)}.row .loc summary{padding-right:28px}.qs .loc summary{padding-right:20px}.qs .loc summary:after{right:2px}
+.qs .loc .ddp{top:calc(100% + 12px);left:-48px}
+@media(max-width:900px){.qs .dd summary{font-size:15px}.qs .loc .ddp{left:auto;right:-10px}}
 .qf:focus-within{background:var(--soft);border-radius:12px}.qs .qf :focus-visible{outline:0}
 .qgo{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;margin-left:6px;font-size:16px}.qgo svg{width:18px;height:18px}
 .hv .hero{margin-top:0;padding:16px 4vw 6px}.hv .hero .sx{display:none}.hv .hgrid{grid-template-columns:minmax(0,1fr);max-width:1240px}
@@ -338,7 +347,7 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 @media(max-width:480px){.hcb{padding:9px 10px;gap:6px}.hcb b{font-size:14px}.hcb small{font-size:12px}.hcg{width:28px;height:28px;font-size:15px}.hcl{font-size:11.5px;left:8px;bottom:7px}.hct{top:8px;left:8px;font-size:11.5px;padding:3px 9px}.hv #viewall{font-size:14px}}.hv .cols{grid-template-columns:minmax(0,1fr)}
 .lst{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding:22px 26px;border:1px solid var(--gold2);border-radius:18px;background:var(--cream);margin:30px 0 34px}.lst b{display:block;font:400 24px/1.25 var(--hd);color:var(--navy);margin-bottom:4px}.lst span{color:var(--mut)}
 .va #home>:not(.about),.vs #home>:not(#sellw){display:none!important}.vs #sellw{padding-top:22px;padding-bottom:44px}.vs #sellw .sell{margin-top:0}
-@media(max-width:900px){.qs{grid-template-columns:1fr 1fr;width:calc(100% - 6vw);margin-top:-44px;padding:8px;gap:6px}.qf{border-right:0;padding:8px 10px;background:var(--soft);border-radius:12px;gap:8px}.qf>svg{width:18px;height:18px}.qs .qf select,.qs .qf input{font-size:15px}.qf small{font-size:12px}.qgo{grid-column:1/-1;margin:2px 0 0;padding:13px}}
+@media(max-width:900px){.qs{grid-template-columns:1fr 1fr;width:calc(100% - 6vw);margin-top:-44px;padding:8px;gap:6px}.qf{border-right:0;padding:8px 10px;background:var(--soft);border-radius:12px;gap:8px}.qf>svg{width:18px;height:18px}.qs .qf select{font-size:15px}.qf small{font-size:12px}.qgo{grid-column:1/-1;margin:2px 0 0;padding:13px}}
 @media(max-width:600px){.hv .vmh{flex-direction:column;align-items:stretch}.hv .vmh .btn{width:100%}.lst{padding:18px}.lst .btn{width:100%;justify-content:center}}
 #about,#sell,#why,#trust{scroll-margin-top:84px}@media(max-width:1240px){#about,#sell,#why,#trust{scroll-margin-top:104px}}</style>
 </head>
@@ -358,14 +367,15 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 8px}footer p{margin:0 0 
 </div>
 <form class="qs" id="qs" role="search" aria-label="Quick property search" autocomplete="off">
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><small>Property Type</small><select id="qsT"><option value="">All Types</option></select></span></label>
-<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><select id="qsL"><option value="">Select Location</option></select></span></label>
+<div class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><details class="dd loc" id="qsL" data-t="All Areas"><summary aria-label="Location">All Areas</summary><div class="ddp"></div></details></span></div>
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h11M7 9.5h11M9 5c5 0 7 1.4 7 4.5S14 14 9 14h-2l8 7"/></svg><span><small>Budget</small><select id="qsB"><option value="">Any Budget</option></select></span></label>
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><small>Property Status</small><select id="qsS"><option value="">All Status</option><option>Ready to move</option><option>Ongoing</option><option>New launch</option><option>Pre-launch</option><option>Upcoming</option><option value="Rent">For rent</option></select></span></label>
 <button class="btn qgo" id="qsgo" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search</span></button></form>
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, independent houses, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
 <div class="hgrid"><div class="box sx"><div class="tabs"><button class="on" data-l="Buy">Buy</button><button data-l="Rent">Rent</button><button data-l="Pre-launch">Pre-launch</button><button data-l="New launch">New launch</button><button data-l="Ongoing">Ongoing</button><button data-l="Ready to move">Ready to move</button><button data-l="Upcoming">Upcoming</button></div>
 <div class="row"><div class="q"><input id="q" placeholder="City, locality, project or developer" aria-label="Search city, locality, project or developer" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug"><div class="sug" id="sug" role="listbox" hidden></div></div>
-<select id="type"></select><select id="bud"></select><select id="beds"><option value="0">Bedrooms</option><option>1</option><option>2</option><option>3</option><option>4</option></select><select id="poss" aria-label="Possession"></select>
+<details class="dd loc" id="locF" data-t="All Areas"><summary aria-label="Location">All Areas</summary><div class="ddp"></div></details>
+<details class="dd multi" id="type" data-t="Type"><summary>Type</summary><div class="ddp"></div></details><select id="bud"></select><details class="dd multi" id="beds" data-t="Bedrooms"><summary>Bedrooms</summary><div class="ddp"></div></details><details class="dd multi" id="poss" data-t="Possession"><summary>Possession</summary><div class="ddp"></div></details>
 <details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details>
 <button class="btn" id="go">Search</button></div></div>
 <div class="box vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div>
@@ -463,19 +473,33 @@ const pmax=p=>p.priceMax>p.price?p.priceMax:p.price;
 const fmtP=p=>!p.price&&!pmax(p)?"Price on request":fmt(p.price)+(pmax(p)>p.price?" – "+fmt(pmax(p)):"");
 const fmtA=p=>N(p.area)+(p.areaMax>p.area?"–"+N(p.areaMax):"");
 const fmtB=p=>p.beds+(p.bedsMax>p.beds?"–"+p.bedsMax:"");
+// Location picker: the Bengaluru areas (areas.js) grouped by side of the city. Tick a whole side, or any mix of areas.
+const ZONES=["East","West","North","South","Central"];
+const zoneName=z=>z+" Bengaluru";
+const zoneAreas=z=>(window.MV_AREAS||[]).filter(a=>a.z===z).map(a=>a.n).sort((x,y)=>x.localeCompare(y));
+const locNames=d=>[...d.querySelectorAll("input[data-a]:checked")].map(i=>i.value);
+function locLabel(names){const left=new Set(names),out=[];ZONES.forEach(z=>{const L=zoneAreas(z);if(L.length&&L.every(n=>left.has(n))){out.push(zoneName(z));L.forEach(n=>left.delete(n))}});out.push(...left);return out.length>2?out[0]+" +"+(out.length-1)+" more":out.join(" · ")}
+function locSync(d){d.querySelectorAll("input[data-z]").forEach(h=>{const L=[...h.closest(".lz").querySelectorAll("input[data-a]")],n=L.filter(i=>i.checked).length;h.checked=n===L.length;h.indeterminate=n>0&&n<L.length});d.querySelector("summary").textContent=locLabel(locNames(d))||d.dataset.t}
+function locSet(d,names){d.querySelectorAll("input[data-a]").forEach(i=>i.checked=names.includes(i.value));locSync(d)}
+const locBoxes=()=>ZONES.filter(z=>zoneAreas(z).length).map(z=>`<div class="lz"><label class="ck lzh"><input type="checkbox" data-z="${z}"> ${zoneName(z)} (all)</label>${zoneAreas(z).map(n=>`<label class="ck lza"><input type="checkbox" data-a value="${esc(n)}"> ${esc(n)}</label>`).join("")}</div>`).join("")+`<div class="meta" style="padding:6px 2px">Tirupati: projects coming soon</div><div class="locbar"><button type="button" class="locclr">Clear</button><button type="button" class="locok">Done</button></div>`;
 const apprBoxes=()=>APPROVALS.map(a=>`<label class="ck"><input type="checkbox" value="${esc(a)}"> ${esc(a)}</label>`).join("");
-function ddLabel(d){if(!d)return;const n=d.querySelectorAll("input:checked").length;d.querySelector("summary").textContent=d.dataset.t+(n?" ("+n+")":"")}
+function ddLabel(d){if(!d)return;const c=d.querySelectorAll("input:checked"),n=c.length;d.querySelector("summary").textContent=n===1&&d.classList.contains("multi")?c[0].parentNode.textContent.trim():d.dataset.t+(n?" ("+n+")":"")}
+const ddVals=id=>[...document.querySelectorAll(id+" input:checked")].map(i=>i.value);
+function ddSet(id,vals){const d=$(id);d.querySelectorAll("input").forEach(i=>i.checked=vals.map(String).includes(i.value));ddLabel(d)}
+const ddFill=(id,opts)=>{$(id+" .ddp").innerHTML=opts.map(([v,t])=>`<label class="ck"><input type="checkbox" value="${esc(v)}"> ${esc(t)}</label>`).join("")};
 function priceLabels(){const l=$("#l");if(!l)return;const r=l.value==="Rent";$("#prl1").textContent=r?"Rent per month from (₹)":"Price from (₹)";$("#prl2").textContent=r?"Rent per month up to (₹), optional":"Price up to (₹), optional"}
 const fmt=p=>p>=1e7?"₹"+ +(p/1e7).toFixed(2)+" Cr":p>=1e5?"₹"+ +(p/1e5).toFixed(2)+" Lakh":"₹"+Number(p).toLocaleString("en-IN");
 // loading: the listings have not arrived yet. The page shows placeholders (and the last banner this visitor saw) instead of the sample listings.
 let loading=!!configured;setTimeout(()=>{if(loading){loading=false;render()}},8000);
-let props=[],allProps=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",type:"",bud:"",beds:0,poss:"",q:"",area:"",sort:"new",city:"",dev:"",appr:[],group:false};
+let props=[],allProps=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",types:[],bud:"",beds:[],poss:[],q:"",areas:[],sort:"new",city:"",dev:"",appr:[],group:false};
 // Possession (Admin field, saved as "2028-12"). Ready-to-move projects count as ready whatever the date says.
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],YEAR0=new Date().getFullYear();
 const isPoss=s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s||"");
 const possTxt=p=>p.stage==="Ready to move"?"Ready to move":isPoss(p.possession)?"Possession "+MON[+p.possession.slice(5)-1]+" "+p.possession.slice(0,4):"";
 const POSS=[["","Possession"],["ready","Ready to move"]].concat([0,1,2,3,4,5].map(i=>[String(YEAR0+i),"By end of "+(YEAR0+i)]));
-const possOk=p=>!F.poss||p.stage==="Ready to move"||(F.poss!=="ready"&&isPoss(p.possession)&&p.possession<=F.poss+"-12");
+const possOk=p=>p.stage==="Ready to move"||F.poss.some(v=>v!=="ready"&&isPoss(p.possession)&&p.possession<=v+"-12");
+// Bedrooms: the project offers one of the ticked sizes (a "2-3 BHK" matches 2 and 3); 4 means 4 or more
+const bedsOk=p=>{const lo=Math.floor(p.beds||0),hi=Math.floor(p.bedsMax||p.beds||0);return F.beds.some(n=>n>=4?hi>=4:n>=lo&&n<=hi)};
 const APPROVALS=["RERA","BDA","BMRDA","BBMP","BIAAPA","TUDA","DTCP"]; // add or remove approvals here
 const CR=1e7,BUY=[["","Budget"],["0-2500000","Under ₹25 Lakh"],["2500000-5000000","₹25–50 Lakh"],["5000000-10000000","₹50 Lakh–1 Cr"],["10000000-20000000","₹1–2 Cr"]];
 for(let i=2;i<10;i++)BUY.push([i*CR+"-"+(i+1)*CR,"₹"+i+"–"+(i+1)+" Cr"]);BUY.push([10*CR+"-1e12","Above ₹10 Cr"]);
@@ -514,9 +538,9 @@ ${row("Home type",p=>esc([p.beds?fmtB(p)+" BHK":"",p.type].filter(Boolean).join(
 ${row("Location",p=>esc([p.loc,p.city].filter(Boolean).join(", ")))}${row("Developer",p=>esc(p.dev||""))}${row("Stage",p=>esc(p.stage||""))}
 ${row("Possession",p=>esc(possTxt(p).replace(/^Possession /,"")))}${row("Approvals",p=>esc((p.approvals||[]).join(", ")))}${row("Group deal",p=>p.group?"🤝 Open":"")}
 ${row("",p=>`<a href="#" data-open="${esc(p.id)}">View project →</a>`)}</table></div>`:""}</div>`}
-function setup(){$("#type").innerHTML='<option value="">Property type</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
+function setup(){ddSet("#type",F.types);ddSet("#beds",F.beds);
 $("#bud").disabled=F.listing==="All";$("#bud").innerHTML=(BUD[F.listing]||[["","Budget: pick Buy or Rent"]]).map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("");
-$("#poss").innerHTML=POSS.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("");$("#poss").value=F.poss;$("#poss").disabled=F.listing==="Rent"}
+ddSet("#poss",F.poss);const off=F.listing==="Rent";$("#poss").classList.toggle("off",off);$("#poss summary").tabIndex=off?-1:0;if(off)$("#poss").open=false}
 // Old and new place names mean the same place: "Bangalore" finds Bengaluru listings and the other way round.
 const PLACE=[[/\b(bangalore|bengalore|bengalooru|banglore|blr)\b/g,"bengaluru"],[/\bmysore\b/g,"mysuru"],[/\bmangalore\b/g,"mangaluru"],[/\bhubli\b/g,"hubballi"],
 [/\bbelgaum\b/g,"belagavi"],[/\bgulbarga\b/g,"kalaburagi"],[/\btumkur\b/g,"tumakuru"],[/\bshimoga\b/g,"shivamogga"],[/\bwhitefiled\b/g,"whitefield"]];
@@ -578,8 +602,8 @@ return [...G.entries()].sort((a,b)=>(a[0]==="~")-(b[0]==="~")||b[1].length-a[1].
 return `<a class="dt" href="#developer/${devSlug(d)}"><div class="img" style="${pic?`background-image:url('${imgSrc(pic)}')`:""}">${pic?"":"🏙️"}</div><div class="cb"><h3>${esc(devLabel(d))}${d==="~"?" projects":""}</h3><div class="meta">${L.length} propert${L.length==1?"y":"ies"} · from ${min}</div><div class="meta">${esc(locs.slice(0,3).join(", "))}${locs.length>3?" and more":""}</div><div class="go">View projects →</div></div></a>`}).join("")}
 function list(){let a=(demo?SAMPLE:props).filter(inTab);
 const q=normPlace(F.q).split(/[\s,]+/).filter(Boolean);if(q.length)a=a.filter(p=>{const h=normPlace([p.title,p.city,p.loc,p.dev].join(" "));return q.every(w=>h.includes(w))});
-if(F.area&&window.MVP&&MVP.areaOf)a=a.filter(p=>(MVP.areaOf(p)||{}).n===F.area);if(F.type)a=a.filter(p=>p.type===F.type);if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
-if(F.beds)a=a.filter(p=>(p.bedsMax||p.beds)>=F.beds);if(F.poss&&F.listing!=="Rent")a=a.filter(possOk);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>pmax(p)>=l&&p.price<=h)}
+if(F.areas.length&&window.MVP&&MVP.areaOf)a=a.filter(p=>F.areas.includes((MVP.areaOf(p)||{}).n));if(F.types.length)a=a.filter(p=>F.types.includes(p.type));if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
+if(F.beds.length)a=a.filter(bedsOk);if(F.poss.length&&F.listing!=="Rent")a=a.filter(possOk);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>pmax(p)>=l&&p.price<=h)}
 a.sort((x,y)=>F.sort==="lo"?x.price-y.price:F.sort==="hi"?y.price-x.price:(y.t||0)-(x.t||0));return a}
 function render0(){const base=(demo?SAMPLE:props).filter(inTab),cities=[...new Set((demo?SAMPLE:props).map(p=>cityName(p.city)).filter(Boolean))].sort(); // chips list every city we have projects in, whichever tab is open
 $("#chips").innerHTML=(cities.length<2?[]:[""].concat(cities)).map(c=>`<span class="chip ${F.city===c?"on":""}" data-c="${esc(c)}">${c||"All cities"}</span>`).join("")+(gprops().length?`<span class="chip ${F.group?"on":""}" id="grpchip">🤝 Group deals</span>`:"");
@@ -592,7 +616,7 @@ $("#count").textContent=home?"Featured Properties":F.dev==="~"?a.length+" proper
 $("#devbar").hidden=!F.dev||home;$("#devbar").innerHTML=F.dev?`${F.dev==="~"?"Projects by MahaVruksha and other developers. Call us for current prices and a site visit.":`All <b>${esc(F.dev)}</b> projects we offer. Prices are starting prices published by the developer; GST, registration and other charges are extra. Call us for current offers and a site visit.`} · <a href="#properties">See all properties</a>`:"";$("#demo").hidden=!demo;
 const rv=home?recentList():[];$("#trust").hidden=!home;
 $("#homex").innerHTML=home?(rv.length?`<div class="bar" style="margin-top:30px"><h2>Recently viewed</h2></div><div class="rv">${rv.map(cardHtml).join("")}</div>`:"")+`<div class="allbtn"><a class="btn" href="#properties">See all ${total} properties</a></div>`:"";
-$("#grid").innerHTML=a.length?a.map(home?homeCard:cardHtml).join(""):`<div class="empty" style="grid-column:1/-1">${!F.dev&&isStageTab(F.listing)&&!base.length?`No ${F.listing.toLowerCase()} projects are listed right now. New launches come to us first: call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you before they open.`:F.type&&!(demo?SAMPLE:props).some(p=>p.type===F.type)?`No ${esc(F.type.toLowerCase())} listings right now. Call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you as soon as one comes up.`:"No properties match your filters. Try widening your search."}</div>`}
+$("#grid").innerHTML=a.length?a.map(home?homeCard:cardHtml).join(""):`<div class="empty" style="grid-column:1/-1">${!F.dev&&isStageTab(F.listing)&&!base.length?`No ${F.listing.toLowerCase()} projects are listed right now. New launches come to us first: call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you before they open.`:F.types.length&&!(demo?SAMPLE:props).some(p=>F.types.includes(p.type))?`No ${esc(F.types.join(" or ").toLowerCase())} listings right now. Call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you as soon as one comes up.`:"No properties match your filters. Try widening your search."}</div>`}
 let members=[],ints=[],leads=[],advisorKB=null; // advisorKB = Vruksha Mitra answers saved by the admin (Firestore settings/advisor)
 function kbAdminHtml(){return `<h3 style="margin:30px 0 6px">🌳 Vruksha Mitra answers (Costs &amp; rules)</h3><div class="meta" style="margin-bottom:8px">These answers show in the chat when customers tap "Costs &amp; rules" or ask about these topics. Update them when rules or rates change; customers see the new text straight away. Use **double stars** for bold. Clear a box to go back to the built-in text. Last updated: <b>${kbDate()}</b></div>
 <form id="kbf" class="form" onsubmit="return false">${KBKEYS.map(k=>`<div class="w"><label for="kb_${k}">${KB_DEFAULT[k].t}</label><textarea id="kb_${k}" rows="4" maxlength="2000">${esc(kbText(k))}</textarea></div>`).join("")}
@@ -776,6 +800,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw")$
 document.addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);
 if(!g(".dd"))document.querySelectorAll("details.dd[open]").forEach(d=>d.open=false);
 if(!g(".q"))sugHide();
+if(g(".locclr")){locSet(g(".loc"),[]);return}
+if(g(".locok")){g(".loc").open=false;return}
 if(g("[data-fv]")){e.preventDefault();if(window.MVP){MVP.toggleFav(g("[data-fv]").dataset.fv);favCount();render()}}
 else if(g(".sug [data-si]"))sugPick(+g(".sug [data-si]").dataset.si);
 else if(g("[data-open]")){e.preventDefault();openPage(g("[data-open]").dataset.open)}
@@ -783,7 +809,7 @@ else if(g("#favclr")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textCo
 else if(g("#navp")){goBuy();if(location.hash==="#properties"){render();showRes()}}
 // Buy/Rent: on the home page it only switches the search form; on the listing pages it shows the results straight away
 else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));t.classList.add("on");F.listing=t.dataset.l;F.dev="";F.bud="";F.city="";setup();if(isStageTab(F.listing)){if(VIEW==="all"){render();showRes()}else location.hash="#properties"}else if(VIEW==="dev")location.hash="#properties";else if(VIEW==="all")render()}
-else if(g("#go")){F.dev="";placeQ($("#q").value);F.type=$("#type").value;F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=+$("#beds").value;F.poss=$("#poss").value;if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
+else if(g("#go")){F.dev="";placeQ($("#q").value);F.types=ddVals("#type");F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=ddVals("#beds").map(Number);F.poss=ddVals("#poss");if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
 else if(g(".track span")){const h="#developer/"+devSlug(g(".track span").dataset.d);if(location.hash===h)showRes();else location.hash=h}
 else if(g("#devclr")){e.preventDefault();F.dev="";render()}
 else if(g("#grpchip")){F.group=VIEW==="home"?true:!F.group;if(VIEW==="home")location.hash="#properties";else render()}
@@ -863,7 +889,7 @@ document.addEventListener("change",async e=>{if(e.target.id==="ph"&&e.target.fil
 try{$("#pn").textContent="Processing photo...";curImg=await shrink(e.target.files[0]);$("#pn").textContent=curImg.length>900000?"Photo too large, choose a smaller one.":"Photo ready ✓";if(curImg.length>900000)curImg=""}catch(x){$("#pn").textContent="Could not read that photo."}}
 if(e.target.id==="impf"&&e.target.files[0])await importListings(e.target.files[0]);
 if(e.target.id==="l")priceLabels();
-if(e.target.closest(".dd"))ddLabel(e.target.closest(".dd"));
+const lc=e.target.closest(".loc");if(lc){const z=e.target.dataset.z;if(z)e.target.closest(".lz").querySelectorAll("input[data-a]").forEach(i=>i.checked=e.target.checked);locSync(lc)}else if(e.target.closest(".dd"))ddLabel(e.target.closest(".dd"));
 if(e.target.id==="sort"){F.sort=e.target.value;render()}
 if(e.target.dataset.cmp){const id=e.target.dataset.cmp;cmpSel=e.target.checked?[...cmpSel,id].slice(-3):cmpSel.filter(x=>x!==id);render()}});
 // Search suggestions while typing: projects, localities/cities and developers from the listings
@@ -882,7 +908,7 @@ function sugMark(){document.querySelectorAll("#sug [data-si]").forEach((d,i)=>d.
 function sugPick(i){const x=sugL[i];sugHide();if(!x)return;
 if(x.k==="p"){$("#q").value=x.t;openPage(x.id)}
 else if(x.k==="d"){$("#q").value="";const h="#developer/"+devSlug(x.t);if(location.hash===h)showRes();else location.hash=h}
-else{$("#q").value=x.q;$("#go").click()}}
+else{locSet($("#locF"),[]);$("#q").value=x.q;$("#go").click()}}
 $("#q").addEventListener("input",sugBuild);$("#q").addEventListener("focus",sugBuild);
 $("#q").addEventListener("keydown",e=>{const open=!$("#sug").hidden;
 if(open&&(e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();sugI=(sugI+(e.key==="ArrowDown"?1:-1)+sugL.length+1)%(sugL.length+1);if(sugI===sugL.length)sugI=-1;sugMark()}
@@ -890,20 +916,21 @@ else if(e.key==="Escape")sugHide();
 else if(e.key==="Enter"){e.preventDefault();if(open&&sugI>=0)sugPick(sugI);else{sugHide();$("#go").click()}}});
 // Buy is always the default: on first load, when coming back from another page, and on the Properties link
 function goBuy(){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l==="Buy"));
-F={listing:"Buy",type:"",bud:"",beds:0,poss:"",q:"",area:"",sort:"new",city:"",dev:"",appr:[],group:false};setup();
-$("#q").value="";$("#type").value="";$("#beds").value="0";$("#sort").value="new";
-document.querySelectorAll("#apprF input").forEach(c=>c.checked=false);ddLabel($("#apprF"))}
-// A typed place that is one of our Bengaluru areas shows every project in that area; anything else is a text search
-function placeQ(v){v=String(v||"").trim();const a=(window.MV_AREAS||[]).find(a=>a.n.toLowerCase()===v.toLowerCase());F.area=a?a.n:"";F.q=a?"":v}
+F={listing:"Buy",types:[],bud:"",beds:[],poss:[],q:"",areas:[],sort:"new",city:"",dev:"",appr:[],group:false};setup();
+$("#q").value="";$("#sort").value="new";
+document.querySelectorAll("#apprF input").forEach(c=>c.checked=false);ddLabel($("#apprF"));locSet($("#locF"),[])}
+// A typed area or side ("Whitefield", "East Bengaluru") ticks it in the location picker; anything else is a text search
+function placeQ(v){v=String(v||"").trim();const l=v.toLowerCase(),a=(window.MV_AREAS||[]).find(a=>a.n.toLowerCase()===l),z=ZONES.find(z=>zoneName(z).toLowerCase()===l);
+if(a||z){locSet($("#locF"),a?[a.n]:zoneAreas(z));$("#q").value="";F.q=""}else F.q=v;
+F.areas=locNames($("#locF"))}
 // Home page quick search (4 fields) opens the Properties page with the full filters
-function qsGo(){const st=$("#qsS").value,loc=$("#qsL").value.replace("*","");goBuy();F.listing=st||"Buy";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();
-F.type=$("#qsT").value;$("#type").value=F.type;F.bud=F.listing==="Rent"?"":$("#qsB").value;$("#bud").value=F.bud;placeQ(loc);$("#q").value=loc.trim();
+function qsGo(){const st=$("#qsS").value,sel=locNames($("#qsL"));goBuy();F.listing=st||"Buy";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();
+const ty=$("#qsT").value;F.types=ty?[ty]:[];ddSet("#type",F.types);F.bud=F.listing==="Rent"?"":$("#qsB").value;$("#bud").value=F.bud;F.areas=sel;locSet($("#locF"),sel);
 if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
-// Location list: every Bengaluru area (areas.js), then Tirupati, where projects are planned
 // Coming back to the home page starts with an empty quick search
-function qsReset(){["qsT","qsL","qsB","qsS"].forEach(id=>{const s=$("#"+id);if(s)s.value=""})}
-let qsKey="";function qsFill(){if(qsKey)return;const A=(window.MV_AREAS||[]).map(a=>a.n).sort((x,y)=>x.localeCompare(y));if(!A.length)return;qsKey="1";const v=$("#qsL").value;
-$("#qsL").innerHTML='<option value="">Select Location</option><optgroup label="Bengaluru">'+A.map(n=>`<option>${esc(n)}</option>`).join("")+'<option value="*">All of Bengaluru</option></optgroup><optgroup label="Tirupati"><option value="" disabled>Projects coming soon</option></optgroup>';$("#qsL").value=v}
+function qsReset(){["qsT","qsB","qsS"].forEach(id=>{const s=$("#"+id);if(s)s.value=""});locSet($("#qsL"),[])}
+// Fill both location pickers once, as soon as areas.js has loaded
+let qsKey="";function qsFill(){if(qsKey||!(window.MV_AREAS||[]).length)return;qsKey="1";["#qsL","#locF"].forEach(id=>{$(id+" .ddp").innerHTML=locBoxes();locSync($(id))})}
 let wasAway=false,pendingJoin="";
 function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
 const showRes=()=>$("#home .wrap").scrollIntoView({behavior:"smooth"});
@@ -932,7 +959,8 @@ $("#apprF .ddp").innerHTML=apprBoxes();
 $("#qsT").innerHTML='<option value="">All Types</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
 $("#qsB").innerHTML=BUD.Buy.map(b=>`<option value="${b[0]}">${b[0]?b[1]:"Any Budget"}</option>`).join("");
 $("#qs").addEventListener("submit",e=>{e.preventDefault();qsGo()});
-goBuy();render();renderTrust();route();
+ddFill("#type",TYPES.map(t=>[t,t]));ddFill("#beds",[[1,"1 BHK"],[2,"2 BHK"],[3,"3 BHK"],[4,"4+ BHK"]]);ddFill("#poss",POSS.slice(1));
+qsFill();goBuy();render();renderTrust();route();
 {const H=document.querySelector(".hero2"),T=document.querySelector(".h2t .tx");const fit=()=>{if(!H||!T)return;if(innerWidth<=760)H.style.setProperty("--h2h",Math.ceil(T.offsetHeight+22+26+11+70)+"px");else H.style.removeProperty("--h2h")};fit();addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit)}
 {const s=$("#h2s"),D=[...document.querySelectorAll("#h2d button")];if(s&&D.length){let cur=0,tm=null;
 const go=i=>{cur=(i+D.length)%D.length;D.forEach((d,k)=>d.classList.toggle("on",k===cur));const x=s.clientWidth*cur;s.scrollTo({left:x,behavior:"smooth"});setTimeout(()=>{if(Math.abs(s.scrollLeft-x)>4)s.scrollTo({left:x,behavior:"auto"})},700)};
