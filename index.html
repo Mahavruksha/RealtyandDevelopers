@@ -82,6 +82,10 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);
 .wrap{max-width:1320px;margin:auto;padding:26px 4vw}
 .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fsum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px}.fsl{font-size:13px;color:var(--mut)}
+.fch{border:1px solid var(--g);background:var(--soft);color:var(--g);padding:5px 12px;border-radius:20px;font-size:13px;cursor:pointer;font-family:inherit}.fch span{margin-left:5px;font-size:11px}.fch:hover{background:var(--g);color:var(--onG)}
+.fca{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:13px;cursor:pointer;font-family:inherit;padding:5px 4px}
+.fcm{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;color:inherit}.fcm:hover{border-color:var(--g);color:var(--g)}@media(max-width:700px){.fcm{margin-left:0}}
 .chip{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px}.chip.on{background:var(--g);color:var(--onG);border-color:var(--g)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
 /* Home page: "Browse by developer" tiles that open each developer's page */
@@ -401,7 +405,7 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 10px}footer p{margin:0 0
 .bnbn{margin:16px 0 0;font-size:12.5px;color:var(--mut)}
 @media(max-width:900px){.bnbtop{grid-template-columns:1fr;gap:22px}.bnbsteps{grid-template-columns:1fr 1fr;gap:18px 0}.bnbsteps li{border-left:0;padding:0 12px 0 0}}
 @media(max-width:600px){.bnb{padding:34px 18px}.bnbsteps{grid-template-columns:1fr}.bnbsteps li{display:grid;grid-template-columns:36px 1fr;column-gap:12px}.bnbsteps svg{grid-row:span 2}.bnbcta .btn{flex:1 1 100%;text-align:center}.bnbst b{font-size:22px}}
-body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,.hero .sx{scroll-margin-top:84px}@media(max-width:1240px){#about,#sell,#why,#trust,#construction,.hero .sx{scroll-margin-top:104px}}</style>
+body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,.hero .sx,.main>.bar{scroll-margin-top:84px}@media(max-width:1240px){#about,#sell,#why,#trust,#construction,.hero .sx,.main>.bar{scroll-margin-top:104px}}</style>
 </head>
 <body class="hp">
 <div class="topbar"><div class="tb"><span class="r">K-RERA<span class="rl"> Agent Reg. No</span>: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></span><span class="tbx"><a id="tbr" href="https://share.google/CyGmuWKH6llvCCUhg" target="_blank" rel="noopener"><span class="st">★</span> 5.0 on Google · 65 reviews</a><a class="ph" href="tel:+919980802017">Call +91-99808 02017</a></span></div></div>
@@ -440,7 +444,7 @@ body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 16.5v-4M12 16.5v-9M16.5 16.5v-6"/></svg><p><b>Smart Tools to Decide</b><span>Compare projects side by side, check EMI and registration costs, and ask Vruksha Mitra for the best growth areas for your budget.</span></p></div>
 </div></section>
 <div class="wrap"><div class="gban" id="gban" hidden></div><div class="cols"><div class="main"><div class="bar"><h2 id="count"></h2><a class="btn o" id="viewall" href="#properties" hidden>View all</a><select id="sort" style="width:auto"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
-<div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
+<div class="fsum" id="fsum" hidden></div><div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
 <div class="grid" id="grid"></div><div id="homex"></div></div>
 <aside class="side" id="side" hidden><div class="gp"><div class="gh">🤝 Group Deals</div><div class="gs">Join other buyers of the same project. When enough join, we try to negotiate a bulk deal with the builder for the whole group. A discount is not guaranteed and applies only if the builder confirms it in writing.</div><div class="vt" id="gvt"><div class="vtr" id="gtrk"></div></div></div></aside></div></div>
 <div class="wrap pw"><div class="ttl"><h2>Featured Project</h2></div><p class="wsub">Handpicked projects, with launch benefits wherever the builder has confirmed them.</p><div class="promo" id="promo" aria-roledescription="carousel" aria-label="Offers and featured projects"><div class="psk"><div></div><div><i></i><i></i><i></i></div></div></div></div>
@@ -683,6 +687,8 @@ $("#homex").innerHTML=a.length?compareHtml(a)+`<div class="favbar"><a class="btn
 $("#grid").innerHTML=a.length?a.map(cardHtml).join(""):`<div class="empty" style="grid-column:1/-1">Your shortlist is empty. Tap the ♡ on any project to save it here, then compare up to 3 side by side. <a href="#properties">See all properties</a></div>`;return}
 $("#sort").hidden=home;$("#viewall").hidden=!home||total<=a.length;$("#viewall").textContent="View All Projects →";
 $("#count").textContent=home?"Featured Properties":F.dev==="~"?a.length+" propert"+(a.length==1?"y":"ies")+": our own & other projects":!F.dev&&isStageTab(F.listing)?a.length+" "+F.listing.toLowerCase()+" project"+(a.length==1?"":"s"):a.length+" propert"+(a.length==1?"y":"ies")+(F.dev?" by "+F.dev:F.listing==="All"?" available":F.listing==="Rent"?" for rent":" for sale");
+const fc=VIEW==="all"?fChips():[];$("#fsum").hidden=VIEW!=="all";$("#fsum").innerHTML=VIEW!=="all"?"":(fc.length?`<span class="fsl">Your search:</span>${fc.map(([k,v,x])=>`<button class="fch" data-rk="${k}" data-rv="${esc(String(v))}" aria-label="Remove filter: ${esc(x)}" title="Remove this filter">${esc(x)}<span aria-hidden="true">✕</span></button>`).join("")}<button class="fca" id="fclr">Clear all</button>`:`<span class="fsl">No filters applied.</span>`)+`<button class="fcm" id="fmod">✎ ${fc.length?"Change search":"Filter results"}</button>`;
+try{if(VIEW==="all"&&!loading)sessionStorage.setItem("mvF",JSON.stringify({F,label:fc.map(x=>x[2]).join(" · "),n:a.length}));else if(VIEW==="home"||VIEW==="dev")sessionStorage.removeItem("mvF")}catch(e){}
 $("#devbar").hidden=!F.dev||home;$("#devbar").innerHTML=F.dev?`${F.dev==="~"?"Projects by MahaVruksha and other developers. Call us for current prices and a site visit.":`All <b>${esc(F.dev)}</b> projects we offer. Prices are starting prices published by the developer; GST, registration and other charges are extra. Call us for current offers and a site visit.`} · <a href="#properties">See all properties</a>`:"";$("#demo").hidden=!demo;
 const rv=home?recentList():[];$("#trust").hidden=!home;
 $("#homex").innerHTML=home?(rv.length?`<div class="bar" style="margin-top:30px"><h2>Recently viewed</h2></div><div class="rv">${rv.map(cardHtml).join("")}</div>`:"")+`<div class="allbtn"><a class="btn" href="#properties">See all ${total} properties</a></div>`:"";
@@ -884,7 +890,10 @@ else if(g("#favclr")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textCo
 else if(g("#navp")){goBuy();goSearch=true;if(location.hash==="#properties"){render();showSearch();goSearch=false}}
 // Buy/Rent: on the home page it only switches the search form; on the listing pages it shows the results straight away
 else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));t.classList.add("on");F.listing=t.dataset.l;F.dev="";F.bud="";F.city="";setup();if(isStageTab(F.listing)){if(VIEW==="all"){render();showRes()}else location.hash="#properties"}else if(VIEW==="dev")location.hash="#properties";else if(VIEW==="all")render()}
-else if(g("#go")){F.dev="";placeQ($("#q").value);F.types=ddVals("#type");F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=ddVals("#beds").map(Number);F.poss=ddVals("#poss");if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
+else if(g("#go")){F.dev="";placeQ($("#q").value);F.types=ddVals("#type");F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=ddVals("#beds").map(Number);F.poss=ddVals("#poss");goSearch=wideScr();if(location.hash!=="#properties")location.hash="#properties";else{render();if(goSearch)showSearch();else showRes();goSearch=false}}
+else if(g(".fch")){const b=g(".fch"),k=b.dataset.rk,v=b.dataset.rv;if(Array.isArray(F[k]))F[k]=F[k].filter(x=>String(x)!==v);else F[k]="";fSync();render()}
+else if(g("#fclr")){const l=F.listing,s=F.sort;goBuy();F.listing=l;F.sort=s;fSync();render()}
+else if(g("#fmod"))showSearch();
 else if(g(".plg [data-d]")){const h="#developer/"+devSlug(g(".plg [data-d]").dataset.d);if(location.hash===h)showRes();else location.hash=h}
 else if(g("#devclr")){e.preventDefault();F.dev="";render()}
 else if(g("#grpchip")){F.group=VIEW==="home"?true:!F.group;if(VIEW==="home")location.hash="#properties";else render()}
@@ -1006,12 +1015,25 @@ if(location.hash!=="#properties")location.hash="#properties";else{render();showR
 // Coming back to the home page starts with an empty quick search
 function qsReset(){["qsT","qsB","qsS"].forEach(id=>{const s=$("#"+id);if(s)s.value=""});locSet($("#qsL"),[])}
 // Fill both location pickers once, as soon as areas.js has loaded
-let qsKey="";function qsFill(){if(qsKey||!(window.MV_AREAS||[]).length)return;qsKey="1";["#qsL","#locF"].forEach(id=>{$(id+" .ddp").innerHTML=locBoxes();locSync($(id))})}
+let qsKey="";function qsFill(){if(qsKey||!(window.MV_AREAS||[]).length)return;qsKey="1";["#qsL","#locF"].forEach(id=>{$(id+" .ddp").innerHTML=locBoxes();locSync($(id))});if(F.areas.length)locSet($("#locF"),F.areas)}
 let wasAway=false,pendingJoin="";
 function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
-const showRes=()=>$("#home .wrap").scrollIntoView({behavior:"smooth"});
+const showRes=()=>$("#home .main>.bar").scrollIntoView({behavior:"smooth",block:"start"}); // lands on "13 properties for sale", not on the group-deal panels above it on phones
 // "Properties" in the top menu opens the search box (Buy / Rent tabs and filters), not the results list
 let goSearch=false;const showSearch=()=>$("#home .hero .sx").scrollIntoView({behavior:"smooth",block:"start"});
+// After Search: on a computer the search box stays in view with the results below it; on a phone (box fills the screen) go to the results
+const wideScr=()=>matchMedia("(min-width:701px)").matches;
+// The filters the visitor applied, as [key, value, label] for the "Your search" chips above the results
+function fChips(){const c=[],dl=(id,v)=>{const i=[...document.querySelectorAll(id+" input")].find(x=>x.value===String(v));return i?i.parentNode.textContent.trim():String(v)};
+if(F.q)c.push(["q","","“"+F.q+"”"]);if(F.areas.length)c.push(["areas","",locLabel(F.areas)]);F.types.forEach(v=>c.push(["types",v,dl("#type",v)]));
+if(F.bud)c.push(["bud","",((BUD[F.listing]||[]).find(b=>b[0]===F.bud)||[0,F.bud])[1]]);F.beds.forEach(v=>c.push(["beds",v,dl("#beds",v)]));
+if(F.listing!=="Rent")F.poss.forEach(v=>c.push(["poss",v,dl("#poss",v)]));F.appr.forEach(v=>c.push(["appr",v,v+" approved"]));return c}
+// Put the filters in F back into the search box (after removing a chip, or when coming back from a project page)
+function fSync(){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();$("#bud").value=F.bud;$("#q").value=F.q;$("#sort").value=F.sort||"new";
+document.querySelectorAll("#apprF input").forEach(c=>c.checked=F.appr.includes(c.value));ddLabel($("#apprF"));if(qsKey)locSet($("#locF"),F.areas)}
+// Coming back to /#properties from a project page (Back button or "Back to your search"): restore the last search in this tab
+function fRestore(){if(location.hash!=="#properties")return;let s=null;try{s=JSON.parse(sessionStorage.getItem("mvF")||"null")}catch(e){}if(!s||!s.F)return;
+F=Object.assign(F,s.F,{dev:""});["types","beds","poss","areas","appr"].forEach(k=>{if(!Array.isArray(F[k]))F[k]=[]});fSync()}
 function route(){const h=location.hash,away=h==="#admin"||h==="#privacy";$("#home").hidden=away;$("#admin").hidden=h!=="#admin";$("#privacy").hidden=h!=="#privacy";if(h==="#admin")adminView();
 if(away){scrollTo(0,0);wasAway=true;document.title=TITLE0;return}
 // "Join group deal" on a project page links to /#join/<id>: open the join form once the listings have loaded
@@ -1040,7 +1062,7 @@ $("#qsT").innerHTML='<option value="">All Types</option>'+TYPES.map(t=>`<option>
 $("#qsB").innerHTML=BUD.Buy.map(b=>`<option value="${b[0]}">${b[0]?b[1]:"Any Budget"}</option>`).join("");
 $("#qs").addEventListener("submit",e=>{e.preventDefault();qsGo()});
 ddFill("#type",TYPES.map(t=>[t,t]));ddFill("#beds",[[1,"1 BHK"],[2,"2 BHK"],[3,"3 BHK"],[4,"4+ BHK"]]);ddFill("#poss",POSS.slice(1));
-qsFill();goBuy();render();renderTrust();route();
+qsFill();goBuy();fRestore();render();renderTrust();route();
 {const H=document.querySelector(".hero2"),T=document.querySelector(".h2t .tx");const fit=()=>{if(!H||!T)return;if(innerWidth<=760)H.style.setProperty("--h2h",Math.ceil(T.offsetHeight+22+26+11+70)+"px");else H.style.removeProperty("--h2h")};fit();addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit)}
 {const s=$("#h2s"),D=[...document.querySelectorAll("#h2d button")];if(s&&D.length){let cur=0,tm=null;
 const go=i=>{cur=(i+D.length)%D.length;D.forEach((d,k)=>d.classList.toggle("on",k===cur));const x=s.clientWidth*cur;s.scrollTo({left:x,behavior:"smooth"});setTimeout(()=>{if(Math.abs(s.scrollLeft-x)>4)s.scrollTo({left:x,behavior:"auto"})},700)};

@@ -223,6 +223,9 @@ return `<nav class="crumb sans"><a href="/">Home</a> › <span>Bengaluru localit
 <div class="loc-hd"><h1>Bengaluru localities</h1><p class="sans mut">Indicative prices, Vruksha Mitra's growth view and our projects in each part of Bengaluru${ASOF()?" (rates as of "+esc(ASOF())+")":""}.</p></div>
 ${Z.map(z=>{const L=AREAS().filter(a=>a.z===z);return L.length?`<section><h2>${z} Bengaluru</h2><div class="lgrid sans">${L.map(a=>{const c=areaProjects(a,all).length;return `<a class="lcard" href="/localities/${esc(a.s)}"><b>${esc(a.n)}</b><span>Flats ${rng(a.apt)}/sq.ft</span><span>Growth: ${gLbl(a.g)} · Rent: ${yLbl(a.y)}</span><small>${c?c+" project"+(c>1?"s":"")+" listed":"Ask us for options"} →</small></a>`}).join("")}</div></section>`:""}).join("")}
 <p class="sans small mut">Not financial advice. Prices are indicative ranges; we confirm current prices before you decide.</p>`}
+// "Back to your search" on a project page, when the visitor came from a search on the Properties page in this tab (index.html saves it)
+function backSearch(){let s=null;try{s=typeof sessionStorage!=="undefined"&&JSON.parse(sessionStorage.getItem("mvF")||"null")}catch(e){}if(!s||!s.F)return "";
+return `<a class="bks sans" href="/#properties">← Back to your search${s.label?": <b>"+esc(s.label)+"</b>":""}${s.n?" ("+s.n+" result"+(s.n==1?"":"s")+")":""}</a>`}
 function areaHead(a,L){const u=a?areaUrl(a):SITE+"/localities/",t=a?a.n+" Bengaluru: Property Prices, Projects & Growth | MahaVruksha":"Bengaluru Localities: Property Prices & Growth Outlook | MahaVruksha";
 const dsc=a?`${a.n}, Bengaluru: flats ${rng(a.apt)} per sq.ft${a.plot?", plots "+rng(a.plot)+" per sq.ft":""}. Growth outlook ${gLbl(a.g).toLowerCase()}, rental demand ${yLbl(a.y).toLowerCase()}. ${L.length?L.length+" projects listed. ":""}Call MahaVruksha: ${PHONE_TXT}.`:"Compare Bengaluru localities: indicative prices per sq.ft, growth outlook, rental demand and the projects we offer in each area.";
 return `<title>${esc(t)}</title>
@@ -277,7 +280,7 @@ const ph=photos(p),cf=configs(p),am=amenities(p),appr=(p.approvals||[]).filter(B
 const rera=(d.match(/K-RERA:\s*([^\n]+?)(?:\.\s|\.$|\n|$)/)||[])[1]||"";
 const facts=[["Price",priceRange(p)],["Configuration",bhk(p)?bhk(p)+" "+(p.type||""):p.type||""],["Size",size(p)],["Possession",possLabel(p)],["Location",place(p)],["Developer",devName(p)],["Approvals",appr.join(", ")]].filter(f=>f[1]);
 const opt=cf.map(r=>r[0]).filter(Boolean);
-return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">Properties</a>${devName(p)?` › <a href="/#developer/${esc(slug(devName(p)))}">${esc(devName(p))}</a>`:""} › <span>${esc(p.title)}</span></nav>
+return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">Properties</a>${devName(p)?` › <a href="/#developer/${esc(slug(devName(p)))}">${esc(devName(p))}</a>`:""} › <span>${esc(p.title)}</span></nav>${backSearch()}
 <div class="pgrid"><div class="pmain">
 <div class="gal">${ph.length?`<img id="gmain" src="${esc(photoSrc(ph[0]))}" alt="${esc(p.title)}">`:`<div class="noimg">🏙️</div>`}${STAGE[p.stage]?`<span class="stg ${STAGE[p.stage][0]}">${esc(p.stage)}</span>`:""}</div>
 ${ph.length>1?`<div class="thumbs">${ph.map((s,i)=>`<button type="button" class="th${i?"":" on"}" data-src="${esc(photoSrc(s))}" aria-label="Photo ${i+1}"><img src="${esc(photoSrc(s))}" alt="" loading="lazy"></button>`).join("")}</div>`:""}

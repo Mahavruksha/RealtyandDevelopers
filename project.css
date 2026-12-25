@@ -23,6 +23,7 @@ header nav a.vmn{color:var(--g);font-weight:600;background:var(--soft);border:1p
 @media(max-width:900px){header nav a.vmn{order:-1}}@media(max-width:700px){.hwa{padding:8px 13px;font-size:13px;gap:6px}.hwa svg{width:15px;height:15px}}@media(max-width:340px){.hwa span{display:none}.hwa{padding:9px 11px}}
 main{max-width:1200px;margin:auto;padding:14px 4vw 40px}
 .crumb{font-size:13px;color:var(--mut);margin:6px 0 14px}.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:var(--g)}
+.bks{display:inline-block;margin:-6px 0 14px;padding:7px 14px;border:1px solid var(--g);border-radius:20px;color:var(--g);text-decoration:none;font-size:13px;background:#fff}.bks:hover{background:var(--g);color:#fff}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
 .gal{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#e8f0e4,#c9dcc4);aspect-ratio:16/9;max-height:520px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
