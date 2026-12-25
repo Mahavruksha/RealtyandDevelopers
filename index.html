@@ -426,6 +426,30 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 10px}footer p{margin:0 0
 .bnbn{margin:16px 0 0;font-size:12.5px;color:var(--mut)}
 @media(max-width:900px){.bnbtop{grid-template-columns:1fr;gap:22px}.bnbsteps{grid-template-columns:1fr 1fr;gap:18px 0}.bnbsteps li{border-left:0;padding:0 12px 0 0}}
 @media(max-width:600px){.bnb{padding:34px 18px}.bnbsteps{grid-template-columns:1fr}.bnbsteps li{display:grid;grid-template-columns:36px 1fr;column-gap:12px}.bnbsteps svg{grid-row:span 2}.bnbcta .btn{flex:1 1 100%;text-align:center}.bnbst b{font-size:22px}}
+body:not(.hv) #construction,body:not(.hv) #growth,body:not(.hv) #news{display:none}
+/* Rental income filter: 5 fields on the home search, 6 in a row on the Properties page */
+.qs{grid-template-columns:repeat(5,minmax(0,1fr)) auto}.qf{padding:8px 12px;gap:10px}.qf:nth-child(4){border-right:1px solid var(--line)}.qf:nth-child(5){border-right:0}
+@media(max-width:1100px){.qs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.qf:nth-child(n){border-right:0}.qgo{justify-content:center}}
+@media(max-width:900px){.qs{grid-template-columns:1fr 1fr}.qf{padding:8px 10px;gap:8px}.qs .qf:nth-child(5){grid-column:1/-1}}
+@media(min-width:1001px){.hgrid .row{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:801px) and (max-width:1000px){.hgrid .row{grid-template-columns:repeat(3,minmax(0,1fr))}.hgrid .row .q{grid-column:1/3}.hgrid .row #locF{grid-column:3}.hgrid .row #go{grid-column:1/-1;grid-row:auto}}
+.er{color:var(--g2);font:600 12.5px var(--tx);margin-top:4px}
+/* Growth by zone and market update (home page) */
+.zg,.nws{max-width:1320px;margin:auto;padding:22px 4vw 10px}.zgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.zc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.zc h3{margin:0;font:400 20px var(--hd);color:var(--navy)}.zr{position:relative;width:112px;height:112px}.zr svg{width:100%;height:100%;transform:rotate(-90deg)}
+.zr div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 26px var(--tx);color:var(--ink);line-height:1.1}.zr small{font:12px var(--tx);color:var(--mut)}
+.zc p{margin:0;font-size:13.5px;line-height:1.4;color:var(--mut)}.zc p b{color:var(--ink)}
+.zb{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center;font-size:12.5px;color:var(--mut);text-align:left}.zb i{height:7px;border-radius:4px;background:var(--line);overflow:hidden}.zb i u{display:block;height:100%;border-radius:4px}
+.zc a{margin-top:auto;font:600 14px var(--tx);color:var(--g);text-decoration:none;padding:6px 4px}.zc a:hover{text-decoration:underline}
+.znote{text-align:center;font-size:13px;color:var(--mut);margin:14px auto 0;max-width:820px;line-height:1.5}
+.nwg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.nw{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:7px}.nw:nth-child(n+4){grid-column:span 3}
+.nw h3{margin:0;font:400 18px/1.25 var(--hd);color:var(--navy)}.nw p{margin:0;font-size:14.5px;line-height:1.5}.nw .mn{color:var(--g2);background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13.5px}.nw a{margin-top:auto;font-size:13px;color:var(--mut)}
+.nwb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+@media(max-width:1000px){.zgr{grid-template-columns:repeat(3,minmax(0,1fr))}.nw,.nw:nth-child(n+4){grid-column:span 3}.nw:nth-child(5){grid-column:1/-1}}
+@media(max-width:640px){.zgr{grid-template-columns:1fr 1fr;gap:10px}.zc{padding:14px 10px}.zc:nth-child(5){grid-column:1/-1}.zr{width:92px;height:92px}.zr div{font-size:22px}.nwg{grid-template-columns:minmax(0,1fr)}.nw:nth-child(n){grid-column:auto}}
+.vm-z{display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center;margin-top:8px;font:600 13px var(--tx)}.vm-z i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.vm-z i u{display:block;height:100%;border-radius:5px}
+.vm-gs{width:100%;height:64px;border:0;margin-top:8px;color-scheme:light}
 body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,.hero .sx,.main>.bar{scroll-margin-top:84px}@media(max-width:1240px){#about,#sell,#why,#trust,#construction,.hero .sx,.main>.bar{scroll-margin-top:114px}}</style>
 </head>
 <body class="hp">
@@ -446,6 +470,7 @@ body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><small>Property Type</small><select id="qsT"><option value="">All Types</option></select></span></label>
 <div class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><details class="dd loc" id="qsL" data-t="All Areas"><summary aria-label="Location">All Areas</summary><div class="ddp"></div></details></span></div>
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h11M7 9.5h11M9 5c5 0 7 1.4 7 4.5S14 14 9 14h-2l8 7"/></svg><span><small>Budget</small><select id="qsB"><option value="">Any Budget</option></select></span></label>
+<label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/></svg><span><small>Rental Income</small><select id="qsR" title="Our estimate of the monthly rent the property could earn"></select></span></label>
 <label class="qf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><small>Property Status</small><select id="qsS"><option value="">All Status</option><option>Ready to move</option><option>Ongoing</option><option>New launch</option><option>Pre-launch</option><option>Upcoming</option><option value="Rent">For rent</option></select></span></label>
 <button class="btn qgo" id="qsgo" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search</span></button></form>
 <div class="hero"><h1>Find a place that grows with you</h1><p>Apartments, villas, independent houses, plots and farmland — handpicked by MahaVruksha Realty and Developers.</p>
@@ -453,7 +478,7 @@ body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,
 <div class="row"><div class="q"><input id="q" placeholder="City, locality, project or developer" aria-label="Search city, locality, project or developer" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug"><div class="sug" id="sug" role="listbox" hidden></div></div>
 <details class="dd loc" id="locF" data-t="All Areas"><summary aria-label="Location">All Areas</summary><div class="ddp"></div></details>
 <details class="dd multi" id="type" data-t="Type"><summary>Type</summary><div class="ddp"></div></details><select id="bud"></select><details class="dd multi" id="beds" data-t="Bedrooms"><summary>Bedrooms</summary><div class="ddp"></div></details><details class="dd multi" id="poss" data-t="Possession"><summary>Possession</summary><div class="ddp"></div></details>
-<details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details>
+<details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details><select id="rentF" aria-label="Expected rental income a month" title="Our estimate of the monthly rent the property could earn"></select>
 <button class="btn" id="go">Search</button></div></div>
 <div class="vmline" id="vmhero"><span class="vml-av" aria-hidden="true">🌳</span><p><b>Not sure where to buy?</b> <span>Get free guidance on growth areas, approvals and costs.</span></p><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
 <section class="why2" id="why" aria-labelledby="whyh"><div class="ttl"><h2 id="whyh">Why Choose MahaVruksha?</h2></div><p class="wsub">Not just another listings website: one K-RERA registered Bengaluru team that checks every project, explains every cost and stays with you from the first call to registration.</p><div class="wy">
@@ -467,8 +492,10 @@ body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,
 <div class="fsum" id="fsum" hidden></div><div class="chips" id="chips"></div><div class="note" id="devbar" hidden></div><div class="note" id="demo" hidden>Showing sample listings. Real properties added by the admin will replace these.</div>
 <div class="grid" id="grid"></div><div id="homex"></div></div>
 <aside class="side" id="side" hidden><div class="gp"><div class="gh">🤝 Group Deals</div><div class="gs">Join other buyers of the same project. When enough join, we try to negotiate a bulk deal with the builder for the whole group. A discount is not guaranteed and applies only if the builder confirms it in writing.</div><div class="vt" id="gvt"><div class="vtr" id="gtrk"></div></div></div></aside></div></div>
+<section class="zg" id="growth" aria-labelledby="zgh" hidden><div class="ttl"><h2 id="zgh">Which side of Bengaluru is growing?</h2></div><p class="wsub">Our growth outlook for each side of the city, from jobs, metro lines, roads and room to grow. A higher score means stronger growth drivers.</p><div class="zgr" id="zgr"></div><p class="znote" id="zgn"></p></section>
 <div class="wrap pw"><div class="ttl"><h2>Featured Project</h2></div><p class="wsub">Handpicked projects, with launch benefits wherever the builder has confirmed them.</p><div class="promo" id="promo" aria-roledescription="carousel" aria-label="Offers and featured projects"><div class="psk"><div></div><div><i></i><i></i><i></i></div></div></div></div>
 <div class="wrap" id="trust"><div id="tsm"></div></div>
+<section class="nws" id="news" aria-labelledby="nwh"><div class="ttl"><h2 id="nwh">Bengaluru property update</h2></div><p class="wsub" id="nwsub"></p><div class="nwg" id="nwg"></div><div class="nwb"><button class="btn" data-vmt="news">🔎 Get the latest news now</button><a class="btn o" target="_blank" rel="noopener" href="https://news.google.com/search?q=Bengaluru%20real%20estate&amp;hl=en-IN&amp;gl=IN&amp;ceid=IN:en">More on Google News</a></div></section>
 <section class="partners" aria-labelledby="pth"><div class="ttl"><h2 id="pth">Our Partner Developers</h2></div><div class="plg" id="trk"></div></section>
 <section class="bnb" id="construction" aria-labelledby="bnbh"><div class="bnbin">
 <div class="bnbtop"><div class="bnbl"><span class="kick">New · Home construction</span><h2 id="bnbh">Build your own home on your plot</h2>
@@ -540,6 +567,7 @@ body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,
 
 <script src="firebase-config.js"></script>
 <script src="areas.js"></script>
+<script src="news.js"></script>
 <script src="project.js"></script>
 <script>
 // Firebase config lives in firebase-config.js (so updating this file never erases it)
@@ -583,7 +611,7 @@ function priceLabels(){const l=$("#l");if(!l)return;const r=l.value==="Rent";$("
 const fmt=p=>p>=1e7?"₹"+ +(p/1e7).toFixed(2)+" Cr":p>=1e5?"₹"+ +(p/1e5).toFixed(2)+" Lakh":"₹"+Number(p).toLocaleString("en-IN");
 // loading: the listings have not arrived yet. The page shows placeholders (and the last banner this visitor saw) instead of the sample listings.
 let loading=!!configured;setTimeout(()=>{if(loading){loading=false;render()}},8000);
-let props=[],allProps=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",types:[],bud:"",beds:[],poss:[],q:"",areas:[],sort:"new",city:"",dev:"",appr:[],group:false};
+let props=[],allProps=[],demo=true,db=null,auth=null,FB=null,user=null,F={listing:"Buy",types:[],bud:"",beds:[],poss:[],q:"",areas:[],sort:"new",city:"",dev:"",appr:[],group:false,rent:""};
 // Possession (Admin field, saved as "2028-12"). Ready-to-move projects count as ready whatever the date says.
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],YEAR0=new Date().getFullYear();
 const isPoss=s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s||"");
@@ -593,6 +621,16 @@ const possOk=p=>p.stage==="Ready to move"||F.poss.some(v=>v!=="ready"&&isPoss(p.
 // Bedrooms: the project offers one of the ticked sizes (a "2-3 BHK" matches 2 and 3); 4 means 4 or more
 const bedsOk=p=>{const lo=Math.floor(p.beds||0),hi=Math.floor(p.bedsMax||p.beds||0);return F.beds.some(n=>n>=4?hi>=4:n>=lo&&n<=hi)};
 const APPROVALS=["RERA","BDA","BMRDA","BBMP","BIAAPA","TUDA","DTCP"]; // add or remove approvals here
+// Expected rent: an ESTIMATE from the price and the usual yearly rent as a % of price (flats 3-4%, a little more or less
+// by the area's rental demand score in areas.js; villas and houses 2.5-3.5%; commercial 6-8%). Land earns no rent.
+const RENTY={Apartment:[3,4],Villa:[2.5,3.5],"Independent House / Building":[2.5,3.5],Commercial:[6,8]};
+const RENTF=[["","Rental income"],["15000","₹15k+ a month"],["25000","₹25k+ a month"],["50000","₹50k+ a month"],["100000","₹1 Lakh+ a month"],["200000","₹2 Lakh+ a month"]];
+const areaFor=p=>window.MVP&&MVP.areaOf?MVP.areaOf(p):null;
+function rentYld(type,y){const r=RENTY[type];if(!r)return null;const d=type==="Apartment"&&y?(y>=8?.5:y<=4?-.5:0):0;return[r[0]+d,r[1]+d]}
+function rentEst(p){if(!p||p.listing==="Rent"||!(p.price>0))return null;const y=rentYld(p.type,(areaFor(p)||{}).y);if(!y)return null;const hi=pmax(p);
+return{lo:p.price*y[0]/1200,hi:hi*y[1]/1200,mid:hi*(y[0]+y[1])/2400,min:p.price*(y[0]+y[1])/2400}}
+const fmtR=x=>x>=99500?"₹"+ +(x/1e5).toFixed(x>=1e6?0:1)+" Lakh":"₹"+Math.max(1,Math.round(x/1e3))+"k";
+const rentTxt=p=>{const r=rentEst(p);return r?fmtR(r.lo)+"–"+fmtR(r.hi)+" a month"+(p.stage&&p.stage!=="Ready to move"?" once ready":""):""};
 const CR=1e7,BUY=[["","Budget"],["0-2500000","Under ₹25 Lakh"],["2500000-5000000","₹25–50 Lakh"],["5000000-10000000","₹50 Lakh–1 Cr"],["10000000-20000000","₹1–2 Cr"]];
 for(let i=2;i<10;i++)BUY.push([i*CR+"-"+(i+1)*CR,"₹"+i+"–"+(i+1)+" Cr"]);BUY.push([10*CR+"-1e12","Above ₹10 Cr"]);
 // Rent budget per month: 0-10k, 10k-15k, 15k-20k, 20k-30k, then 10k steps up to 90k-1L, then above 1L
@@ -619,20 +657,20 @@ function homeCard(p){const s=imgSrc(p);return `<div class="card hc" data-id="${e
 function cardHtml(p){const on=favIds().includes(p.id),pt=possTxt(p);
 return `<div class="card" data-id="${esc(p.id)}"><div class="img" style="${imgSrc(p)?`background-image:url('${imgSrc(p)}')`:""}">${imgSrc(p)?"":ICON[p.type]||"🏠"}${stgTag(p)}${(p.approvals||[]).length?`<span class="tag">${esc(p.approvals[0])} Approved${p.approvals.length>1?" +"+(p.approvals.length-1):""}</span>`:""}<button class="fv${on?" on":""}" data-fv="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?"Remove from":"Save to"} shortlist: ${esc(p.title)}" title="${on?"Remove from shortlist":"Save to shortlist"}">${on?"❤️":"♡"}</button></div>
 <div class="cb"><div class="price">${fmtP(p)}${p.listing==="Rent"?" /mo":""}</div><h3 style="font-size:16px;margin:2px 0">${esc(p.title)}</h3>
-<div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · by "+esc(p.dev):""}</div><div class="meta">${p.beds?fmtB(p)+" BHK · ":""}${esc(p.type)}${p.area?" · "+fmtA(p)+" sq.ft":""}</div>${pt&&p.listing!=="Rent"?`<div class="pos">🔑 ${esc(pt)}</div>`:""}${p.group?`<div class="gline">🤝 Group deal · ${gcount(p.id)}/${gmin(p)} joined</div>`:""}</div></div>`}
+<div class="meta">${esc(p.loc)}, ${esc(p.city)}${p.dev?" · by "+esc(p.dev):""}</div><div class="meta">${p.beds?fmtB(p)+" BHK · ":""}${esc(p.type)}${p.area?" · "+fmtA(p)+" sq.ft":""}</div>${pt&&p.listing!=="Rent"?`<div class="pos">🔑 ${esc(pt)}</div>`:""}${rentTxt(p)?`<div class="er" title="Our estimate from the price and usual rents. Not guaranteed.">💵 Est. rent ${rentTxt(p)}</div>`:""}${p.group?`<div class="gline">🤝 Group deal · ${gcount(p.id)}/${gmin(p)} joined</div>`:""}</div></div>`}
 function compareHtml(a){if(a.length<2)return `<div class="meta" style="margin-top:20px">Save one more project to compare them side by side.</div>`;
 if(!cmpSel||cmpSel.some(id=>!a.find(p=>p.id===id)))cmpSel=a.slice(0,3).map(p=>p.id);const C=a.filter(p=>cmpSel.includes(p.id));
 const row=(h,f)=>`<tr><th>${h}</th>${C.map(p=>`<td>${f(p)||"–"}</td>`).join("")}</tr>`;
 return `<div class="cmp"><div class="bar"><h2>Compare side by side</h2></div><div class="meta">Tick up to 3 projects:</div><div class="cmpk">${a.map(p=>`<label class="ck"><input type="checkbox" data-cmp="${esc(p.id)}"${cmpSel.includes(p.id)?" checked":""}${!cmpSel.includes(p.id)&&cmpSel.length>=3?" disabled":""}> ${esc(p.title)}</label>`).join("")}</div>
 ${C.length?`<div class="tw"><table class="cmpt">${row("",p=>`<div class="ci" style="${imgSrc(p)?`background-image:url('${imgSrc(p)}')`:""}"></div><b>${esc(p.title)}</b>`)}
 ${row("Price",p=>esc(fmtP(p))+(p.listing==="Rent"?" /mo":""))}${row("Deal",p=>dealOf(p)?"🎉 "+esc(dealOf(p))+(dealTill(p)?" ("+esc(dealTill(p))+")":""):"")}
-${row("Home type",p=>esc([p.beds?fmtB(p)+" BHK":"",p.type].filter(Boolean).join(" ")))}${row("Size",p=>p.area?fmtA(p)+" sq.ft":"")}
+${row("Estimated rent",p=>esc(rentTxt(p)))}${row("Home type",p=>esc([p.beds?fmtB(p)+" BHK":"",p.type].filter(Boolean).join(" ")))}${row("Size",p=>p.area?fmtA(p)+" sq.ft":"")}
 ${row("Location",p=>esc([p.loc,p.city].filter(Boolean).join(", ")))}${row("Developer",p=>esc(p.dev||""))}${row("Stage",p=>esc(p.stage||""))}
 ${row("Possession",p=>esc(possTxt(p).replace(/^Possession /,"")))}${row("Approvals",p=>esc((p.approvals||[]).join(", ")))}${row("Group deal",p=>p.group?"🤝 Open":"")}
 ${row("",p=>`<a href="#" data-open="${esc(p.id)}">View project →</a>`)}</table></div>`:""}</div>`}
 function setup(){ddSet("#type",F.types);ddSet("#beds",F.beds);
 $("#bud").disabled=F.listing==="All";$("#bud").innerHTML=(BUD[F.listing]||[["","Budget: pick Buy or Rent"]]).map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("");
-ddSet("#poss",F.poss);const off=F.listing==="Rent";$("#poss").classList.toggle("off",off);$("#poss summary").tabIndex=off?-1:0;if(off)$("#poss").open=false}
+ddSet("#poss",F.poss);const off=F.listing==="Rent";$("#poss").classList.toggle("off",off);$("#poss summary").tabIndex=off?-1:0;if(off)$("#poss").open=false;$("#rentF").disabled=off;$("#rentF").value=off?"":F.rent||""}
 // Old and new place names mean the same place: "Bangalore" finds Bengaluru listings and the other way round.
 const PLACE=[[/\b(bangalore|bengalore|bengalooru|banglore|blr)\b/g,"bengaluru"],[/\bmysore\b/g,"mysuru"],[/\bmangalore\b/g,"mangaluru"],[/\bhubli\b/g,"hubballi"],
 [/\bbelgaum\b/g,"belagavi"],[/\bgulbarga\b/g,"kalaburagi"],[/\btumkur\b/g,"tumakuru"],[/\bshimoga\b/g,"shivamogga"],[/\bwhitefiled\b/g,"whitefield"]];
@@ -692,6 +730,21 @@ el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[
 function locTiles(){const A=window.MV_AREAS||[];if(!A.length||!window.MVP||!MVP.areaOf)return "";const all=demo?SAMPLE:props,c=new Map();all.forEach(p=>{const a=MVP.areaOf(p);if(a)c.set(a,(c.get(a)||0)+1)});
 const L=[...A].sort((x,y)=>(c.get(y)||0)-(c.get(x)||0)||y.g-x.g).slice(0,10);
 return `<div class="bar" style="margin-top:30px"><h2>Explore Bengaluru localities</h2><a class="btn o" href="/localities/">All localities</a></div><div class="locs">${L.map(a=>`<a href="/localities/${esc(a.s)}"><b>${esc(a.n)}</b><small>${c.get(a)?c.get(a)+" project"+(c.get(a)>1?"s":""):"Prices &amp; growth"} · Growth ${a.g>=8?"high":a.g>=6?"good":"steady"}</small></a>`).join("")}</div>`}
+// Growth by side of the city: the average of the 1-10 scores in areas.js, shown out of 100
+const ZCOL={North:"#1f6b45",East:"#2a6cab",South:"#b06a1c",West:"#7a559f",Central:"#5b6b62"};
+function zoneStats(){const A=window.MV_AREAS||[],avg=(L,k)=>Math.round(L.reduce((n,a)=>n+a[k],0)/L.length*10),all=(demo?[]:props).filter(p=>p.listing==="Buy"&&p.stage!=="Upcoming");
+return ZONES.map(z=>{const L=A.filter(a=>a.z===z);if(!L.length)return null;const top=[...L].sort((x,y)=>y.g-x.g||y.i-x.i)[0];
+return{z,g:avg(L,"g"),y:avg(L,"y"),i:avg(L,"i"),top,L,n:all.filter(p=>(areaFor(p)||{}).z===z).length}}).filter(Boolean).sort((a,b)=>b.g-a.g)}
+const gWord=g=>g>=80?"High":g>=60?"Good":"Steady";
+let zKey="";function renderZones(){const S=zoneStats();$("#growth").hidden=!S.length;const k=JSON.stringify(S.map(s=>[s.z,s.g,s.n]));if(!S.length||k===zKey)return;zKey=k;const C=2*Math.PI*42;
+const bar=(l,v,c)=>`<span>${l}</span><i><u style="width:${v}%;background:${c}"></u></i><span>${v}</span>`;
+$("#zgr").innerHTML=S.map(s=>`<div class="zc"><h3>${s.z}</h3><div class="zr" role="img" aria-label="${s.z} Bengaluru growth score ${s.g} out of 100"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="${ZCOL[s.z]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*s.g/100).toFixed(1)} ${C.toFixed(1)}"/></svg><div>${s.g}<small>${gWord(s.g)}</small></div></div><div class="zb">${bar("Rent demand",s.y,ZCOL[s.z])}${bar("Ready now",s.i,ZCOL[s.z])}</div><p>Top area: <b>${esc(s.top.n.replace(/\s*\(.*/,""))}</b></p>${s.n?`<a href="#properties" data-zn="${s.z}">See ${s.n} project${s.n>1?"s":""} →</a>`:`<a href="/localities/">Area guide →</a>`}</div>`).join("");
+$("#zgn").textContent="Scores are out of 100 and are MahaVruksha's own view"+(window.MV_AREAS_ASOF?" ("+MV_AREAS_ASOF+")":"")+". They compare areas with each other; they are not a price forecast or a promised return. \"Ready now\" = metro, roads, schools and hospitals already in place."}
+const newsFresh=()=>{const d=Date.parse(window.MV_NEWS_ASOF||"");return Array.isArray(window.MV_NEWS)&&MV_NEWS.length&&Date.now()-d<120*864e5?MV_NEWS.slice(0,5):[]};
+const newsDay=()=>new Date(MV_NEWS_ASOF).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const safeUrl=u=>/^https:\/\//i.test(u||"")?esc(u):"#";
+function renderNews(){if($("#nwg").dataset.on)return;$("#nwg").dataset.on=1;const L=newsFresh();$("#nwsub").textContent=L.length?"Five things worth knowing before you buy, and what they mean for you. Checked on "+newsDay()+".":"Tap below and Vruksha Mitra searches Google for the latest news on homes, prices, metro and rules.";
+$("#nwg").innerHTML=L.map(n=>`<article class="nw"><h3>${n.i} ${esc(n.t)}</h3><p>${esc(n.x)}</p><p class="mn"><b>For you:</b> ${esc(n.m)}</p><a href="${safeUrl(n.u)}" target="_blank" rel="noopener">Source: ${esc(n.s)}, ${esc(n.d)}</a></article>`).join("")}
 function devTiles(){const all=demo?SAMPLE:props,G=new Map();all.forEach(p=>{const d=p.dev||"~";if(!G.has(d))G.set(d,[]);G.get(d).push(p)});
 return [...G.entries()].sort((a,b)=>(a[0]==="~")-(b[0]==="~")||b[1].length-a[1].length).map(([d,L])=>{const nw=L.slice().sort((x,y)=>(y.t||0)-(x.t||0)),pic=nw.find(p=>imgSrc(p)),B=L.filter(p=>p.listing!=="Rent"),min=B.length?fmt(Math.min(...B.map(p=>p.price))):fmt(Math.min(...L.map(p=>p.price)))+" /mo",locs=[...new Set(L.map(p=>p.loc).filter(Boolean))];
 return `<a class="dt" href="#developer/${devSlug(d)}"><div class="img" style="${pic?`background-image:url('${imgSrc(pic)}')`:""}">${pic?"":"🏙️"}</div><div class="cb"><h3>${esc(devLabel(d))}${d==="~"?" projects":""}</h3><div class="meta">${L.length} propert${L.length==1?"y":"ies"} · from ${min}</div><div class="meta">${esc(locs.slice(0,3).join(", "))}${locs.length>3?" and more":""}</div><div class="go">View projects →</div></div></a>`}).join("")}
@@ -699,6 +752,7 @@ function list(){let a=(demo?SAMPLE:props).filter(inTab);
 const q=normPlace(F.q).split(/[\s,]+/).filter(Boolean);if(q.length)a=a.filter(p=>{const h=normPlace([p.title,p.city,p.loc,p.dev].join(" "));return q.every(w=>h.includes(w))});
 if(F.areas.length&&window.MVP&&MVP.areaOf)a=a.filter(p=>F.areas.includes((MVP.areaOf(p)||{}).n));if(F.types.length)a=a.filter(p=>F.types.includes(p.type));if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
 if(F.beds.length)a=a.filter(bedsOk);if(F.poss.length&&F.listing!=="Rent")a=a.filter(possOk);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>pmax(p)>=l&&p.price<=h)}
+if(F.rent&&F.listing!=="Rent")a=a.filter(p=>{const r=rentEst(p);return r&&r.mid>=+F.rent});
 a.sort((x,y)=>F.sort==="lo"?x.price-y.price:F.sort==="hi"?y.price-x.price:(y.t||0)-(x.t||0));return a}
 function render0(){const base=(demo?SAMPLE:props).filter(inTab),cities=[...new Set((demo?SAMPLE:props).map(p=>cityName(p.city)).filter(Boolean))].sort(); // chips list every city we have projects in, whichever tab is open
 $("#chips").innerHTML=(cities.length<2?[]:[""].concat(cities)).map(c=>`<span class="chip ${F.city===c?"on":""}" data-c="${esc(c)}">${c||"All cities"}</span>`).join("")+(gprops().length?`<span class="chip ${F.group?"on":""}" id="grpchip">🤝 Group deals</span>`:"");
@@ -713,7 +767,8 @@ $("#fstick").innerHTML=VIEW!=="all"?"":`<div class="in"><div class="ft"><b>${a.l
 try{if(VIEW==="all"&&!loading)sessionStorage.setItem("mvF",JSON.stringify({F,label:fc.map(x=>x[2]).join(" · "),n:a.length}));else if(VIEW==="home"||VIEW==="dev")sessionStorage.removeItem("mvF")}catch(e){}
 $("#devbar").hidden=!F.dev||home;$("#devbar").innerHTML=F.dev?`${F.dev==="~"?"Projects by MahaVruksha and other developers. Call us for current prices and a site visit.":`All <b>${esc(F.dev)}</b> projects we offer. Prices are starting prices published by the developer; GST, registration and other charges are extra. Call us for current offers and a site visit.`} · <a href="#properties">See all properties</a>`:"";$("#demo").hidden=!demo;
 const rv=home?recentList():[];$("#trust").hidden=!home;
-$("#homex").innerHTML=home?(rv.length?`<div class="bar" style="margin-top:30px"><h2>Recently viewed</h2></div><div class="rv">${rv.map(cardHtml).join("")}</div>`:"")+`<div class="allbtn"><a class="btn" href="#properties">See all ${total} properties</a></div>`:"";
+$("#homex").innerHTML=home?(rv.length?`<div class="bar" style="margin-top:30px"><h2>Recently viewed</h2></div><div class="rv">${rv.map(cardHtml).join("")}</div>`:"")+`<div class="allbtn"><a class="btn" href="#properties">See all ${total} properties</a></div>`:VIEW==="all"&&a.some(rentEst)?`<p class="znote">💵 Estimated rent is our own indicative figure, from the price and usual rents for that type of property and area (flats about 3–4% of the price a year, commercial about 6–8%). Actual rent depends on the unit, furnishing and demand, and is not guaranteed.</p>`:"";
+if(home){renderZones();renderNews()}
 $("#grid").innerHTML=a.length?a.map(home?homeCard:cardHtml).join(""):`<div class="empty" style="grid-column:1/-1">${!F.dev&&isStageTab(F.listing)&&!base.length?`No ${F.listing.toLowerCase()} projects are listed right now. New launches come to us first: call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you before they open.`:F.types.length&&!(demo?SAMPLE:props).some(p=>F.types.includes(p.type))?`No ${esc(F.types.join(" or ").toLowerCase())} listings right now. Call or WhatsApp <a href="tel:+919980802017">+91-99808 02017</a> and we'll tell you as soon as one comes up.`:"No properties match your filters. Try widening your search."}</div>`}
 let members=[],ints=[],leads=[],advisorKB=null; // advisorKB = Vruksha Mitra answers saved by the admin (Firestore settings/advisor)
 function kbAdminHtml(){return `<h3 style="margin:30px 0 6px">🌳 Vruksha Mitra answers (Costs &amp; rules)</h3><div class="meta" style="margin-bottom:8px">These answers show in the chat when customers tap "Costs &amp; rules" or ask about these topics. Update them when rules or rates change; customers see the new text straight away. Use **double stars** for bold. Clear a box to go back to the built-in text. Last updated: <b>${kbDate()}</b></div>
@@ -912,10 +967,11 @@ else if(g("#favclr")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textCo
 else if(g("#navp")){goBuy();goSearch=true;if(location.hash==="#properties"){render();showSearch();goSearch=false}}
 // Buy/Rent: on the home page it only switches the search form; on the listing pages it shows the results straight away
 else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));t.classList.add("on");F.listing=t.dataset.l;F.dev="";F.bud="";F.city="";setup();if(isStageTab(F.listing)){if(VIEW==="all"){render();showRes()}else location.hash="#properties"}else if(VIEW==="dev")location.hash="#properties";else if(VIEW==="all")render()}
-else if(g("#go")){F.dev="";placeQ($("#q").value);F.types=ddVals("#type");F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=ddVals("#beds").map(Number);F.poss=ddVals("#poss");goSearch=wideScr();if(location.hash!=="#properties")location.hash="#properties";else{render();if(goSearch)showSearch();else showRes();goSearch=false}}
+else if(g("#go")){F.dev="";placeQ($("#q").value);F.types=ddVals("#type");F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.rent=$("#rentF").value;F.beds=ddVals("#beds").map(Number);F.poss=ddVals("#poss");goSearch=wideScr();if(location.hash!=="#properties")location.hash="#properties";else{render();if(goSearch)showSearch();else showRes();goSearch=false}}
 else if(g(".fch")){const b=g(".fch"),k=b.dataset.rk,v=b.dataset.rv;if(Array.isArray(F[k]))F[k]=F[k].filter(x=>String(x)!==v);else F[k]="";fSync();render()}
 else if(g("#fclr")){const l=F.listing,s=F.sort;goBuy();F.listing=l;F.sort=s;fSync();render()}
 else if(g("#fmod")||g(".fsmod"))showSearch();
+else if(g("[data-zn]")){e.preventDefault();goBuy();F.areas=zoneAreas(g("[data-zn]").dataset.zn);fSync();location.hash="#properties"}
 else if(g(".fup"))showRes();
 else if(g(".plg [data-d]")){const h="#developer/"+devSlug(g(".plg [data-d]").dataset.d);if(location.hash===h)showRes();else location.hash=h}
 else if(g("#devclr")){e.preventDefault();F.dev="";render()}
@@ -1024,7 +1080,7 @@ else if(e.key==="Escape")sugHide();
 else if(e.key==="Enter"){e.preventDefault();if(open&&sugI>=0)sugPick(sugI);else{sugHide();$("#go").click()}}});
 // Buy is always the default: on first load, when coming back from another page, and on the Properties link
 function goBuy(){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l==="Buy"));
-F={listing:"Buy",types:[],bud:"",beds:[],poss:[],q:"",areas:[],sort:"new",city:"",dev:"",appr:[],group:false};setup();
+F={listing:"Buy",types:[],bud:"",beds:[],poss:[],q:"",areas:[],sort:"new",city:"",dev:"",appr:[],group:false,rent:""};setup();
 $("#q").value="";$("#sort").value="new";
 document.querySelectorAll("#apprF input").forEach(c=>c.checked=false);ddLabel($("#apprF"));locSet($("#locF"),[])}
 // A typed area or side ("Whitefield", "East Bengaluru") ticks it in the location picker; anything else is a text search
@@ -1033,10 +1089,10 @@ if(a||z){locSet($("#locF"),a?[a.n]:zoneAreas(z));$("#q").value="";F.q=""}else F.
 F.areas=locNames($("#locF"))}
 // Home page quick search (4 fields) opens the Properties page with the full filters
 function qsGo(){const st=$("#qsS").value,sel=locNames($("#qsL"));goBuy();F.listing=st||"Buy";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();
-const ty=$("#qsT").value;F.types=ty?[ty]:[];ddSet("#type",F.types);F.bud=F.listing==="Rent"?"":$("#qsB").value;$("#bud").value=F.bud;F.areas=sel;locSet($("#locF"),sel);
+const ty=$("#qsT").value;F.types=ty?[ty]:[];ddSet("#type",F.types);F.bud=F.listing==="Rent"?"":$("#qsB").value;$("#bud").value=F.bud;F.rent=F.listing==="Rent"?"":$("#qsR").value;$("#rentF").value=F.rent;F.areas=sel;locSet($("#locF"),sel);
 if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
 // Coming back to the home page starts with an empty quick search
-function qsReset(){["qsT","qsB","qsS"].forEach(id=>{const s=$("#"+id);if(s)s.value=""});locSet($("#qsL"),[])}
+function qsReset(){["qsT","qsB","qsR","qsS"].forEach(id=>{const s=$("#"+id);if(s)s.value=""});locSet($("#qsL"),[])}
 // Fill both location pickers once, as soon as areas.js has loaded
 let qsKey="";function qsFill(){if(qsKey||!(window.MV_AREAS||[]).length)return;qsKey="1";["#qsL","#locF"].forEach(id=>{$(id+" .ddp").innerHTML=locBoxes();locSync($(id))});if(F.areas.length)locSet($("#locF"),F.areas)}
 let wasAway=false,pendingJoin="";
@@ -1056,7 +1112,7 @@ addEventListener("scroll",fStick,{passive:true});addEventListener("resize",fStic
 // The filters the visitor applied, as [key, value, label] for the "Your search" chips above the results
 function fChips(){const c=[],dl=(id,v)=>{const i=[...document.querySelectorAll(id+" input")].find(x=>x.value===String(v));return i?i.parentNode.textContent.trim():String(v)};
 if(F.q)c.push(["q","","“"+F.q+"”"]);if(F.areas.length)c.push(["areas","",locLabel(F.areas)]);F.types.forEach(v=>c.push(["types",v,dl("#type",v)]));
-if(F.bud)c.push(["bud","",((BUD[F.listing]||[]).find(b=>b[0]===F.bud)||[0,F.bud])[1]]);F.beds.forEach(v=>c.push(["beds",v,dl("#beds",v)]));
+if(F.bud)c.push(["bud","",((BUD[F.listing]||[]).find(b=>b[0]===F.bud)||[0,F.bud])[1]]);if(F.rent&&F.listing!=="Rent")c.push(["rent","","Rent "+(RENTF.find(b=>b[0]===F.rent)||[0,F.rent])[1]]);F.beds.forEach(v=>c.push(["beds",v,dl("#beds",v)]));
 if(F.listing!=="Rent")F.poss.forEach(v=>c.push(["poss",v,dl("#poss",v)]));F.appr.forEach(v=>c.push(["appr",v,v+" approved"]));return c}
 // Put the filters in F back into the search box (after removing a chip, or when coming back from a project page)
 function fSync(){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();$("#bud").value=F.bud;$("#q").value=F.q;$("#sort").value=F.sort||"new";
@@ -1073,7 +1129,7 @@ if(wasAway)goBuy();wasAway=false;
 if(h==="#groupdeals"){F.group=true;history.replaceState(null,"",location.pathname+location.search+"#properties");return route()}
 const dm=h.match(/^#developer\/([a-z0-9-]{1,40})$/),d=dm?devName(dm[1]):"",prev=VIEW,prevDev=F.dev;
 VIEW=d?"dev":h==="#properties"?"all":h==="#shortlist"?"fav":h==="#about"?"about":h==="#sell"?"sell":"home";
-if(VIEW==="dev"){F.dev=d;if(d!==prevDev)F.city=""}else F.dev="";if(VIEW==="home"&&prev!=="home")qsReset();
+if(VIEW==="dev"){if(d!==prevDev)goBuy();F.dev=d}else F.dev="";if(VIEW==="home"&&prev!=="home")qsReset();
 document.title=VIEW==="dev"?devLabel(d)+" projects in Bengaluru | MahaVruksha Realty and Developers":VIEW==="all"?"All properties | MahaVruksha Realty and Developers":VIEW==="fav"?"My shortlist | MahaVruksha Realty and Developers":VIEW==="about"?"About us | MahaVruksha Realty and Developers":VIEW==="sell"?"List your property | MahaVruksha Realty and Developers":TITLE0;
 render();navOn(h);if(VIEW==="about"||VIEW==="sell")scrollTo(0,0);else if(VIEW!=="home"&&(prev!==VIEW||d!==prevDev)){if(goSearch&&VIEW==="all")showSearch();else showRes();goSearch=false}else if(VIEW==="home"&&prev!=="home"&&h!=="#contact"&&h!=="#construction")scrollTo({top:0,behavior:"smooth"});if(h==="#construction")setTimeout(()=>$("#construction").scrollIntoView({behavior:"smooth"}),80)}
 document.addEventListener("change",e=>{if(e.target.id==="sp")$("#spl").firstChild.textContent=e.target.value==="Sell"?"Expected price":"Expected rent per month"});
@@ -1092,6 +1148,7 @@ $("#trk").innerHTML=DEV.map(n=>`<button type="button" data-d="${n}" aria-label="
 $("#apprF .ddp").innerHTML=apprBoxes();
 $("#qsT").innerHTML='<option value="">All Types</option>'+TYPES.map(t=>`<option>${t}</option>`).join("");
 $("#qsB").innerHTML=BUD.Buy.map(b=>`<option value="${b[0]}">${b[0]?b[1]:"Any Budget"}</option>`).join("");
+$("#qsR").innerHTML=RENTF.map(b=>`<option value="${b[0]}">${b[0]?b[1]:"Any Rent"}</option>`).join("");$("#rentF").innerHTML=RENTF.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("");
 $("#qs").addEventListener("submit",e=>{e.preventDefault();qsGo()});
 ddFill("#type",TYPES.map(t=>[t,t]));ddFill("#beds",[[1,"1 BHK"],[2,"2 BHK"],[3,"3 BHK"],[4,"4+ BHK"]]);ddFill("#poss",POSS.slice(1));
 qsFill();goBuy();fRestore();render();renderTrust();route();
@@ -1193,6 +1250,12 @@ function vmTypes(){const s=VM.s,g=VMT_GOAL[s.purpose]||["Apartment","Plot","Vill
 const fit=g.filter(x=>!s.budget||!vmScore({...s,zone:"Any",area:null},x,s.budget/1.08).tight);return{goal:g,fit,cut:g.filter(x=>!fit.includes(x))}}
 function vmZones(type){const s=VM.s;if(!s.budget||!type)return["North","East","South","West","Central"];
 return[...new Set(vmScore({...s,zone:"Any",area:null},type,s.budget/1.08).all.filter(a=>a.ok).map(a=>a.z))]}
+// Our own listings that fit the budget (a 10% stretch is allowed), type and side of the city
+const vmSame=(p,ty)=>p.type===ty||ty==="Villa"&&p.type==="Independent House / Building";
+function vmPool(ty,zone){const b=VM.s.budget;if(!b)return[];const hi=b>=3e7?Infinity:b*1.1,lo=b>=1e7?b*.4:0;
+return(demo?SAMPLE:props).filter(p=>p.listing==="Buy"&&vmSame(p,ty)&&p.price>0&&p.price<=hi&&p.price>=lo&&(!zone||zone==="Any"||(areaFor(p)||{}).z===zone))}
+function vmCount(k,v){const n=k==="type"&&v!=="suggest"?vmPool(v).length:k==="zone"&&vmTypeNow()?vmPool(vmTypeNow(),v).length:0;return n?" · "+n+" listed":""}
+const vmList=L=>L.map(p=>`<div class="vm-l"><span>${esc(p.title)}<br><span class="meta">${esc(p.loc)}, ${esc(p.city)} · ${fmtP(p)}${rentTxt(p)?"<br>💵 Est. rent "+rentTxt(p):""}</span></span><button class="vm-o" data-vmopen="${esc(p.id)}">View</button></div>`).join("");
 function vmQOpts(k,pre){const s=VM.s;let o=VMQ[k].o,note="";
 if(k==="type"){const {fit,cut}=vmTypes();o=o.filter(([,v])=>v==="suggest"||fit.includes(v));
  if(s.purpose==="self")o=o.map(x=>x[1]==="Plot"?["🌳 Plot, to build my own home","Plot"]:x);
@@ -1207,7 +1270,54 @@ if(s.type&&s.type!=="suggest"&&(k==="budget"||k==="purpose")){const {goal,fit}=v
 if(s.zone&&s.zone!=="Any"&&k!=="zone"&&s.type&&s.budget&&!vmZones(vmTypeNow()).includes(s.zone)){m.push(cap(s.zone)+" Bengaluru has no good options for "+tArt(vmTypeNow())+" at "+fmt(s.budget)+", so let's choose the area again.");s.zone=null;s.area=null}
 return m.length?m.join(" "):undefined}
 function vmAsk(k,pre){VM.step=k;let {o,note}=vmQOpts(k);if(pre&&/ again\./.test(pre))note="";
-return vmBot((pre?pre+"<br><br>":"")+VMQ[k].q+(note?`<div class="meta" style="margin-top:4px">${note}</div>`:""),o.map(([l,v])=>({l,a:()=>{vmClearOpts();vmUser(l);VM.s[k]=v;if(k==="horizon")VM.s.hAuto=false;vmNext(vmCheck(k))}})))}
+return vmBot((pre?pre+"<br><br>":"")+VMQ[k].q+(note?`<div class="meta" style="margin-top:4px">${note}</div>`:""),[...o.map(([l,v])=>({l:l+vmCount(k,v),a:()=>{vmClearOpts();vmUser(l);VM.s[k]=v;if(k==="horizon")VM.s.hAuto=false;vmNext(vmCheck(k))}})),...(k==="budget"&&!VMORDER.some(x=>VM.s[x]!=null)?vmExtras():[])])}
+// ----- Rental income, growth by area and latest news: can be opened at any point; vmSide() leads back -----
+function vmExtras(){return[{l:"💵 Plan for rental income",a:()=>{vmClearOpts();vmUser("Plan for rental income");vmRentStart()}},{l:"📈 Growth by area",a:()=>{vmClearOpts();vmUser("Growth by area");vmGrowth()}},{l:"📰 Latest news",a:()=>{vmClearOpts();vmUser("Latest news");vmNews()}}]}
+function vmSide(){if(VM.top&&VMORDER.every(k=>VM.s[k]!=null))return[{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");VM.step="done";vmBot("Anything else I can help with?",vmEnd())}}];
+const go=VMORDER.some(k=>VM.s[k]!=null)?"↩ Continue my questions":"🌳 Suggest areas for my budget";return[{l:go,a:()=>{vmClearOpts();vmUser(go.replace(/^\S+ /,""));vmNext()}}]}
+const vmAskTeam=msg=>[...(VM.saved?[]:[{l:"📩 Yes, call me back",a:vmLeadStart}]),{l:"💬 WhatsApp our expert",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)}];
+const RENTQ=[["₹15,000",15e3],["₹25,000",25e3],["₹50,000",5e4],["₹1 Lakh",1e5],["₹2 Lakh",2e5]];
+function vmRentStart(pre){VM.step="rent";return vmBot((pre?pre+"<br><br>":"")+"💵 How much rent would you like to earn every month? Pick one, or type any amount.",[...RENTQ.map(([l,v])=>({l,a:()=>{vmClearOpts();vmUser(l+" a month");vmRent(v)}})),
+{l:"I only know my budget",a:()=>{vmClearOpts();vmUser("I only know my budget");VM.s.purpose="rent";vmNext(vmCheck("purpose"))}}])}
+// A typed rent target ("I want rental income of 1 lakh", "50k monthly income"); people looking for a home ON rent are left alone
+function rentAsk(t){const x=" "+t.toLowerCase().replace(/,/g,"")+" ",on=VM.step==="rent";
+if(!on&&(!/rental|income|monthly rent|rent (of|every|per)|(earn|get|receive)\b.*\brent/.test(x)||/budget|for rent|on rent|to rent|rental (house|home|flat|apartment)|tenant/.test(x)))return 0;
+const m=x.match(/(\d+(?:\.\d+)?)\s*(k|thousand|l(?:akhs?|acs?|ks?|kah|hak)?)?\b/);if(!m)return !on&&VM.step!=="purpose"&&/rental income|expected rent|monthly income/.test(x)&&vmParse(t).budget==null?-1:0;
+if(/crores?|\bcrs?\b|\dcr/.test(x))return 0;const v=+m[1]*(!m[2]?1:/^(k|t)/.test(m[2])?1e3:1e5);return v>=5e3&&v<=1e6?v:0}
+async function vmRent(v){VM.step="";const need=r=>fmt(Math.round(v*1200/r[1]/1e5)*1e5)+" to "+fmt(Math.round(v*1200/r[0]/1e5)*1e5),m=fmtR(v);
+const E=(demo?SAMPLE:props).map(p=>({p,r:rentEst(p)})).filter(x=>x.r&&x.p.listing==="Buy"&&x.p.stage!=="Upcoming"),gap=x=>v<x.r.min?x.r.min-v:v>x.r.mid?v-x.r.mid:0;
+const near=E.sort((a,b)=>gap(a)-gap(b)||a.p.price-b.p.price),ok=near.filter(x=>x.r.mid>=v*.8&&x.r.min<=v*1.35).slice(0,4),show=ok.length?ok:near.slice(0,3);
+const best=(window.MV_AREAS||[]).slice().sort((a,b)=>b.y-a.y||b.g-a.g).slice(0,4);
+let h=`<b>💵 To earn about ${m} a month</b><div class="vm-r"><b>🏢 Flat:</b> about <b>${need(RENTY.Apartment)}</b><div class="meta">Rent is usually 3–4% of the price a year. Easy to rent out near metro and IT hubs.</div></div>
+<div class="vm-r"><b>🏬 Shop or office:</b> about <b>${need(RENTY.Commercial)}</b><div class="meta">Usually 6–8% a year if already leased. Check the tenant and lease terms, as a gap between tenants can be longer.</div></div>`;
+if(best.length)h+=`<p>📍 <b>Strongest rental demand:</b> ${best.map(a=>esc(a.n.replace(/\s*\(.*/,""))).join(", ")}.</p>`;
+h+=show.length?`<div class="vm-r"><b>🏠 ${ok.length?"On our site, around "+m+" a month":"Closest on our site"}${demo?" (samples)":""}</b>${ok.length?"":'<div class="meta">Nothing listed matches this rent exactly. You could also reach it with two smaller properties.</div>'}${vmList(show.map(x=>x.p))}</div>`:`<p class="meta">No matching listing on our site right now. Our team can find options for you.</p>`;
+h+='<p class="meta">Rents are our estimates, before tax and maintenance, and are not guaranteed. Homes under construction earn rent only after they are handed over. Plots and farmland earn no regular rent.</p>';
+await vmBot(h);return vmBot("Would you like our expert to check real rents for you?",[...vmAskTeam("Hello MahaVruksha, I want a property that can earn about "+m+" rent a month. Please share options."),{l:"🔁 Another amount",a:()=>{vmClearOpts();vmUser("Another amount");vmRentStart()}},
+{l:"🔎 See all in search",a:()=>{vmClearOpts();const f=[...RENTF].reverse().find(b=>b[0]&&+b[0]<=v)||RENTF[1];vmClose();goBuy();F.rent=f[0];fSync();if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}},...vmSide()])}
+async function vmGrowth(){const S=zoneStats();if(!S.length)return vmNext();
+await vmBot(`<b>📈 Growth outlook by side of the city</b><div class="vm-z">${S.map(s=>`<span>${s.z}</span><i><u style="width:${s.g}%;background:${ZCOL[s.z]}"></u></i><span>${s.g}/100</span>`).join("")}</div><p><b>${S[0].z} Bengaluru</b> has the strongest growth drivers right now, led by <b>${esc(S[0].top.n)}</b>.</p><p class="meta">Our own scores, from jobs, metro, roads and room to grow. They compare areas; they are not a price forecast.</p>`);
+return vmBot("Which side would you like to know more about?",[...S.map(s=>({l:s.z+(s.n?" · "+s.n+" listed":""),a:()=>{vmClearOpts();vmUser(s.z+" Bengaluru");vmZoneInfo(s)}})),...vmSide()])}
+async function vmZoneInfo(s){const L=[...s.L].sort((a,b)=>b.g-a.g||b.y-a.y).slice(0,3),mine=(demo?[]:props).filter(p=>p.listing==="Buy"&&p.stage!=="Upcoming"&&(areaFor(p)||{}).z===s.z).sort((a,b)=>(!!b.featured-!!a.featured)||(b.t||0)-(a.t||0)).slice(0,3);
+await vmBot(`<b>📍 ${s.z} Bengaluru</b>${L.map(a=>`<div class="vm-r"><h4>${esc(a.n)}</h4><span class="vm-b hi">Growth: ${a.g*10}/100</span><span class="vm-b">Rent demand: ${a.y*10}/100</span><span class="vm-b">Risk: ${a.r}</span><div class="meta" style="margin-top:6px">${a.d[0]}. Flats ₹${N(a.apt[0])}–${N(a.apt[1])}/sq.ft.</div></div>`).join("")}${mine.length?`<div class="vm-r"><b>🏠 On our site in ${s.z} Bengaluru</b>${vmList(mine)}</div>`:""}`);
+return vmBot("What next?",[{l:"📈 Compare another side",a:()=>{vmClearOpts();vmUser("Compare another side");vmGrowth()}},...vmAskTeam("Hello MahaVruksha, please share property options in "+s.z+" Bengaluru."),...vmSide()])}
+// Latest news: Gemini with Google Search (its official option for apps). Google's rules: show the source links and Google's
+// search suggestions with the answer, and don't store it. If the AI is off or finds nothing, the points in news.js are shown.
+function newsDigest(){const L=newsFresh();return L.length?`<b>📰 Bengaluru property update</b><div class="meta">Checked on ${newsDay()}</div>${L.map(n=>`<div class="vm-r"><b>${n.i} ${esc(n.t)}</b><br>${esc(n.x)}<div class="meta"><a href="${safeUrl(n.u)}" target="_blank" rel="noopener">${esc(n.s)}, ${esc(n.d)}</a></div></div>`).join("")}`:"I can't load the news right now. You can see the latest on Google News."}
+async function aiNews(){await aiLoad();const model=AI.G.getGenerativeModel(AI.ai,{model:(typeof aiSettings!=="undefined"&&aiSettings.model)||"gemini-3.5-flash-lite",tools:[{googleSearch:{}}],generationConfig:{maxOutputTokens:2048,temperature:.2}});
+const day=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+const r=await Promise.race([model.generateContent("Today is "+day+". Search Google for news from the last 30 days about real estate in Bengaluru (Bangalore), India: home prices, rents, metro and roads, new rules such as RERA, e-Khata and stamp duty, and jobs or offices. Give the 5 most useful points for someone buying a home there. Each point is one line starting with \"- \": a short **bold headline**, then one or two simple sentences with the fact and its date, and what it means for a buyer. Use only facts found in the search results. No introduction, no links, no promotion of any builder, no price predictions."),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),30000))]);
+const a=(r.response.text()||"").trim(),g=(r.response.candidates||[])[0]?.groundingMetadata,src=[],seen=new Set();
+(g&&g.groundingChunks||[]).forEach(c=>{const w=c.web;if(w&&/^https:\/\//i.test(w.uri||"")&&!seen.has(w.title)){seen.add(w.title);src.push(w)}});if(!a||!src.length)throw new Error("no search results");
+return{a,src,sug:g.searchEntryPoint&&g.searchEntryPoint.renderedContent||""}}
+async function vmNews(){const gen=VM.gen,after=[{l:"🔎 More on Google News",href:"https://news.google.com/search?q=Bengaluru%20real%20estate&hl=en-IN&gl=IN&ceid=IN:en"},{l:"📈 Growth by area",a:()=>{vmClearOpts();vmUser("Growth by area");vmGrowth()}},...vmSide()];
+if(aiReady()&&aiCount()<AI_DAY){VM.busy=true;const d=vmBubble('🔎 Searching the latest Bengaluru property news <span class="vm-dots"><i></i><i></i><i></i></span>',"b");
+ try{const n=await aiNews();if(gen!==VM.gen)return;aiCount(true);VM.busy=false;
+ d.innerHTML=`<b>📰 Latest Bengaluru property news</b><br>${kbHtml(n.a.replace(/^\s*[*•]\s+/gm,"- ")).replace(/(^|<br>)\s*- /g,"$1• ").replace(/<br>(?=• )/g,"<br><br>")}<div class="meta" style="margin-top:8px"><b>Sources:</b> ${n.src.slice(0,10).map(w=>`<a href="${esc(w.uri)}" target="_blank" rel="noopener">${esc(w.title||"source")}</a>`).join(" · ")}<br>🤖 AI summary of Google Search results. Please open the source before you rely on it.</div>`;
+ if(n.sug){const f=document.createElement("iframe");f.className="vm-gs";f.title="Google Search suggestions";f.setAttribute("sandbox","allow-popups allow-popups-to-escape-sandbox");f.srcdoc='<base target="_blank"><style>body{margin:0}</style>'+n.sug;d.appendChild(f)}
+ const L=vmLog();L.scrollTop=d.offsetTop-10;return vmOpts(after)}
+ catch(e){console.warn("Live news unavailable, showing the saved points:",e&&(e.code||e.message));if(gen!==VM.gen)return;d.remove();VM.busy=false}}
+return vmBot(newsDigest(),after)}
 function vmNext(pre){if(VM.s.purpose!=="self"&&VM.s.hAuto){VM.s.horizon=null;VM.s.hAuto=false}
 if(VM.s.purpose==="self"&&VM.s.horizon==null){VM.s.horizon=10;VM.s.hAuto=true}
 const k=VMORDER.find(k=>VM.s[k]==null);return k?vmAsk(k,pre):vmAnalyze(pre)}
@@ -1235,6 +1345,10 @@ if(/^l(name|phone|consent)$/.test(VM.step))return vmLeadStep(t);
 if(/^(start over|restart|reset|new search|clear)\b/i.test(t)){VM.s={};VM.step="";return vmNext("Sure, let's start fresh.")}
 if(/call me|call back|callback|contact me|talk to (an? )?(expert|agent|someone|person)/i.test(t))return vmLeadStart(false);
 if(/^(costs?|rules|costs? (&|and) rules|buying guide|help|faq|charges|documents)\b/i.test(t))return vmTopics(false);
+const ra=rentAsk(t);if(ra)return ra<0?vmRentStart():vmRent(ra);
+if(VM.step==="rent"&&/^[₹\s\d.,]+(k|l|lakhs?|cr|crores?)?$/i.test(t))return vmRentStart("Please type a monthly rent between ₹5,000 and ₹10 Lakh.");
+if(/\bnews\b|latest updates?|market update/i.test(t))return vmNews();
+if(t.length<90&&/(which|what|best|top|most|highest).*(area|side|zone|part|locality|localities|location).*(grow|growth|apprec)|growth (by|in each) (area|zone)/i.test(t)&&vmParse(t).budget==null)return vmGrowth();
 if(aiReady()&&aiCount()<AI_DAY&&t.length<=500&&aiWants(t))return vmAI(t);
 return vmRule(t)}
 // Built-in (rule-based) handling of typed text. Also the fallback whenever the AI is off or unavailable.
@@ -1270,9 +1384,10 @@ if(type==="Commercial"&&s.purpose!=="self")[wg,wy,wi]=[.25,.5,.25];
 if(type==="Plot"||type==="Farmland"){wg+=wy;wy=0}
 const h=s.horizon||5;if(h<=3){wg=Math.max(0,wg-.15);wi+=.15}else if(h>=10){wi=Math.max(0,wi-.15);wg+=.15}
 const src=type==="Farmland"?FARMS.map(f=>({...f,y:2,i:3,rate:f.p.map(x=>x*1e5)})):AREAS.map(a=>({...a,rate:vmRate(a,type)})).filter(a=>a.rate);
+const have=new Set(s.budget?vmPool(type).map(p=>(areaFor(p)||{}).n):[]);
 const all=src.map(a=>{const size=net/((a.rate[0]+a.rate[1])/2),fit=size/IDEAL[type];
-return{...a,size,ok:size>=MIN[type]*.85,sc:wg*a.g+wy*a.y+wi*a.i+(s.zone&&s.zone!=="Any"&&a.z===s.zone?2.5:0)+(s.area===a.n?1.5:0)+Math.min(fit,1.5)*1.2-(fit>4?.8:0)}});
-const ok=all.filter(a=>a.ok).sort((x,y)=>y.sc-x.sc);
+return{...a,size,ok:size>=MIN[type]*.85,sc:wg*a.g+wy*a.y+wi*a.i+(s.zone&&s.zone!=="Any"&&a.z===s.zone?2.5:0)+(s.area===a.n?1.5:0)+(have.has(a.n)?.5:0)+Math.min(fit,1.5)*1.2-(fit>4?.8:0)}});
+const inZ=a=>s.zone&&s.zone!=="Any"&&a.z===s.zone?1:0,ok=all.filter(a=>a.ok).sort((x,y)=>inZ(y)-inZ(x)||y.sc-x.sc); // the side the customer chose always comes first
 return ok.length?{list:ok.slice(0,3),tight:false,all}:{list:[...all].sort((x,y)=>(y.z===s.zone)-(x.z===s.zone)||x.rate[0]-y.rate[0]).slice(0,2),tight:true,all}}
 
 async function vmAnalyze(pre){VM.step="done";const s=VM.s;let type=s.type,why="";
@@ -1296,10 +1411,9 @@ if(s.purpose==="rent"&&(type==="Plot"||type==="Farmland"))tips.push("Land doesn'
 if(!s.hAuto&&s.horizon<=3&&(type==="Plot"||type==="Farmland"))tips.push("Land usually needs 5+ years to show strong growth. For a short hold, a ready flat is easier to sell.");
 if(s.purpose!=="self"&&s.budget>=1.5e7&&!tight)tips.push(`With ${fmt(s.budget)} you could also split into two smaller properties (for example a plot in a growth area and a flat near the metro) to spread risk.`);
 h+=`<p>💡 <b>Tips</b></p><ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`;
-const keys=list.flatMap(a=>a.k||[]),hi=s.budget>=3e7?Infinity:s.budget*1.1,lo=s.budget>=1e7?s.budget*.4:0;
-const pool=(demo?SAMPLE:props).filter(p=>p.listing==="Buy"&&p.type===type&&p.price>0&&p.price<=hi&&p.price>=lo);
-const hit=p=>keys.some(k=>(p.loc+" "+p.city+" "+p.title).toLowerCase().includes(k))?1:0,ml=pool.sort((a,b)=>hit(b)-hit(a)||b.price-a.price).slice(0,3);
-h+=ml.length?`<div class="vm-r"><b>🏠 ${ml.some(hit)?"Matching listings on our site":"Other "+VMPL[type]+" in your budget on our site"}${demo?" (samples)":""}</b>${ml.map(p=>`<div class="vm-l"><span>${esc(p.title)}<br><span class="meta">${esc(p.loc)}, ${esc(p.city)} · ${fmtP(p)}</span></span><button class="vm-o" data-vmopen="${esc(p.id)}">View</button></div>`).join("")}</div>`
+const yr=s.purpose!=="self"&&rentYld(type,!tight&&list[0]?list[0].y:0);if(yr)h+=`<p>💵 <b>Expected rent:</b> about <b>${fmtR(net*yr[0]/1200)}–${fmtR(net*yr[1]/1200)} a month</b> (our estimate, not guaranteed).</p>`;
+const hit=p=>{const a=areaFor(p);return a&&list.some(x=>x.n===a.n)?2:a&&s.zone!=="Any"&&a.z===s.zone?1:0},ml=vmPool(type).sort((a,b)=>hit(b)-hit(a)||b.price-a.price).slice(0,3);
+h+=ml.length?`<div class="vm-r"><b>🏠 ${ml.some(p=>hit(p)===2)?"Matching listings on our site":"Other "+VMPL[type]+" in your budget on our site"}${demo?" (samples)":""}</b>${vmList(ml)}</div>`
 :`<p class="meta">No matching listing on our site right now. Our team can find options in these areas for you.</p>`;
 h+=`<p class="meta">Prices are indicative ranges and growth is never guaranteed. Our team will check current rates, approvals and title with you before you decide.</p>`;
 VM.top=list.map(a=>a.n);VM.type=type;await vmBot(h);
@@ -1356,7 +1470,7 @@ Farmland:["farm","approvals","stamp","tds"],Commercial:["gst","stamp","rera","lo
 const vmCurType=()=>VM.type||(VM.s.type!=="suggest"&&VM.s.type)||"";
 function vmTopicOpts(skip){const T=VMTOP[vmCurType()]||["approvals","khata","stamp","loan","gst","rera","metro","tds"];
 return[...T.filter(k=>k!==skip).map(k=>({l:KB_DEFAULT[k].t,a:()=>{vmClearOpts();vmUser(KB_DEFAULT[k].t);vmBot(kbAns(k),vmTopicOpts(k))}})),
-VM.step==="done"?{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");vmBot("Anything else I can help with?",vmEnd())}}
+...(skip?[]:vmExtras()),VM.step==="done"?{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");vmBot("Anything else I can help with?",vmEnd())}}
 :VMORDER.some(k=>VM.s[k]!=null)?{l:"↩ Continue my questions",a:()=>{vmClearOpts();vmUser("Continue my questions");vmNext()}}
 :{l:"🌳 Suggest areas for my budget",a:()=>{vmClearOpts();vmUser("Suggest areas for my budget");vmNext()}}]}
 function vmTopics(echo){if(echo!==false){vmClearOpts();vmUser("Costs & rules")}const t=vmCurType();
@@ -1400,6 +1514,7 @@ How to answer:
 - Plain text only. Use **double stars** for bold and "- " at the start of a line for a list. No tables, headings or links.
 - To recommend one of OUR LISTINGS, mention it by name in your answer and also write its code exactly as given, for example [[abc123]], right after the name. The customer never sees the code: the website removes it and shows a View button instead. Use only codes from the list, and never write a code on its own line.
 - Never ask for a phone number, email or other personal details in this chat. If the customer wants a call, tell them to tap "Call me back" or WhatsApp us.
+- Rent estimates: flats usually earn 3–4% of the price a year, commercial 6–8%, land none. Always call them estimates. To plan for a monthly rent they can type, for example, "rental income 50000". For market news they can type "news".
 - If the customer wants areas suggested for their budget, tell them to tap "Suggest areas for my budget".
 
 What the customer told us so far: ${aiState()}.
@@ -1441,6 +1556,7 @@ function aiAdminHtml(){return `<h3 style="margin:30px 0 6px">🤖 Vruksha Mitra 
 
 const VM_HELLO="Namaste 🙏 I'm <b>Vruksha Mitra</b>, MahaVruksha's property guide. Answer a few quick questions and I'll suggest the best growth areas in Bengaluru for your budget.";
 async function vmOpen(topic){$("#vm").hidden=false;vmFab();
+if(topic==="news"){if(VM.busy)return;vmClearOpts();vmUser("Latest news");return vmNews()}
 if(topic&&(KB_DEFAULT[topic]||topic==="more")){if(VM.busy)return;const first=!vmLog().children.length;if(first)await vmBot(VM_HELLO.replace(/ Answer a few.*$/," I can explain the costs and rules of buying property, and suggest the best growth areas for your budget."));
  vmClearOpts();if(topic==="more"){vmUser("Know before you buy");await vmTopics(false)}else{vmUser(KB_DEFAULT[topic].t);await vmBot(kbAns(topic),vmTopicOpts(topic))}}
 else if(!vmLog().children.length)vmNext(VM_HELLO);
