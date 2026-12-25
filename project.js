@@ -61,6 +61,13 @@ const todayIso=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMo
 const offer=p=>isDay(p.offerEnd)&&p.offerEnd<todayIso()?"":String(p.offer||"").trim().slice(0,70);
 const dayLabel=s=>isDay(s)?+s.slice(8)+" "+MON[+s.slice(5,7)-1]+" "+s.slice(0,4):"";
 const offerTill=p=>offer(p)&&isDay(p.offerEnd)?` <small>· valid till ${dayLabel(p.offerEnd)}</small>`:"";
+// Google shows about 65 letters of a title and 160 of a description: use the fullest wording that fits
+const fit=(L,n)=>L.find(x=>x.length<=n)||(x=>x.length<=n?x:x.slice(0,n-1).replace(/\s+\S*$/,"")+"…")(L[L.length-1]);
+const shortLoc=p=>String(p.loc||p.city||"").replace(/\s*\([^)]*\)/g,"").split(",")[0].trim();
+function seoTitle(p){const t=String(p.title||"").trim(),s=t.replace(/\s*\([^)]*\)/g,"").trim(),l=shortLoc(p),at=l&&!t.toLowerCase().includes(l.toLowerCase())?", "+l:"",pr=num(p.price)?" | "+priceFrom(p):"",M=" | MahaVruksha";
+return fit([t+at+pr+M,s+at+pr+M,t+at+M,s+at+M,t+pr+M,s+pr+M,t+M,s+M,s],65)}
+function seoDesc(p){const t=String(p.title||"").trim(),k=[bhk(p),typeLabel(p)].filter(Boolean).join(" "),l=place(p),sl=shortLoc(p)+(p.loc&&p.city?", "+p.city:""),b=devName(p)?" by "+devName(p):"",pr=num(p.price)?" "+priceFrom(p)+".":"",sz=size(p)?", "+size(p):"",C=" Call MahaVruksha: "+PHONE_TXT+".";
+return fit([t+b+": "+k+sz+" at "+l+"."+pr+C,t+": "+k+sz+" at "+l+"."+pr+C,t+": "+k+sz+" at "+sl+"."+pr+C,t+": "+k+" at "+sl+"."+pr+C,t+": "+k+"."+pr+C,t+"."+pr+C],165).replace(/ at (Off|Near) /,(m,w)=>" "+w.toLowerCase()+" ")}
 function ogDesc(p){return (offer(p)?"🎉 "+offer(p)+". ":"")+[[bhk(p),typeLabel(p)].filter(Boolean).join(" "),size(p),place(p)].filter(Boolean).join(" · ")+"."+(devName(p)?" By "+devName(p)+".":"")+" Call or WhatsApp MahaVruksha Realty and Developers: "+PHONE_TXT+"."}
 // Changes to these fields change the page file or its preview picture (used to tell the admin a page needs uploading again)
 function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""])+(offer(p)?"|"+offer(p):"")+(rentFact(p)?"|r"+rentFact(p):"")+"|d2";
@@ -94,11 +101,11 @@ const RATE={duty:v=>v<=2e6?.02:v<=4.5e6?.03:.05,cess:.10,surcharge:.02,reg:.02,g
 const isKA=p=>KA_CITY.test(String(p.city||"").trim());
 const hasGst=p=>p.stage!=="Ready to move"&&!["Plot","Farmland"].includes(p.type);
 function calcHtml(p){return `<section class="calc sans" id="calc" data-ka="${isKA(p)?1:0}" data-gst="${hasGst(p)?1:0}"><h2>EMI${isKA(p)?" &amp; registration cost":""} calculator</h2>
-<div class="cg"><label>Property price (₹)<input id="cpr" type="number" min="0" step="100000" inputmode="numeric" value="${num(p.price)}"></label>
+<div class="cg"><label>Property price (₹)<input id="cpr" type="number" min="0" step="100000" inputmode="numeric" value="${num(p.price)||""}" placeholder="e.g. 15000000"></label>
 <label>Down payment (%)<input id="cdp" type="number" min="0" max="100" step="5" inputmode="decimal" value="${RATE.down}"></label>
 <label>Interest rate (% a year)<input id="crt" type="number" min="1" max="20" step="0.05" inputmode="decimal" value="${RATE.loan}"></label>
 <label>Loan tenure (years)<input id="cyr" type="number" min="1" max="30" inputmode="numeric" value="${RATE.years}"></label></div>
-<div class="cout" id="cout"></div>
+${num(p.price)?"":`<p class="small mut" style="margin:10px 0 0">The price of this project is on request. Type the amount you have in mind to see the EMI and costs.</p>`}<div class="cout" id="cout"></div>
 <div class="mut small">An estimate to help you plan, not a quote. Banks set the final loan amount and rate${isKA(p)?"; stamp duty is charged on the higher of the price and the government guidance value":""}. We confirm the exact costs before you book.</div></section>`}
 function calcRun(){const s=document.getElementById("calc");if(!s)return;const g=id=>Math.max(0,+document.getElementById(id).value||0);
 const v=g("cpr"),dp=Math.min(100,g("cdp")),rt=g("crt"),yr=Math.min(30,g("cyr")),L=v*(1-dp/100),n=yr*12,r=rt/1200;
@@ -131,7 +138,7 @@ if(!has("configur")&&cf.length)out.push([`What home types are available in ${t}?
 if(!has("possession")&&!isRent(p))out.push([`When is possession of ${t}?`,pl==="Ready to move"?"It is ready to move: construction is complete. Call us to see the homes.":pl?`Possession is planned for ${pl}, as published by the developer. Dates can change; we confirm the latest date before you book.`:"The developer has not published a date we can confirm yet. Call or WhatsApp us for the latest possession date."]);
 if(!has("rera")&&appr.includes("RERA"))out.push([`Is ${t} RERA registered?`,"Yes."+(reraNo(p)?" RERA number: "+reraNo(p)+".":"")+" You can check the registration on the state RERA website."]);
 if(!has("where")&&!has("locat"))out.push([`Where is ${t}?`,`${t} is at ${place(p)}${devName(p)?", by "+devName(p):""}. See the map above for directions.`]);
-if(!has("loan")&&!isRent(p)&&num(p.price))out.push(["Can I get a home loan for this project?","Home loans depend on the bank's approval of the project and your own eligibility. Use the EMI calculator above for an estimate, and ask us which banks have approved this project."]);
+if(!has("loan")&&!isRent(p))out.push(["Can I get a home loan for this project?","Home loans depend on the bank's approval of the project and your own eligibility. Use the EMI calculator above for an estimate, and ask us which banks have approved this project."]);
 if(!has("visit"))out.push(["How do I book a site visit?","Pick a date and time in the \"Book a site visit\" box on this page, or call or WhatsApp us on "+PHONE_TXT+". We call you to confirm the visit."]);
 return out.slice(0,14)}
 function faqLd(p){return JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs(p).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}).replace(/</g,"\\u003c")}
@@ -232,8 +239,10 @@ const has=!!(s&&s.F),ch=`<a class="bks bks2 sans" href="/?find=1#properties">${h
 // Wide screens: the same search as a panel fixed in the empty space left of the page, with a "Top of page" button
 const rail=has?`<aside class="srail sans" aria-label="Your search"><div class="srh">Your search</div><div class="src">${s.n||0} result${s.n==1?"":"s"}</div>${s.label?`<div class="srchips">${s.label.split(" · ").map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:`<div class="src">No filters</div>`}<a class="srb" href="/#properties">← Back to results</a><a class="srb o" href="/?find=1#properties">✎ Change search</a><a class="srb o" href="#" data-top>↑ Top of page</a></aside>`:"";
 return rail+`<button class="totop" data-top aria-label="Back to the top of the page" title="Back to the top">↑</button><div class="bkr${has?" hasrail":""}">${has?`<a class="bks sans" href="/#properties">← Back<span class="bkx"> to your search</span>${s.label?": <b>"+esc(s.label)+"</b>":""}${s.n?" ("+s.n+"<span class=\"bkx\"> result"+(s.n==1?"":"s")+"</span>)":""}</a>`:""}${ch}</div>`}
-function areaHead(a,L){const u=a?areaUrl(a):SITE+"/localities/",t=a?a.n+" Bengaluru: Property Prices, Projects & Growth | MahaVruksha":"Bengaluru Localities: Property Prices & Growth Outlook | MahaVruksha";
-const dsc=a?`${a.n}, Bengaluru: flats ${rng(a.apt)} per sq.ft${a.plot?", plots "+rng(a.plot)+" per sq.ft":""}. Growth outlook ${gLbl(a.g).toLowerCase()}, rental demand ${yLbl(a.y).toLowerCase()}. ${L.length?L.length+" projects listed. ":""}Call MahaVruksha: ${PHONE_TXT}.`:"Compare Bengaluru localities: indicative prices per sq.ft, growth outlook, rental demand and the projects we offer in each area.";
+const areaName=a=>a?a.n.replace(/\s*\([^)]*\)/g,""):"";
+function areaSeo(a){const an=areaName(a);return a?fit([an+(/bengaluru/i.test(an)?"":", Bengaluru")+": Property Prices & Projects | MahaVruksha",an+": Property Prices & Projects | MahaVruksha",an+": Property Prices | MahaVruksha",an+" Property | MahaVruksha"],65):"Bengaluru Localities: Property Prices & Growth | MahaVruksha"}
+function areaHead(a,L){const u=a?areaUrl(a):SITE+"/localities/",an=areaName(a),t=areaSeo(a);
+const dsc=a?fit([0,1,2].map(i=>`${an}${/bengaluru/i.test(an)?"":", Bengaluru"}: flats ${rng(a.apt)} per sq.ft${a.plot?", plots "+rng(a.plot)+" per sq.ft":""}.${i<2?` Growth outlook ${gLbl(a.g).toLowerCase()}, rental demand ${yLbl(a.y).toLowerCase()}.`:""}${i<1&&L.length?" "+L.length+" project"+(L.length==1?"":"s")+" listed.":""} Call MahaVruksha: ${PHONE_TXT}.`),165):"Compare Bengaluru localities: indicative prices per sq.ft, growth outlook, rental demand and the projects we offer in each area.";
 return `<title>${esc(t)}</title>
 <meta name="description" content="${esc(dsc)}">
 <link rel="canonical" href="${esc(u)}">
@@ -273,9 +282,9 @@ ${FOOTER}
 async function runArea(s){const m=document.getElementById("pg");const a=s==="*"?null:AREAS().find(x=>x.s===s);
 if(s!=="*"&&!a){m.innerHTML=`<div class="gone"><h1>Locality not found</h1><p><a class="btn" href="/localities/">See all Bengaluru localities</a></p></div>`;document.title="Locality not found | MahaVruksha";return}
 let all=[];try{all=allP=await fetchAll()}catch(x){console.warn("Could not load projects",x)}
-if(a){m.innerHTML=areaBody(a,areaProjects(a,all));document.title=a.n+" Bengaluru: Property Prices, Projects & Growth | MahaVruksha";
+if(a){m.innerHTML=areaBody(a,areaProjects(a,all));document.title=areaSeo(a);
 let ld=document.getElementById("faqld");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="faqld";document.head.appendChild(ld)}ld.textContent=areaFaqLd(a,areaProjects(a,all))}
-else{m.innerHTML=areasIndexBody(all);document.title="Bengaluru Localities: Property Prices & Growth Outlook | MahaVruksha"}}
+else{m.innerHTML=areasIndexBody(all);document.title=areaSeo(null)}}
 // Project pages uploaded before locality pages existed don't load areas.js: load it when needed
 function needAreas(){return window.MV_AREAS?Promise.resolve():new Promise(r=>{const s=document.createElement("script");s.src="/areas.js";s.onload=s.onerror=()=>r();document.head.appendChild(s)})}
 async function fillAreaLink(p){await needAreas();const a=areaOf(p),el=document.getElementById("arl");if(el&&a&&cur&&cur.id===p.id)el.innerHTML=`<a href="/localities/${esc(a.s)}">📈 ${esc(a.n)}: prices and growth outlook →</a>`}
@@ -307,7 +316,7 @@ ${isRent(p)?"":`<div class="bro sans"><span>📄 Want the full brochure and all 
 ${nearby(p).length?`<h3 class="sans nh">Nearby</h3><ul class="near sans">${nearby(p).map(r=>`<li><i>${nearIcon(r[0],r[1])}</i><span><b>${esc(r[1])}</b><small>${esc(r[0])}</small></span>${r[2]?`<em>${esc(r[2])}</em>`:""}</li>`).join("")}</ul><div class="sans small mut">Distances and travel times are approximate, as published by the developer${nearby(p).some(r=>/≈/.test(r[2]||""))?"; ≈ marks a straight-line distance measured from the developer's map, and the road is usually longer":""}.</div>`:""}</section>
 ${d?`<section><h2>About ${esc(p.title)}</h2>${d.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join("")}</section>`:""}
 ${rera?`<section class="sans small mut">Project K-RERA: <b>${esc(rera)}</b></section>`:""}
-${!isRent(p)&&num(p.price)?calcHtml(p):""}
+${isRent(p)?"":calcHtml(p)}
 <section class="faq"><h2>Frequently asked questions</h2>${faqs(p).map(([q,a],i)=>`<details class="sans"${i?"":" open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <section id="sim" hidden></section>
 </div>
@@ -332,8 +341,8 @@ const GREV="https://share.google/CyGmuWKH6llvCCUhg";
 const HEADER=`<header><a class="logo" href="/" aria-label="MahaVruksha Realty and Developers, home"><img class="lmk lmk-l" src="/logo-mark.svg" alt="" width="48" height="48"><img class="lmk lmk-d" src="/logo-mark-dark.svg" alt="" width="48" height="48"><span><b>MahaVruksha</b><small>Realty &amp; Developers</small></span></a><nav aria-label="Main"><a href="/">Home</a><a href="/#properties">Properties</a><a href="/#groupdeals">Group Deals</a><a href="/#construction">Construction</a><a href="/#sell">List Property</a><a href="/#about">About</a></nav><a class="hwa" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Hello MahaVruksha, I am looking for a property.")}" rel="noopener">${WA_SVG}<span>WhatsApp Us</span></a></header>`;
 const FOOTER=`<footer><div class="fw"><div><h3>MahaVruksha Realty &amp; Developers</h3><p>Your Trust, Our Commitment. Apartments, villas, independent houses, plots and farmland across Bengaluru, with group deals and honest guidance.</p><p>Call or WhatsApp: <a href="tel:+${PHONE}">${PHONE_TXT}</a></p><p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p></div><div><h3>Explore</h3><p><a href="/#properties">All projects</a></p><p><a href="/localities/">Bengaluru localities</a></p><p><a href="/#groupdeals">Group deals</a></p><p><a href="/#construction">Home construction</a></p><p><a href="/#sell">List your property</a></p></div><div><h3>Company</h3><p><a href="/#about">About us</a></p><p><a href="${GREV}" rel="noopener">Google reviews</a></p><p><a href="/#mitra">Ask Vruksha Mitra</a></p><p><a href="/#privacy">Privacy Policy</a></p></div></div><div class="flegal">K-RERA Agent Reg. No: ${AGENT_RERA} · © MahaVruksha Realty and Developers. All rights reserved.</div></footer>`;
 function headTags(p,ver){const u=pageUrl(p),img=SITE+"/projects/img/"+pslug(p)+".jpg?v="+ver,t=ogTitle(p),dsc=ogDesc(p);
-return `<title>${esc(p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha")}</title>
-<meta name="description" content="${esc(dsc)}">
+return `<title>${esc(seoTitle(p))}</title>
+<meta name="description" content="${esc(seoDesc(p))}">
 <link rel="canonical" href="${esc(u)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MahaVruksha Realty and Developers">
@@ -349,7 +358,8 @@ return `<title>${esc(p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVru
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(t)}">
 <meta name="twitter:description" content="${esc(dsc)}">
-<meta name="twitter:image" content="${esc(img)}">`}
+<meta name="twitter:image" content="${esc(img)}">
+<script type="application/ld+json" id="faqld">${faqLd(p)}</script>`}
 function pageHtml(p){const v=sig(p),data={id:p.id,slug:pslug(p),title:p.title,loc:p.loc,city:p.city,listing:p.listing,price:num(p.price),priceMax:num(p.priceMax)};
 return `<!DOCTYPE html>
 <html lang="en">
@@ -443,7 +453,7 @@ async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{
 
 // ---------- Running on a project page ----------
 function show(p){const m=document.getElementById("pg");m.dataset.id=p.id;m.innerHTML=body(p);
-document.title=p.title+", "+(p.loc||p.city)+" | "+priceFrom(p)+" | MahaVruksha";cur=p;addRecent(p.id);favUI();calcRun();loadSimilar(p);fillAreaLink(p);
+document.title=seoTitle(p);cur=p;addRecent(p.id);favUI();calcRun();loadSimilar(p);fillAreaLink(p);
 // FAQ details for Google search results
 let ld=document.getElementById("faqld");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="faqld";document.head.appendChild(ld)}ld.textContent=faqLd(p)}
 let cur=null,allP=null;
