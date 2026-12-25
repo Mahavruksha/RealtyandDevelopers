@@ -224,8 +224,10 @@ return `<nav class="crumb sans"><a href="/">Home</a> › <span>Bengaluru localit
 ${Z.map(z=>{const L=AREAS().filter(a=>a.z===z);return L.length?`<section><h2>${z} Bengaluru</h2><div class="lgrid sans">${L.map(a=>{const c=areaProjects(a,all).length;return `<a class="lcard" href="/localities/${esc(a.s)}"><b>${esc(a.n)}</b><span>Flats ${rng(a.apt)}/sq.ft</span><span>Growth: ${gLbl(a.g)} · Rent: ${yLbl(a.y)}</span><small>${c?c+" project"+(c>1?"s":"")+" listed":"Ask us for options"} →</small></a>`}).join("")}</div></section>`:""}).join("")}
 <p class="sans small mut">Not financial advice. Prices are indicative ranges; we confirm current prices before you decide.</p>`}
 // "Back to your search" on a project page, when the visitor came from a search on the Properties page in this tab (index.html saves it)
-function backSearch(){let s=null;try{s=typeof sessionStorage!=="undefined"&&JSON.parse(sessionStorage.getItem("mvF")||"null")}catch(e){}if(!s||!s.F)return "";
-return `<a class="bks sans" href="/#properties">← Back to your search${s.label?": <b>"+esc(s.label)+"</b>":""}${s.n?" ("+s.n+" result"+(s.n==1?"":"s")+")":""}</a>`}
+function backSearch(){let s=null;try{s=typeof sessionStorage!=="undefined"&&JSON.parse(sessionStorage.getItem("mvF")||"null")}catch(e){}
+// "Change search" / "Search more properties" open the search box on the Properties page (?find=1), with the last filters filled in
+const has=!!(s&&s.F),ch=`<a class="bks bks2 sans" href="/?find=1#properties">${has?"✎ Change search":"🔍 Search more properties"}</a>`;
+return `<div class="bkr">${has?`<a class="bks sans" href="/#properties">← Back<span class="bkx"> to your search</span>${s.label?": <b>"+esc(s.label)+"</b>":""}${s.n?" ("+s.n+"<span class=\"bkx\"> result"+(s.n==1?"":"s")+"</span>)":""}</a>`:""}${ch}</div>`}
 function areaHead(a,L){const u=a?areaUrl(a):SITE+"/localities/",t=a?a.n+" Bengaluru: Property Prices, Projects & Growth | MahaVruksha":"Bengaluru Localities: Property Prices & Growth Outlook | MahaVruksha";
 const dsc=a?`${a.n}, Bengaluru: flats ${rng(a.apt)} per sq.ft${a.plot?", plots "+rng(a.plot)+" per sq.ft":""}. Growth outlook ${gLbl(a.g).toLowerCase()}, rental demand ${yLbl(a.y).toLowerCase()}. ${L.length?L.length+" projects listed. ":""}Call MahaVruksha: ${PHONE_TXT}.`:"Compare Bengaluru localities: indicative prices per sq.ft, growth outlook, rental demand and the projects we offer in each area.";
 return `<title>${esc(t)}</title>
