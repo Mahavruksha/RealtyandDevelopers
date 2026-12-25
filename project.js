@@ -227,7 +227,9 @@ ${Z.map(z=>{const L=AREAS().filter(a=>a.z===z);return L.length?`<section><h2>${z
 function backSearch(){let s=null;try{s=typeof sessionStorage!=="undefined"&&JSON.parse(sessionStorage.getItem("mvF")||"null")}catch(e){}
 // "Change search" / "Search more properties" open the search box on the Properties page (?find=1), with the last filters filled in
 const has=!!(s&&s.F),ch=`<a class="bks bks2 sans" href="/?find=1#properties">${has?"✎ Change search":"🔍 Search more properties"}</a>`;
-return `<div class="bkr">${has?`<a class="bks sans" href="/#properties">← Back<span class="bkx"> to your search</span>${s.label?": <b>"+esc(s.label)+"</b>":""}${s.n?" ("+s.n+"<span class=\"bkx\"> result"+(s.n==1?"":"s")+"</span>)":""}</a>`:""}${ch}</div>`}
+// Wide screens: the same search as a panel fixed in the empty space left of the page, with a "Top of page" button
+const rail=has?`<aside class="srail sans" aria-label="Your search"><div class="srh">Your search</div><div class="src">${s.n||0} result${s.n==1?"":"s"}</div>${s.label?`<div class="srchips">${s.label.split(" · ").map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:`<div class="src">No filters</div>`}<a class="srb" href="/#properties">← Back to results</a><a class="srb o" href="/?find=1#properties">✎ Change search</a><a class="srb o" href="#" data-top>↑ Top of page</a></aside>`:"";
+return rail+`<button class="totop" data-top aria-label="Back to the top of the page" title="Back to the top">↑</button><div class="bkr${has?" hasrail":""}">${has?`<a class="bks sans" href="/#properties">← Back<span class="bkx"> to your search</span>${s.label?": <b>"+esc(s.label)+"</b>":""}${s.n?" ("+s.n+"<span class=\"bkx\"> result"+(s.n==1?"":"s")+"</span>)":""}</a>`:""}${ch}</div>`}
 function areaHead(a,L){const u=a?areaUrl(a):SITE+"/localities/",t=a?a.n+" Bengaluru: Property Prices, Projects & Growth | MahaVruksha":"Bengaluru Localities: Property Prices & Growth Outlook | MahaVruksha";
 const dsc=a?`${a.n}, Bengaluru: flats ${rng(a.apt)} per sq.ft${a.plot?", plots "+rng(a.plot)+" per sq.ft":""}. Growth outlook ${gLbl(a.g).toLowerCase()}, rental demand ${yLbl(a.y).toLowerCase()}. ${L.length?L.length+" projects listed. ":""}Call MahaVruksha: ${PHONE_TXT}.`:"Compare Bengaluru localities: indicative prices per sq.ft, growth outlook, rental demand and the projects we offer in each area.";
 return `<title>${esc(t)}</title>
@@ -450,9 +452,11 @@ async function loadSimilar(p){try{if(!allP)allP=await fetchAll();const L=similar
 // A project that is not on the website (sold out, removed or outside Bengaluru): go straight to the property list
 function gone(){location.replace("/#properties")}
 function wire(){document.addEventListener("input",e=>{if(e.target.closest("#calc"))calcRun()});
+addEventListener("scroll",()=>{const b=document.querySelector(".totop");if(b)b.classList.toggle("show",scrollY>innerHeight*.8)},{passive:true}); // ↑ button after scrolling down
 document.addEventListener("click",async e=>{const t=e.target,th=t.closest(".th");
 if(t.closest("#fav")){toggleFav(t.closest("#fav").dataset.id);favUI();return}
 if(t.closest("#vb")){await bookVisit();return}
+if(t.closest("[data-top]")){e.preventDefault();scrollTo({top:0,behavior:"smooth"});return}
 if(th){const g=document.getElementById("gmain");if(g)g.src=th.dataset.src;document.querySelectorAll(".th").forEach(x=>x.classList.toggle("on",x===th))}
 else if(t.closest("#eqs")&&cur){const v=id=>(document.getElementById(id)?.value||"").trim(),n=v("eqn");
 const msg="Hello MahaVruksha, I am interested in "+cur.title+" ("+place(cur)+")."+(n?"\nName: "+n:"")+(v("eqc")?"\nInterested in: "+v("eqc"):"")+(v("eqv")?"\nSite visit: "+v("eqv"):"")+(v("eqm")?"\nQuestion: "+v("eqm"):"")+"\nPlease share the price list and floor plans.\n"+pageUrl(cur);

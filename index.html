@@ -206,6 +206,19 @@ footer a{color:#fff}
 .vm-av{width:40px;height:40px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
 .vm-nm{font:400 17px var(--hd);color:var(--navy);line-height:1.2}.vm-sub{font:12.5px/1.35 var(--tx);color:var(--mut);margin-top:2px}
 .vmh .vm-hd{align-items:flex-start}
+/* Slim "Ask Vruksha Mitra" line under the search box (home and Properties) */
+.hgrid{grid-template-columns:minmax(0,1fr)!important}
+.vmline{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:2px auto 0;padding:7px 7px 7px 10px;border:1px solid var(--gold2);border-radius:999px;background:linear-gradient(160deg,var(--cream),var(--soft));text-align:left}
+.vml-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:18px}
+.vmline p{margin:0;flex:0 1 auto;min-width:0;font-size:14.5px;color:var(--ink);line-height:1.35}.vmline p b{color:var(--g)}
+.vmline .btn{flex:none;padding:9px 20px;border-radius:999px}
+@media(max-width:700px){.vmline{display:grid;grid-template-columns:34px minmax(0,1fr);width:100%;border-radius:16px;padding:10px 12px;gap:8px 10px}.vmline .btn{grid-column:1/-1;padding:9px}.vmline p{font-size:13.5px}.vmline p span{display:block;color:var(--mut)}.vmline .btn{width:100%}}
+/* "Know before you buy" topics, always on top of the chat */
+.vm-kbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--cream)}
+.vm-kbar span{font:600 12px var(--tx);color:var(--navy);margin-right:2px}
+.vm-kbar button{border:1px solid var(--line);background:var(--card);color:var(--g2);border-radius:14px;padding:4px 11px;font:500 12.5px var(--tx);cursor:pointer;line-height:1.4}
+.vm-kbar button:hover{border-color:var(--g);background:var(--g);color:var(--onG)}.vm-kbar .vm-more{background:none;border-style:dashed}
+@media(max-width:600px){.vm-kbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 12px}.vm-kbar::-webkit-scrollbar{display:none}.vm-kbar span,.vm-kbar button{flex:none;white-space:nowrap}}
 .vm-kb{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
 .vm-kbl{font:600 11.5px var(--tx);color:var(--navy);margin-bottom:4px}
 .vm-tp{display:flex;flex-wrap:wrap;gap:4px}
@@ -442,8 +455,7 @@ body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,
 <details class="dd multi" id="type" data-t="Type"><summary>Type</summary><div class="ddp"></div></details><select id="bud"></select><details class="dd multi" id="beds" data-t="Bedrooms"><summary>Bedrooms</summary><div class="ddp"></div></details><details class="dd multi" id="poss" data-t="Possession"><summary>Possession</summary><div class="ddp"></div></details>
 <details class="dd" id="apprF" data-t="Approvals"><summary>Approvals</summary><div class="ddp"></div></details>
 <button class="btn" id="go">Search</button></div></div>
-<div class="box vmh" id="vmhero"><div class="vm-hd"><div class="vm-av">🌳</div><div><div class="vm-nm">Vruksha Mitra</div><div class="vm-sub">Tell me your budget, I'll suggest the best growth areas in Bengaluru.</div>
-<div class="vm-kb"><div class="vm-kbl">Know before you buy:</div><div class="vm-tp"><button data-vmt="approvals">Approvals</button><button data-vmt="khata">e-Khata</button><button data-vmt="stamp">Stamp duty</button><button data-vmt="loan">Home loans</button><button data-vmt="more" class="vm-more">More…</button></div></div></div></div><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
+<div class="vmline" id="vmhero"><span class="vml-av" aria-hidden="true">🌳</span><p><b>Not sure where to buy?</b> <span>Get free guidance on growth areas, approvals and costs.</span></p><button class="btn" id="vmgo">Ask Vruksha Mitra</button></div></div></div>
 <section class="why2" id="why" aria-labelledby="whyh"><div class="ttl"><h2 id="whyh">Why Choose MahaVruksha?</h2></div><p class="wsub">Not just another listings website: one K-RERA registered Bengaluru team that checks every project, explains every cost and stays with you from the first call to registration.</p><div class="wy">
 <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Zm-1.3 14.2-3.9-3.9 1.4-1.4 2.5 2.5 5.1-5.1 1.4 1.4Z"/></svg><p><b>Verified Property Listings</b><span>We check RERA and approvals before a project goes live, and verify owners&rsquo; documents before we list their homes.</span></p></div>
 <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M12 11.5c-3.3 0-6 1.8-6 4.5V19h12v-3c0-2.7-2.7-4.5-6-4.5ZM5 12.5c-2.2 0-4 1.2-4 3V18h3.5v-2c0-1.3.5-2.5 1.4-3.4A6 6 0 0 0 5 12.5Zm14 0a6 6 0 0 0-.9.1c.9.9 1.4 2.1 1.4 3.4v2H23v-2.5c0-1.8-1.8-3-4-3Z"/></svg><p><b>Expert Guidance</b><span>Honest advice on price, builder track record, approvals, e-Khata, stamp duty and home loans, in plain words.</span></p></div>
@@ -520,6 +532,7 @@ body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,
 <div class="flegal"><span>© MahaVruksha Realty and Developers. All rights reserved.</span><span><a href="#privacy">Privacy Policy</a> · <a href="#admin" id="adm">Admin</a></span></div></footer>
 <dialog id="dlg"><div class="dp" id="dbody"></div></dialog>
 <div id="vm" hidden role="dialog" aria-label="Vruksha Mitra chat"><div class="vm-top"><div class="vm-av">🌳</div><div><b>Vruksha Mitra</b><small>MahaVruksha property guide</small></div><button class="vm-x" id="vmx" aria-label="Close chat">×</button></div>
+<div class="vm-kbar"><span>Know before you buy:</span><button data-vmt="approvals">Approvals</button><button data-vmt="khata">e-Khata</button><button data-vmt="stamp">Stamp duty</button><button data-vmt="loan">Home loans</button><button data-vmt="more" class="vm-more">More…</button></div>
 <div class="vm-log" id="vmlog" aria-live="polite"></div>
 <form class="vm-in" onsubmit="return false"><input id="vmt" placeholder="Type your answer or question..." maxlength="200" autocomplete="off"><button class="btn" id="vmsend">Send</button></form>
 <div class="vm-dis">Guidance only, not financial advice. Prices are indicative and change over time. Typed questions may be answered by AI; don't type personal details.</div></div>
@@ -888,7 +901,7 @@ b.innerHTML=`<div class="note">Signed in as ${esc(user.email)}. Saved properties
 let curImg="";
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw")$("#lg").click()});
 document.addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);
-if(!g(".dd"))document.querySelectorAll("details.dd[open]").forEach(d=>d.open=false);
+if(!g(".dd"))document.querySelectorAll("details.dd[open]").forEach(d=>d.open=false);else document.querySelectorAll("details.dd[open]").forEach(d=>{if(d!==g(".dd"))d.open=false}); // only one filter list open at a time
 if(!g(".q"))sugHide();
 if(g(".locclr")){locSet(g(".loc"),[]);return}
 if(g(".locok")){g(".loc").open=false;return}
@@ -1029,6 +1042,7 @@ let qsKey="";function qsFill(){if(qsKey||!(window.MV_AREAS||[]).length)return;qs
 let wasAway=false,pendingJoin="";
 function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
 const jumpTo=el=>{if(el)el.scrollIntoView({behavior:Math.abs(el.getBoundingClientRect().top)>innerHeight*2.5?"instant":"smooth",block:"start"})}; // far away: jump at once (a long smooth scroll takes seconds on phones)
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.dd")&&d.open)document.querySelectorAll("details.dd[open]").forEach(x=>{if(x!==d)x.open=false})},true);
 const showRes=()=>jumpTo($("#home .main>.bar")); // lands on "13 properties for sale", not on the group-deal panels above it on phones
 // "Properties" in the top menu opens the search box (Buy / Rent tabs and filters), not the results list
 let goSearch=false;const showSearch=()=>jumpTo($("#home .hero .sx"));
@@ -1132,7 +1146,7 @@ const r100=x=>Math.round(x/100)*100,r50=x=>Math.round(x/50)*50;
 const GOAL={invest:"long-term growth",rent:"rental income",self:"to live in",both:"growth + rent"};
 const hTxt=h=>h<3?"under 3 years":h<=5?"3–5 years":h<10?"5–10 years":"10+ years";
 const VMQ={
-budget:{q:"What is your total budget?",o:[["₹40 Lakh",4e6],["₹75 Lakh",7.5e6],["₹1 Cr",1e7],["₹1.5 Cr",1.5e7],["₹2 Cr",2e7],["₹3 Cr+",3e7]]},
+budget:{q:"What is your total budget?",o:[["Up to ₹30 Lakh",3e6],["₹40 Lakh",4e6],["₹50 Lakh",5e6],["₹75 Lakh",7.5e6],["₹1 Cr",1e7],["₹1.5 Cr",1.5e7],["₹2 Cr",2e7],["₹3 Cr+",3e7]]},
 purpose:{q:"What is your main goal with this property?",o:[["📈 Long-term growth","invest"],["💰 Rental income","rent"],["🏡 To live in","self"],["⚖️ Growth + rent","both"]]},
 type:{q:"Which type of property do you have in mind?",o:[["🏢 Apartment","Apartment"],["🌳 Plot","Plot"],["🏡 Villa","Villa"],["🌾 Farmland","Farmland"],["🏬 Commercial","Commercial"],["🤔 Not sure, suggest for me","suggest"]]},
 horizon:{q:"How long do you plan to keep it?",o:[["Under 3 years",2],["3–5 years",4],["5–10 years",7],["10+ years",12]]},
@@ -1168,8 +1182,34 @@ function vmOpts(list){VM.opts=list;const w=document.createElement("div");w.class
 w.innerHTML=list.map((o,i)=>o.href?`<a class="vm-o" href="${o.href}"${o.href.startsWith("tel:")?"":' target="_blank" rel="noopener"'}>${o.l}</a>`:`<button class="vm-o" data-vmo="${i}">${o.l}</button>`).join("");vmLog().appendChild(w)}
 function vmBot(html,opts){const gen=VM.gen;return new Promise(res=>{VM.busy=true;const d=vmBubble('<span class="vm-dots"><i></i><i></i><i></i></span>',"b");
 setTimeout(()=>{if(gen!==VM.gen)return;/* chat was closed: stop this conversation here */d.innerHTML=html;VM.busy=false;if(opts)vmOpts(opts);const L=vmLog();L.scrollTop=d.offsetHeight>L.clientHeight*.6?d.offsetTop-10:L.scrollHeight;res()},450)})}
-function vmAsk(k,pre){VM.step=k;return vmBot((pre?pre+"<br><br>":"")+VMQ[k].q,VMQ[k].o.map(([l,v])=>({l,a:()=>{vmClearOpts();vmUser(l);VM.s[k]=v;vmNext()}})))}
-function vmNext(pre){if(VM.s.purpose==="self"&&VM.s.horizon==null)VM.s.horizon=10;
+// Options that make sense together: goal decides the sensible property types, budget removes types
+// and parts of the city where nothing fits, so a customer can never pick a dead end.
+const VMT_GOAL={self:["Apartment","Villa","Plot"],rent:["Apartment","Villa","Commercial"],both:["Apartment","Villa","Commercial"]};
+const VMPL={Apartment:"apartments",Plot:"plots",Villa:"villas",Farmland:"farmland",Commercial:"commercial spaces"};
+const tArt=t=>t==="Apartment"?"an apartment":t==="Farmland"?"farmland":t==="Commercial"?"a commercial space":"a "+t.toLowerCase();
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const vmTypeNow=()=>VM.s.type==="suggest"?vmSuggest(VM.s)[0]:VM.s.type;
+function vmTypes(){const s=VM.s,g=VMT_GOAL[s.purpose]||["Apartment","Plot","Villa","Farmland","Commercial"];
+const fit=g.filter(x=>!s.budget||!vmScore({...s,zone:"Any",area:null},x,s.budget/1.08).tight);return{goal:g,fit,cut:g.filter(x=>!fit.includes(x))}}
+function vmZones(type){const s=VM.s;if(!s.budget||!type)return["North","East","South","West","Central"];
+return[...new Set(vmScore({...s,zone:"Any",area:null},type,s.budget/1.08).all.filter(a=>a.ok).map(a=>a.z))]}
+function vmQOpts(k,pre){const s=VM.s;let o=VMQ[k].o,note="";
+if(k==="type"){const {fit,cut}=vmTypes();o=o.filter(([,v])=>v==="suggest"||fit.includes(v));
+ if(s.purpose==="self")o=o.map(x=>x[1]==="Plot"?["🌳 Plot, to build my own home","Plot"]:x);
+ if(cut.length)note=cap(cut.map(x=>VMPL[x]).join(" and "))+" usually need more than "+fmt(s.budget)+", so I've left "+(cut.length===1&&cut[0]==="Farmland"?"it":"them")+" out."}
+if(k==="zone"){const ty=vmTypeNow(),zs=vmZones(ty);o=o.filter(([,v])=>v==="Any"||zs.includes(v));
+ if(ty&&zs.length<5)note="I've listed only the parts of the city where "+fmt(s.budget)+" buys "+tArt(ty)+"."}
+return{o,note}}
+// After an answer changes, drop later answers that no longer fit, and say why
+function vmCheck(k){const s=VM.s,m=[];
+if(s.type&&s.type!=="suggest"&&(k==="budget"||k==="purpose")){const {goal,fit}=vmTypes();
+ if(!fit.includes(s.type)){m.push(cap(VMPL[s.type])+(goal.includes(s.type)?" usually need more than "+fmt(s.budget):" aren't a good fit for "+GOAL[s.purpose])+", so let's choose the property type again.");s.type=null}}
+if(s.zone&&s.zone!=="Any"&&k!=="zone"&&s.type&&s.budget&&!vmZones(vmTypeNow()).includes(s.zone)){m.push(cap(s.zone)+" Bengaluru has no good options for "+tArt(vmTypeNow())+" at "+fmt(s.budget)+", so let's choose the area again.");s.zone=null;s.area=null}
+return m.length?m.join(" "):undefined}
+function vmAsk(k,pre){VM.step=k;let {o,note}=vmQOpts(k);if(pre&&/ again\./.test(pre))note="";
+return vmBot((pre?pre+"<br><br>":"")+VMQ[k].q+(note?`<div class="meta" style="margin-top:4px">${note}</div>`:""),o.map(([l,v])=>({l,a:()=>{vmClearOpts();vmUser(l);VM.s[k]=v;if(k==="horizon")VM.s.hAuto=false;vmNext(vmCheck(k))}})))}
+function vmNext(pre){if(VM.s.purpose!=="self"&&VM.s.hAuto){VM.s.horizon=null;VM.s.hAuto=false}
+if(VM.s.purpose==="self"&&VM.s.horizon==null){VM.s.horizon=10;VM.s.hAuto=true}
 const k=VMORDER.find(k=>VM.s[k]==null);return k?vmAsk(k,pre):vmAnalyze(pre)}
 
 // Understand free text like "I have 1cr, want a plot near airport for 10 years"
@@ -1206,7 +1246,7 @@ if(!got.length){
  if(/thank/i.test(t))return vmBot("You're welcome! 🙏 Our team is happy to help with site visits and paperwork too.",vmEnd());
  await vmBot("Sorry, I didn't quite get that. "+(VM.step&&VM.step!=="done"?"Please pick an option below or type your answer.":"You can change the budget, property type or area."));
  return VM.step==="done"?vmOpts(vmEnd()):vmNext()}
-got.forEach(k=>VM.s[k]=p[k]);if(p.area)VM.s.area=p.area;
+got.forEach(k=>VM.s[k]=p[k]);if(p.area)VM.s.area=p.area;if(p.horizon)VM.s.hAuto=false;
 const bits=[];if(p.budget)bits.push("budget <b>"+fmt(p.budget)+"</b>");if(p.purpose)bits.push("goal: "+GOAL[p.purpose]);
 if(p.type)bits.push(p.type==="suggest"?"I'll suggest the property type":"type: "+p.type);if(p.horizon)bits.push("holding "+hTxt(p.horizon));
 if(p.zone)bits.push(p.area?"area: "+p.area:p.zone==="Any"?"any part of the city":p.zone+" Bengaluru");
@@ -1233,16 +1273,16 @@ const src=type==="Farmland"?FARMS.map(f=>({...f,y:2,i:3,rate:f.p.map(x=>x*1e5)})
 const all=src.map(a=>{const size=net/((a.rate[0]+a.rate[1])/2),fit=size/IDEAL[type];
 return{...a,size,ok:size>=MIN[type]*.85,sc:wg*a.g+wy*a.y+wi*a.i+(s.zone&&s.zone!=="Any"&&a.z===s.zone?2.5:0)+(s.area===a.n?1.5:0)+Math.min(fit,1.5)*1.2-(fit>4?.8:0)}});
 const ok=all.filter(a=>a.ok).sort((x,y)=>y.sc-x.sc);
-return ok.length?{list:ok.slice(0,3),tight:false}:{list:all.sort((x,y)=>(y.z===s.zone)-(x.z===s.zone)||x.rate[0]-y.rate[0]).slice(0,2),tight:true}}
+return ok.length?{list:ok.slice(0,3),tight:false,all}:{list:[...all].sort((x,y)=>(y.z===s.zone)-(x.z===s.zone)||x.rate[0]-y.rate[0]).slice(0,2),tight:true,all}}
 
 async function vmAnalyze(pre){VM.step="done";const s=VM.s;let type=s.type,why="";
 if(type==="suggest")[type,why]=vmSuggest(s);
 const net=s.budget/1.08,{list,tight}=vmScore(s,type,net);
 const gl=g=>g>=8?"High":g>=6?"Good":"Steady",yl=a=>type==="Plot"||type==="Farmland"?"None (land)":a.y>=8?"Strong":a.y>=6?"Good":a.y>=4?"Moderate":"Low";
-let h=(pre?pre+"<br><br>":"")+`<b>📊 My analysis</b><div class="meta">${fmt(s.budget)} · ${type} · ${GOAL[s.purpose]} · ${hTxt(s.horizon)} · ${s.zone==="Any"?"any area":s.zone+" Bengaluru"}</div>`;
+let h=(pre?pre+"<br><br>":"")+`<b>📊 My analysis</b><div class="meta">${fmt(s.budget)} · ${type} · ${GOAL[s.purpose]}${s.hAuto?"":" · "+hTxt(s.horizon)} · ${s.area||(s.zone==="Any"?"any area":s.zone+" Bengaluru")}</div>`;
 if(why)h+=`<p>🤔 <b>My suggestion: ${type}.</b> ${why}</p>`;
 h+=tight?`<p>⚠️ ${fmt(s.budget)} is tight for ${type==="Apartment"?"an apartment":type==="Farmland"?"farmland":"a "+type.toLowerCase()} in Bengaluru. These are the most affordable options, but consider a bigger budget or another property type.</p>`
-:`<p>Based on growth drivers, infrastructure and what your budget buys, my top pick is <b>${list[0].n}</b>.</p>`;
+:(s.zone&&s.zone!=="Any"&&!list.some(a=>a.z===s.zone)?`<p>ℹ️ ${s.zone} Bengaluru has no good options for ${tArt(type)} at this budget, so these are the best nearby choices.</p>`:"")+`<p>Based on growth drivers, infrastructure and what your budget buys, my top pick is <b>${list[0].n}</b>.</p>`;
 h+=list.map((a,i)=>{const rt=type==="Farmland"?`₹${a.p[0]}–${a.p[1]} Lakh/acre`:`₹${N(r100(a.rate[0]))}–${N(r100(a.rate[1]))}/sq.ft`;
 const buys=type==="Apartment"?`about <b>${N(r50(a.size))} sq.ft</b> (${bhk(a.size)})`:type==="Plot"?`<b>${site(a.size)}</b>`:type==="Villa"?`about <b>${N(r50(a.size))} sq.ft</b> villa`:type==="Commercial"?`about <b>${N(r50(a.size))} sq.ft</b> shop/office`:`about <b>${(Math.round(a.size*4)/4).toFixed(2).replace(/\.?0+$/,"")} acre</b>`;
 return`<div class="vm-r"><h4>${i+1}. ${a.n}</h4><span class="vm-b hi">Growth: ${gl(a.g)}</span><span class="vm-b">Rent: ${yl(a)}</span><span class="vm-b">Risk: ${a.r}</span>
@@ -1253,19 +1293,21 @@ if(type==="Plot")tips.push("Buy only in approved layouts (BDA, BMRDA, BIAAPA or 
 if(type==="Farmland")tips.push("Since 2020 Karnataka allows non-farmers to buy agricultural land. Always check the RTC (pahani), mutation and road access.");
 if(type==="Commercial")tips.push("Pre-leased commercial usually earns 6–8% rent a year vs 2.5–4% for homes, but check the tenant and lease terms carefully.");
 if(s.purpose==="rent"&&(type==="Plot"||type==="Farmland"))tips.push("Land doesn't earn rent. If monthly income matters, a flat near a metro or IT hub earns about 3–4% a year.");
-if(s.horizon<=3&&(type==="Plot"||type==="Farmland"))tips.push("Land usually needs 5+ years to show strong growth. For a short hold, a ready flat is easier to sell.");
+if(!s.hAuto&&s.horizon<=3&&(type==="Plot"||type==="Farmland"))tips.push("Land usually needs 5+ years to show strong growth. For a short hold, a ready flat is easier to sell.");
 if(s.purpose!=="self"&&s.budget>=1.5e7&&!tight)tips.push(`With ${fmt(s.budget)} you could also split into two smaller properties (for example a plot in a growth area and a flat near the metro) to spread risk.`);
 h+=`<p>💡 <b>Tips</b></p><ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`;
-const keys=list.flatMap(a=>a.k||[]),pool=(demo?SAMPLE:props).filter(p=>p.listing==="Buy"&&p.type===type&&p.price<=s.budget*1.1);
-const hit=p=>keys.some(k=>(p.loc+" "+p.city+" "+p.title).toLowerCase().includes(k))?1:0,ml=pool.sort((a,b)=>hit(b)-hit(a)).slice(0,3);
-h+=ml.length?`<div class="vm-r"><b>🏠 Matching listings on our site${demo?" (samples)":""}</b>${ml.map(p=>`<div class="vm-l"><span>${esc(p.title)}<br><span class="meta">${esc(p.loc)}, ${esc(p.city)} · ${fmtP(p)}</span></span><button class="vm-o" data-vmopen="${esc(p.id)}">View</button></div>`).join("")}</div>`
+const keys=list.flatMap(a=>a.k||[]),hi=s.budget>=3e7?Infinity:s.budget*1.1,lo=s.budget>=1e7?s.budget*.4:0;
+const pool=(demo?SAMPLE:props).filter(p=>p.listing==="Buy"&&p.type===type&&p.price>0&&p.price<=hi&&p.price>=lo);
+const hit=p=>keys.some(k=>(p.loc+" "+p.city+" "+p.title).toLowerCase().includes(k))?1:0,ml=pool.sort((a,b)=>hit(b)-hit(a)||b.price-a.price).slice(0,3);
+h+=ml.length?`<div class="vm-r"><b>🏠 ${ml.some(hit)?"Matching listings on our site":"Other "+VMPL[type]+" in your budget on our site"}${demo?" (samples)":""}</b>${ml.map(p=>`<div class="vm-l"><span>${esc(p.title)}<br><span class="meta">${esc(p.loc)}, ${esc(p.city)} · ${fmtP(p)}</span></span><button class="vm-o" data-vmopen="${esc(p.id)}">View</button></div>`).join("")}</div>`
 :`<p class="meta">No matching listing on our site right now. Our team can find options in these areas for you.</p>`;
 h+=`<p class="meta">Prices are indicative ranges and growth is never guaranteed. Our team will check current rates, approvals and title with you before you decide.</p>`;
 VM.top=list.map(a=>a.n);VM.type=type;await vmBot(h);
-return vmBot(VM.saved?"Anything else you'd like to compare?":"📩 Would you like our expert to call you with matching properties in these areas? It's free, with no obligation.",vmEnd())}
+const alt=tight?vmTypes().fit.filter(x=>x!==type).slice(0,2).map(x=>({l:"🔁 Show "+VMPL[x]+" instead",a:()=>{vmClearOpts();vmUser("Show "+VMPL[x]+" instead");VM.s.type=x;vmNext(vmCheck("type"))}})):[];
+return vmBot(VM.saved?"Anything else you'd like to compare?":"📩 Would you like our expert to call you with matching properties in these areas? It's free, with no obligation.",vmEnd(alt))}
 
 // ----- Call-back request: saves a lead (name, mobile, answers) to Firebase for the admin -----
-function vmLeadStart(echo){if(echo!==false){vmClearOpts();vmUser("Yes, call me back")}
+function vmLeadStart(echo){if(echo!==false){vmClearOpts();vmUser("Please call me back")}
 if(VM.saved)return vmBot("We already have your request, "+esc(VM.lead.name)+". Our expert will call you soon. 🙏",vmEnd());
 if(!(db&&FB))return vmBot("Sorry, call-back requests aren't available right now. Please message us on WhatsApp or call +91-9980802017.",vmEnd());
 VM.lead={};VM.step="lname";return vmBot("Great! What's your name?",[{l:"Cancel",a:vmLeadCancel}])}
@@ -1296,10 +1338,18 @@ try{await FB.S.setDoc(FB.S.doc(db,"leads",L.phone+"_"+day),data);VM.saved=true;i
 catch(x){console.error("Lead save failed",x.code,x.message);if(gen!==VM.gen)return;VM.busy=false;VM.step=VM.top?"done":"";
  return vmBot(x.code==="permission-denied"?"It looks like we already have a request from this number today, so our team will call you soon. If not, please message us on WhatsApp.":"Sorry, I couldn't send that. Please check your internet, or message us on WhatsApp.",vmEnd())}}
 
-function vmEnd(){const s=VM.s,msg="Hello MahaVruksha, Vruksha Mitra suggested: "+(VM.top||[]).join(", ")+". My budget: "+(s.budget?fmt(s.budget):"-")+", "+(VM.type||s.type||"")+", goal: "+(GOAL[s.purpose]||"-")+". Please share options.";
-return[...(VM.saved?[]:[{l:"📩 Yes, call me back",a:vmLeadStart}]),{l:"📚 Costs & rules",a:vmTopics},{l:"💬 Talk to our expert on WhatsApp",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)},{l:"📞 Call us",href:"tel:+"+PHONE},
-{l:"Change budget",a:()=>vmRedo("budget","Change budget")},{l:"Change property type",a:()=>vmRedo("type","Change property type")},{l:"Change area",a:()=>vmRedo("zone","Change area")},
-{l:"Start over",a:()=>{vmClearOpts();vmUser("Start over");VM.s={};VM.step="";vmNext("Sure, let's start fresh.")}}]}
+function vmEnd(extra){const s=VM.s,msg="Hello MahaVruksha, Vruksha Mitra suggested: "+(VM.top||[]).join(", ")+". My budget: "+(s.budget?fmt(s.budget):"-")+", "+(VM.type||s.type||"")+", goal: "+(GOAL[s.purpose]||"-")+". Please share options.";
+const done=!!VM.top;
+return[...(extra||[]),...(VM.saved?[]:[{l:"📩 Yes, call me back",a:vmLeadStart}]),{l:"💬 WhatsApp our expert",href:"https://wa.me/"+PHONE+"?text="+encodeURIComponent(done?msg:"Hello MahaVruksha, I am looking for a property.")},{l:"📞 Call us",href:"tel:+"+PHONE},
+done?{l:"✏️ Change my answers",a:vmChange}:{l:"🌳 Suggest areas for my budget",a:()=>{vmClearOpts();vmUser("Suggest areas for my budget");vmNext()}},{l:"📚 Costs & rules",a:vmTopics},
+...(done?[{l:"🔄 Start over",a:()=>{vmClearOpts();vmUser("Start over");VM.s={};VM.step="";VM.top=null;VM.type=null;vmNext("Sure, let's start fresh.")}}]:[])]}
+function vmChange(){vmClearOpts();vmUser("Change my answers");const s=VM.s,o=[];
+o.push({l:"💰 Budget: "+fmt(s.budget),a:()=>vmRedo("budget","Change budget")},{l:"🎯 Goal: "+GOAL[s.purpose],a:()=>vmRedo("purpose","Change goal")},
+{l:"🏠 Type: "+(s.type==="suggest"?"suggested ("+VM.type+")":VM.type),a:()=>vmRedo("type","Change property type")});
+if(!s.hAuto)o.push({l:"⏳ Keep it: "+hTxt(s.horizon),a:()=>vmRedo("horizon","Change how long")});
+o.push({l:"📍 Area: "+(s.area||(s.zone==="Any"?"no preference":s.zone)),a:()=>vmRedo("zone","Change area")},
+{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");vmBot("Anything else I can help with?",vmEnd())}});
+return vmBot("Which answer would you like to change?",o)}
 // "Costs & rules": topics picked to match what the customer is buying
 const VMTOP={Apartment:["gst","stamp","loan","rera","metro","tds"],Plot:["approvals","khata","stamp","loan","metro","tds"],Villa:["rera","khata","gst","stamp","loan","tds"],
 Farmland:["farm","approvals","stamp","tds"],Commercial:["gst","stamp","rera","loan","tds"]};
@@ -1307,10 +1357,11 @@ const vmCurType=()=>VM.type||(VM.s.type!=="suggest"&&VM.s.type)||"";
 function vmTopicOpts(skip){const T=VMTOP[vmCurType()]||["approvals","khata","stamp","loan","gst","rera","metro","tds"];
 return[...T.filter(k=>k!==skip).map(k=>({l:KB_DEFAULT[k].t,a:()=>{vmClearOpts();vmUser(KB_DEFAULT[k].t);vmBot(kbAns(k),vmTopicOpts(k))}})),
 VM.step==="done"?{l:"↩ Back",a:()=>{vmClearOpts();vmUser("Back");vmBot("Anything else I can help with?",vmEnd())}}
+:VMORDER.some(k=>VM.s[k]!=null)?{l:"↩ Continue my questions",a:()=>{vmClearOpts();vmUser("Continue my questions");vmNext()}}
 :{l:"🌳 Suggest areas for my budget",a:()=>{vmClearOpts();vmUser("Suggest areas for my budget");vmNext()}}]}
 function vmTopics(echo){if(echo!==false){vmClearOpts();vmUser("Costs & rules")}const t=vmCurType();
 return vmBot(`📚 What would you like to know${t?" about buying "+(t==="Apartment"?"an apartment":t==="Farmland"?"farmland":"a "+t.toLowerCase()):" about buying property in Bengaluru"}?`,vmTopicOpts())}
-function vmRedo(k,l){vmClearOpts();vmUser(l);VM.s[k]=null;if(k==="zone")VM.s.area=null;VM.step="";vmNext()}
+function vmRedo(k,l){vmClearOpts();vmUser(l);VM.s[k]=null;if(k==="zone")VM.s.area=null;if(k==="horizon")VM.s.hAuto=false;VM.step="";vmNext()}
 
 // ----- AI answers: free Gemini through Firebase AI Logic, protected by App Check (Fraud Defense, formerly reCAPTCHA Enterprise).
 // Answers customers' own questions (any language) from the Costs & rules answers, area guide and listings.
