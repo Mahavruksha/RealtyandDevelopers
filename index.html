@@ -401,7 +401,7 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 10px}footer p{margin:0 0
 .bnbn{margin:16px 0 0;font-size:12.5px;color:var(--mut)}
 @media(max-width:900px){.bnbtop{grid-template-columns:1fr;gap:22px}.bnbsteps{grid-template-columns:1fr 1fr;gap:18px 0}.bnbsteps li{border-left:0;padding:0 12px 0 0}}
 @media(max-width:600px){.bnb{padding:34px 18px}.bnbsteps{grid-template-columns:1fr}.bnbsteps li{display:grid;grid-template-columns:36px 1fr;column-gap:12px}.bnbsteps svg{grid-row:span 2}.bnbcta .btn{flex:1 1 100%;text-align:center}.bnbst b{font-size:22px}}
-body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction{scroll-margin-top:84px}@media(max-width:1240px){#about,#sell,#why,#trust,#construction{scroll-margin-top:104px}}</style>
+body:not(.hv) #construction{display:none}#about,#sell,#why,#trust,#construction,.hero .sx{scroll-margin-top:84px}@media(max-width:1240px){#about,#sell,#why,#trust,#construction,.hero .sx{scroll-margin-top:104px}}</style>
 </head>
 <body class="hp">
 <div class="topbar"><div class="tb"><span class="r">K-RERA<span class="rl"> Agent Reg. No</span>: <b>PRM/KA/RERA/1251/446/AG/261103/008090</b></span><span class="tbx"><a id="tbr" href="https://share.google/CyGmuWKH6llvCCUhg" target="_blank" rel="noopener"><span class="st">★</span> 5.0 on Google · 65 reviews</a><a class="ph" href="tel:+919980802017">Call +91-99808 02017</a></span></div></div>
@@ -881,7 +881,7 @@ if(g("[data-fv]")){e.preventDefault();if(window.MVP){MVP.toggleFav(g("[data-fv]"
 else if(g(".sug [data-si]"))sugPick(+g(".sug [data-si]").dataset.si);
 else if(g("[data-open]")){e.preventDefault();openPage(g("[data-open]").dataset.open)}
 else if(g("#favclr")){if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Clear all? Tap again";return}try{localStorage.removeItem("mvFav")}catch(x){}cmpSel=null;favCount();render()}
-else if(g("#navp")){goBuy();if(location.hash==="#properties"){render();showRes()}}
+else if(g("#navp")){goBuy();goSearch=true;if(location.hash==="#properties"){render();showSearch();goSearch=false}}
 // Buy/Rent: on the home page it only switches the search form; on the listing pages it shows the results straight away
 else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));t.classList.add("on");F.listing=t.dataset.l;F.dev="";F.bud="";F.city="";setup();if(isStageTab(F.listing)){if(VIEW==="all"){render();showRes()}else location.hash="#properties"}else if(VIEW==="dev")location.hash="#properties";else if(VIEW==="all")render()}
 else if(g("#go")){F.dev="";placeQ($("#q").value);F.types=ddVals("#type");F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.beds=ddVals("#beds").map(Number);F.poss=ddVals("#poss");if(location.hash!=="#properties")location.hash="#properties";else{render();showRes()}}
@@ -1010,6 +1010,8 @@ let qsKey="";function qsFill(){if(qsKey||!(window.MV_AREAS||[]).length)return;qs
 let wasAway=false,pendingJoin="";
 function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
 const showRes=()=>$("#home .wrap").scrollIntoView({behavior:"smooth"});
+// "Properties" in the top menu opens the search box (Buy / Rent tabs and filters), not the results list
+let goSearch=false;const showSearch=()=>$("#home .hero .sx").scrollIntoView({behavior:"smooth",block:"start"});
 function route(){const h=location.hash,away=h==="#admin"||h==="#privacy";$("#home").hidden=away;$("#admin").hidden=h!=="#admin";$("#privacy").hidden=h!=="#privacy";if(h==="#admin")adminView();
 if(away){scrollTo(0,0);wasAway=true;document.title=TITLE0;return}
 // "Join group deal" on a project page links to /#join/<id>: open the join form once the listings have loaded
@@ -1020,7 +1022,7 @@ const dm=h.match(/^#developer\/([a-z0-9-]{1,40})$/),d=dm?devName(dm[1]):"",prev=
 VIEW=d?"dev":h==="#properties"?"all":h==="#shortlist"?"fav":h==="#about"?"about":h==="#sell"?"sell":"home";
 if(VIEW==="dev"){F.dev=d;if(d!==prevDev)F.city=""}else F.dev="";if(VIEW==="home"&&prev!=="home")qsReset();
 document.title=VIEW==="dev"?devLabel(d)+" projects in Bengaluru | MahaVruksha Realty and Developers":VIEW==="all"?"All properties | MahaVruksha Realty and Developers":VIEW==="fav"?"My shortlist | MahaVruksha Realty and Developers":VIEW==="about"?"About us | MahaVruksha Realty and Developers":VIEW==="sell"?"List your property | MahaVruksha Realty and Developers":TITLE0;
-render();navOn(h);if(VIEW==="about"||VIEW==="sell")scrollTo(0,0);else if(VIEW!=="home"&&(prev!==VIEW||d!==prevDev))showRes();else if(VIEW==="home"&&prev!=="home"&&h!=="#contact"&&h!=="#construction")scrollTo({top:0,behavior:"smooth"});if(h==="#construction")setTimeout(()=>$("#construction").scrollIntoView({behavior:"smooth"}),80)}
+render();navOn(h);if(VIEW==="about"||VIEW==="sell")scrollTo(0,0);else if(VIEW!=="home"&&(prev!==VIEW||d!==prevDev)){if(goSearch&&VIEW==="all")showSearch();else showRes();goSearch=false}else if(VIEW==="home"&&prev!=="home"&&h!=="#contact"&&h!=="#construction")scrollTo({top:0,behavior:"smooth"});if(h==="#construction")setTimeout(()=>$("#construction").scrollIntoView({behavior:"smooth"}),80)}
 document.addEventListener("change",e=>{if(e.target.id==="sp")$("#spl").firstChild.textContent=e.target.value==="Sell"?"Expected price":"Expected rent per month"});
 addEventListener("hashchange",route);
 // Underline the menu item for the page being shown
