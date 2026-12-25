@@ -41,6 +41,8 @@ const extra=(p,k)=>p[k]!=null?p[k]:(EXTRA[p.id]||{})[k]||"";
 const pmax=p=>num(p.priceMax)>num(p.price)?num(p.priceMax):num(p.price);
 const isRent=p=>p.listing==="Rent";
 const priceFrom=p=>!num(p.price)?"Price on request":isRent(p)?fmt(num(p.price))+" /month":"From "+fmt(num(p.price));
+// Expected monthly rent, only when entered in Admin
+const rentFact=p=>{const a=num(p.rentMin),b=num(p.rentMax);return isRent(p)||!a?"":fmt(a)+(b>a?" – "+fmt(b):"")+" a month*"+(p.stage&&p.stage!=="Ready to move"?" (once ready)":"")};
 const priceRange=p=>!num(p.price)?"Price on request":fmt(num(p.price))+(pmax(p)>num(p.price)?" – "+fmt(pmax(p)):"")+(isRent(p)?" /month":"");
 const bhk=p=>num(p.beds)?num(p.beds)+(num(p.bedsMax)>num(p.beds)?"–"+num(p.bedsMax):"")+" BHK":"";
 const size=p=>num(p.area)?N(num(p.area))+(num(p.areaMax)>num(p.area)?" – "+N(num(p.areaMax)):"")+" sq.ft":"";
@@ -61,7 +63,7 @@ const dayLabel=s=>isDay(s)?+s.slice(8)+" "+MON[+s.slice(5,7)-1]+" "+s.slice(0,4)
 const offerTill=p=>offer(p)&&isDay(p.offerEnd)?` <small>· valid till ${dayLabel(p.offerEnd)}</small>`:"";
 function ogDesc(p){return (offer(p)?"🎉 "+offer(p)+". ":"")+[[bhk(p),typeLabel(p)].filter(Boolean).join(" "),size(p),place(p)].filter(Boolean).join(" · ")+"."+(devName(p)?" By "+devName(p)+".":"")+" Call or WhatsApp MahaVruksha Realty and Developers: "+PHONE_TXT+"."}
 // Changes to these fields change the page file or its preview picture (used to tell the admin a page needs uploading again)
-function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""])+(offer(p)?"|"+offer(p):"")+"|d2";
+function sig(p){const s=JSON.stringify([pslug(p),p.title,p.listing,num(p.price),num(p.priceMax),p.loc,p.city,p.type,num(p.beds),num(p.bedsMax),num(p.area),num(p.areaMax),p.dev||"",p.stage||"",p.img||""])+(offer(p)?"|"+offer(p):"")+(rentFact(p)?"|r"+rentFact(p):"")+"|d2";
 let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 const waText=p=>"Hello MahaVruksha, I am interested in "+p.title+" ("+place(p)+"). Please share the price list, floor plans and site-visit details.\n"+pageUrl(p);
 const waLink=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
@@ -282,7 +284,7 @@ async function fillAreaLink(p){await needAreas();const a=areaOf(p),el=document.g
 function body(p){
 const ph=photos(p),cf=configs(p),am=amenities(p),appr=(p.approvals||[]).filter(Boolean),d=String(p.desc||"").trim();
 const rera=(d.match(/K-RERA:\s*([^\n]+?)(?:\.\s|\.$|\n|$)/)||[])[1]||"";
-const facts=[["Price",priceRange(p)],["Configuration",bhk(p)?bhk(p)+" "+(p.type||""):p.type||""],["Size",size(p)],["Possession",possLabel(p)],["Location",place(p)],["Developer",devName(p)],["Approvals",appr.join(", ")]].filter(f=>f[1]);
+const facts=[["Price",priceRange(p)],["Expected rent",rentFact(p)],["Configuration",bhk(p)?bhk(p)+" "+(p.type||""):p.type||""],["Size",size(p)],["Possession",possLabel(p)],["Location",place(p)],["Developer",devName(p)],["Approvals",appr.join(", ")]].filter(f=>f[1]);
 const opt=cf.map(r=>r[0]).filter(Boolean);
 return `<nav class="crumb sans"><a href="/">Home</a> › <a href="/#properties">Properties</a>${devName(p)?` › <a href="/#developer/${esc(slug(devName(p)))}">${esc(devName(p))}</a>`:""} › <span>${esc(p.title)}</span></nav>${backSearch()}
 <div class="pgrid"><div class="pmain">
@@ -293,7 +295,7 @@ ${ph.length>1?`<div class="thumbs">${ph.map((s,i)=>`<button type="button" class=
 <div class="pr">${esc(priceFrom(p))}</div>${pmax(p)>num(p.price)?`<div class="sans mut">${esc(priceRange(p))}</div>`:""}${offer(p)?`<div class="offer sans">🎉 ${esc(offer(p))}${offerTill(p)}</div>`:""}
 <div class="badges sans">${p.listing?`<span>${isRent(p)?"For rent":"For sale"}</span>`:""}${p.type?`<span>${esc(p.type)}</span>`:""}${possLabel(p)&&p.stage!=="Ready to move"?`<span>🔑 Possession ${esc(possLabel(p))}</span>`:""}${appr.map(a=>`<span class="ok">✓ ${esc(a)} approved</span>`).join("")}</div>
 ${stageNote(p)?`<div class="note sans">${esc(stageNote(p))}</div>`:""}</div>
-<div class="facts sans">${facts.map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join("")}</div>
+<div class="facts sans">${facts.map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join("")}</div>${rentFact(p)?`<p class="sans" style="font-size:13px;color:var(--mut);margin:8px 0 0">* Expected rent is indicative and not guaranteed. It depends on the unit, furnishing and demand.</p>`:""}
 <section><h2>Configurations &amp; prices</h2><div class="tw"><table class="sans"><tr><th>Home type</th><th>Size</th><th>Price</th></tr>${cf.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1]||"–")}</td><td>${esc(r[2]||"Call for price")}</td></tr>`).join("")}</table></div>
 <div class="mut sans small">${isRent(p)?"Rent per month; deposit and maintenance as agreed with the owner.":"Prices are starting prices published by the developer and can change. GST, stamp duty, registration and other charges are extra unless stated."}</div></section>
 ${whyList(p).length?`<section><h2>Why buy here</h2><ul class="why sans">${whyList(p).map(a=>`<li>${esc(a)}</li>`).join("")}</ul></section>`:""}

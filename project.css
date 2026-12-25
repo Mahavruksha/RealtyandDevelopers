@@ -25,9 +25,10 @@ main{max-width:1200px;margin:auto;padding:14px 4vw 40px}
 .crumb{font-size:13px;color:var(--mut);margin:6px 0 14px}.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{color:var(--g)}
 .bks{display:inline-block;margin:-6px 0 14px;padding:8px 14px;border:1px solid var(--g);border-radius:14px;line-height:1.4;color:var(--g);text-decoration:none;font-size:13px;background:#fff}.bks:hover{background:var(--g);color:#fff}
 .bkr{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}.bkr .bks{margin:0}.bks2{border-color:var(--line);color:var(--ink)}
-/* Search panel in the left margin (wide screens only; the page content is 1200px wide) */
+/* Search panel on the left of the page (laptops and computers, 1240px and wider). The page moves right just enough to make room.
+   It stays in view while scrolling and stops above the footer. Smaller screens show the same search as a line on top. */
 .srail{display:none}
-@media(min-width:1600px){.srail+.totop{display:none}.srail{display:flex;flex-direction:column;gap:8px;position:fixed;top:120px;left:max(16px,calc((100vw - 1200px)/2 + 4vw - 250px));width:220px;max-height:calc(100vh - 140px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(15,74,50,.08);z-index:4}
+@media(min-width:1240px){main:has(>.srail){margin-left:max(calc((100% - 1200px)/2),calc(256px - 4vw));margin-right:auto;padding-right:min(4vw,calc(24px + max(0px,(100vw - 1500px)*.4)))}.srail+.totop{display:none}.srail{display:flex;flex-direction:column;gap:8px;position:sticky;float:left;top:104px;margin-left:-236px;width:212px;box-sizing:border-box;max-height:calc(100vh - 140px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(15,74,50,.08);z-index:4}
 .bkr.hasrail{display:none}.srh{font:400 19px var(--hd);color:var(--navy)}.src{font-size:13px;color:var(--mut)}
 .srchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}.srchips span{border:1px solid var(--g);background:var(--soft);color:var(--g);border-radius:20px;padding:4px 10px;font-size:12.5px}
 .srb{display:block;text-align:center;padding:9px 10px;border-radius:12px;background:var(--g);color:#fff;text-decoration:none;font-size:13.5px;border:1px solid var(--g)}.srb.o{background:#fff;color:var(--ink);border-color:var(--line)}.srb:hover{filter:brightness(1.05)}.srb.o:hover{border-color:var(--g);color:var(--g)}}
