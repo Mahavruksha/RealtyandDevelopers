@@ -1000,7 +1000,7 @@ $("#navp").addEventListener("click",()=>{if(F.group){F.group=false;if(location.h
 $("#navh").addEventListener("click",()=>{if(location.hash===""||location.hash==="#")scrollTo({top:0,behavior:"smooth"})});
 addEventListener("pageshow",e=>{if(e.persisted){goBuy();qsReset();render()}});
 addEventListener("storage",e=>{if(e.key==="mvFav"||e.key==="mvRecent")render()}); // shortlist changed on a project page in another tab
-const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Projects","Ample Infracon","Trifecta Projects"];
+const DEV=["Sobha","Casagrand","Meda Constructions","Mukunda Developers","Nambiar Builders","Mana Projects","Ample Infracon","Trifecta Projects","Urbanrise"];
 // Builder logos (cut from the builders' own brochures) in assets/logos/. A builder without a logo file shows its initials and name.
 const DEV_LOGO={"Casagrand":"assets/logos/casagrand.png","Meda Constructions":"assets/logos/meda-constructions.png","Nambiar Builders":"assets/logos/nambiar-builders.png","Ample Infracon":"assets/logos/ample-infracon.png"};
 $("#trk").innerHTML=DEV.map(n=>`<button type="button" data-d="${n}" aria-label="Projects by ${n}"${DEV_LOGO[n]?' class="hl"':""}>${DEV_LOGO[n]?`<img src="${DEV_LOGO[n]}" alt="${n} logo" loading="lazy">`:`<i aria-hidden="true">${n.split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase()}</i><span>${n}</span>`}</button>`).join("");
