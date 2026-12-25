@@ -443,12 +443,12 @@ function fromFs(v){if(!v)return null;if("stringValue" in v)return v.stringValue;
 if("arrayValue" in v)return (v.arrayValue.values||[]).map(fromFs);if("mapValue" in v){const o={};for(const k in v.mapValue.fields||{})o[k]=fromFs(v.mapValue.fields[k]);return o}return null}
 // Same city spelling as the home page (Bangalore -> Bengaluru), see cityName in index.html
 const CITY={bangalore:"Bengaluru",bengalore:"Bengaluru",bengalooru:"Bengaluru",banglore:"Bengaluru",blr:"Bengaluru",bengaluru:"Bengaluru",mysore:"Mysuru",mangalore:"Mangaluru",hubli:"Hubballi",belgaum:"Belagavi",gulbarga:"Kalaburagi",tumkur:"Tumakuru",shimoga:"Shivamogga"};
-function docToProp(d){const o={};for(const k in d.fields||{})o[k]=fromFs(d.fields[k]);if(!o.id)o.id=d.name.split("/").pop();const c=String(o.city||"").trim();o.city=CITY[c.toLowerCase()]||c;return o}
+function docToProp(d){const o={};for(const k in d.fields||{})o[k]=fromFs(d.fields[k]);if(!o.id)o.id=d.name.split("/").pop();const c=String(o.city||"").trim();o.city=CITY[c.toLowerCase()]||c;return window.MV_prep?window.MV_prep(o):o}
 const fsBase=()=>typeof firebaseConfig!=="undefined"&&firebaseConfig.projectId&&!String(firebaseConfig.apiKey).startsWith("PASTE")?"https://firestore.googleapis.com/v1/projects/"+firebaseConfig.projectId+"/databases/(default)/documents/properties":"";
 const fsRoot=()=>fsBase().replace(/\/properties$/,"");
 async function fetchOne(id){const b=fsBase();if(!b)return undefined;const r=await fetch(b+"/"+encodeURIComponent(id)+"?key="+firebaseConfig.apiKey);if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);const p=docToProp(await r.json());return inSite(p)?p:null}
-// Only the projects the public website shows (see MV_SITE_CITY in areas.js)
-const inSite=p=>typeof window.MV_inSite!=="function"||window.MV_inSite(p);
+// Only the projects the public website shows (see MV_SITE_CITY and MV_show in areas.js)
+const inSite=p=>typeof window.MV_show!=="function"||window.MV_show(p);
 async function fetchAll(){const b=fsBase();if(!b)return [];let out=[],tok="";do{const r=await fetch(b+"?pageSize=300&key="+firebaseConfig.apiKey+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();out=out.concat((j.documents||[]).map(docToProp));tok=j.nextPageToken||""}while(tok);return out.filter(inSite)}
 
 // ---------- Running on a project page ----------
