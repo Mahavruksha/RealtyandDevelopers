@@ -368,6 +368,7 @@ footer h3{font:400 20px var(--hd);color:#fff;margin:0 0 10px}footer p{margin:0 0
 .qs .loc .ck{font-size:14px;margin:0}.qs .loc .ck input{width:16px;height:16px;min-height:0;padding:0;accent-color:var(--g)}
 .loc .ddp{width:min(340px,88vw);max-height:min(340px,48vh);overscroll-behavior:contain;text-align:left}
 .loc .lz{border-top:1px solid var(--line);padding:2px 0}.loc .lzh{font-weight:700}.loc .lza{padding-left:24px;white-space:normal}.loc .ck input{flex:none}
+.loc .ck>span{flex:1;min-width:0}.loc .ck em{flex:none;font:600 12px var(--tx);color:var(--mut)}.loc .l0>span{color:var(--mut)}.lsel{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}.lsel[hidden]{display:none}.lsel .fch{padding:3px 10px;font-size:12.5px;text-align:left}.lsel .fch span{display:inline;flex:none}
 .loc .locbar{position:sticky;bottom:-8px;display:flex;justify-content:space-between;gap:8px;background:var(--card);padding:8px 0;border-top:1px solid var(--line)}
 .loc .locbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px var(--tx);cursor:pointer}.loc .locbar .locok{background:var(--g);border-color:var(--g);color:#fff}
 .qs .dd summary{border:0;background:transparent;padding:2px 0;font:600 16px var(--tx);color:var(--ink);border-radius:0;text-overflow:ellipsis}
@@ -594,10 +595,17 @@ const ZONES=["East","West","North","South","Central"];
 const zoneName=z=>z+" Bengaluru";
 const zoneAreas=z=>(window.MV_AREAS||[]).filter(a=>a.z===z).map(a=>a.n).sort((x,y)=>x.localeCompare(y));
 const locNames=d=>[...d.querySelectorAll("input[data-a]:checked")].map(i=>i.value);
-function locLabel(names){const left=new Set(names),out=[];ZONES.forEach(z=>{const L=zoneAreas(z);if(L.length&&L.every(n=>left.has(n))){out.push(zoneName(z));L.forEach(n=>left.delete(n))}});out.push(...left);return out.length>2?out[0]+" +"+(out.length-1)+" more":out.join(" · ")}
-function locSync(d){d.querySelectorAll("input[data-z]").forEach(h=>{const L=[...h.closest(".lz").querySelectorAll("input[data-a]")],n=L.filter(i=>i.checked).length;h.checked=n===L.length;h.indeterminate=n>0&&n<L.length});d.querySelector("summary").textContent=locLabel(locNames(d))||d.dataset.t}
+// The picked locations as separate items: a whole side of the city is one item, every other area is its own. names = the areas it covers
+function locItems(names){const left=new Set(names),out=[];ZONES.forEach(z=>{const L=zoneAreas(z);if(L.length&&L.every(n=>left.has(n))){out.push({t:zoneName(z),names:L});L.forEach(n=>left.delete(n))}});left.forEach(n=>out.push({t:n,names:[n]}));return out}
+const locLabel=names=>{const L=locItems(names);return L.length>2?L.length+" locations":L.map(x=>x.t).join(", ")};
+function locSync(d){d.querySelectorAll("input[data-z]").forEach(h=>{const L=[...h.closest(".lz").querySelectorAll("input[data-a]")],n=L.filter(i=>i.checked).length;h.checked=n===L.length;h.indeterminate=n>0&&n<L.length});const names=locNames(d);d.querySelector("summary").textContent=locLabel(names)||d.dataset.t;
+const s=d.querySelector(".lsel");if(s){s.hidden=!names.length;s.innerHTML=locItems(names).map(x=>`<button type="button" class="fch lx" data-lx="${esc(x.t)}" aria-label="Remove ${esc(x.t)}">${esc(x.t)}<span aria-hidden="true">✕</span></button>`).join("")}if(d.open)locCount(d)}
+// Projects per place (in the open Buy / Rent / stage tab), and on the Properties page the result of the whole search
+function locCount(d){const all=(demo?SAMPLE:props).filter(inTab),names=locNames(d),ok=d.querySelector(".locok");
+d.querySelectorAll("[data-ln]").forEach(e=>{const L=e.dataset.lz?zoneAreas(e.dataset.ln):[e.dataset.ln],n=loading?0:all.filter(p=>inAreas(p,L)).length;e.textContent=loading?"":n;e.closest(".ck").classList.toggle("l0",!loading&&!n)});
+if(!ok)return;if(d.id!=="locF"||VIEW!=="all"||loading){ok.textContent="Done";return}const keep=F.areas;F.areas=names;const n=list().length;F.areas=keep;ok.textContent="Show "+n+" propert"+(n===1?"y":"ies")}
 function locSet(d,names){d.querySelectorAll("input[data-a]").forEach(i=>i.checked=names.includes(i.value));locSync(d)}
-const locBoxes=()=>ZONES.filter(z=>zoneAreas(z).length).map(z=>`<div class="lz"><label class="ck lzh"><input type="checkbox" data-z="${z}"> ${zoneName(z)} (all)</label>${zoneAreas(z).map(n=>`<label class="ck lza"><input type="checkbox" data-a value="${esc(n)}"> ${esc(n)}</label>`).join("")}</div>`).join("")+`<div class="meta" style="padding:6px 2px">Tirupati: projects coming soon</div><div class="locbar"><button type="button" class="locclr">Clear</button><button type="button" class="locok">Done</button></div>`;
+const locBoxes=()=>'<div class="lsel" hidden></div>'+ZONES.filter(z=>zoneAreas(z).length).map(z=>`<div class="lz"><label class="ck lzh"><input type="checkbox" data-z="${z}"> <span>${zoneName(z)} (all)</span><em data-ln="${z}" data-lz="1"></em></label>${zoneAreas(z).map(n=>`<label class="ck lza"><input type="checkbox" data-a value="${esc(n)}"> <span>${esc(n)}</span><em data-ln="${esc(n)}"></em></label>`).join("")}</div>`).join("")+`<div class="meta" style="padding:6px 2px">Tirupati: projects coming soon</div><div class="locbar"><button type="button" class="locclr">Clear</button><button type="button" class="locok">Done</button></div>`;
 const apprBoxes=()=>APPROVALS.map(a=>`<label class="ck"><input type="checkbox" value="${esc(a)}"> ${esc(a)}</label>`).join("");
 function ddLabel(d){if(!d)return;const c=d.querySelectorAll("input:checked"),n=c.length;d.querySelector("summary").textContent=n===1&&d.classList.contains("multi")?c[0].parentNode.textContent.trim():d.dataset.t+(n?" ("+n+")":"")}
 const ddVals=id=>[...document.querySelectorAll(id+" input:checked")].map(i=>i.value);
@@ -627,6 +635,10 @@ const APPROVALS=["RERA","BDA","BMRDA","BBMP","BIAAPA","TUDA","DTCP"]; // add or 
 const RENTY={Apartment:[3,4],Villa:[2.5,3.5],"Independent House / Building":[2.5,3.5],Commercial:[6,8]};
 const RENTF=[["","Rental income"],["15000","₹15k+ a month"],["25000","₹25k+ a month"],["50000","₹50k+ a month"],["100000","₹1 Lakh+ a month"],["200000","₹2 Lakh+ a month"]];
 const areaFor=p=>window.MVP&&MVP.areaOf?MVP.areaOf(p):null;
+// Every area a listing's locality or name mentions: "Budigere Road, Whitefield" is found under Budigere Cross and under Whitefield
+const areaCache=new Map();
+function areasFor(p){const s=[p.loc,p.title,p.city].join("|").toLowerCase();let r=areaCache.get(s);if(!r){r=areaFor(p)?(window.MV_AREAS||[]).filter(a=>(a.k||[]).some(k=>s.includes(k))):[];if((window.MV_AREAS||[]).length)areaCache.set(s,r)}return r}
+const inAreas=(p,names)=>areasFor(p).some(a=>names.includes(a.n));
 function rentYld(type,y){const r=RENTY[type];if(!r)return null;const d=type==="Apartment"&&y?(y>=8?.5:y<=4?-.5:0):0;return[r[0]+d,r[1]+d]}
 // Rent entered in Admin ("Expected rent a month") is used as it is, also for "Price on request" projects; otherwise it is estimated.
 const rentOwn=p=>!!p&&p.listing!=="Rent"&&+p.rentMin>0;
@@ -736,7 +748,7 @@ return `<div class="bar" style="margin-top:30px"><h2>Explore Bengaluru localitie
 const ZCOL={North:"#1f6b45",East:"#2a6cab",South:"#b06a1c",West:"#7a559f",Central:"#5b6b62"};
 function zoneStats(){const A=window.MV_AREAS||[],avg=(L,k)=>Math.round(L.reduce((n,a)=>n+a[k],0)/L.length*10),all=(demo?[]:props).filter(p=>p.listing==="Buy"&&p.stage!=="Upcoming");
 return ZONES.map(z=>{const L=A.filter(a=>a.z===z);if(!L.length)return null;const top=[...L].sort((x,y)=>y.g-x.g||y.i-x.i)[0];
-return{z,g:avg(L,"g"),y:avg(L,"y"),i:avg(L,"i"),top,L,n:all.filter(p=>(areaFor(p)||{}).z===z).length}}).filter(Boolean).sort((a,b)=>b.g-a.g)}
+return{z,g:avg(L,"g"),y:avg(L,"y"),i:avg(L,"i"),top,L,n:all.filter(p=>areasFor(p).some(a=>a.z===z)).length}}).filter(Boolean).sort((a,b)=>b.g-a.g)}
 const gWord=g=>g>=80?"High":g>=60?"Good":"Steady";
 let zKey="";function renderZones(){const S=zoneStats();$("#growth").hidden=!S.length;const k=JSON.stringify(S.map(s=>[s.z,s.g,s.n]));if(!S.length||k===zKey)return;zKey=k;const C=2*Math.PI*42;
 const bar=(l,v,c)=>`<span>${l}</span><i><u style="width:${v}%;background:${c}"></u></i><span>${v}</span>`;
@@ -752,7 +764,7 @@ return [...G.entries()].sort((a,b)=>(a[0]==="~")-(b[0]==="~")||b[1].length-a[1].
 return `<a class="dt" href="#developer/${devSlug(d)}"><div class="img" style="${pic?`background-image:url('${imgSrc(pic)}')`:""}">${pic?"":"🏙️"}</div><div class="cb"><h3>${esc(devLabel(d))}${d==="~"?" projects":""}</h3><div class="meta">${L.length} propert${L.length==1?"y":"ies"} · from ${min}</div><div class="meta">${esc(locs.slice(0,3).join(", "))}${locs.length>3?" and more":""}</div><div class="go">View projects →</div></div></a>`}).join("")}
 function list(){let a=(demo?SAMPLE:props).filter(inTab);
 const q=normPlace(F.q).split(/[\s,]+/).filter(Boolean);if(q.length)a=a.filter(p=>{const h=normPlace([p.title,p.city,p.loc,p.dev].join(" "));return q.every(w=>h.includes(w))});
-if(F.areas.length&&window.MVP&&MVP.areaOf)a=a.filter(p=>F.areas.includes((MVP.areaOf(p)||{}).n));if(F.types.length)a=a.filter(p=>F.types.includes(p.type));if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
+if(F.areas.length)a=a.filter(p=>inAreas(p,F.areas));if(F.types.length)a=a.filter(p=>F.types.includes(p.type));if(F.group)a=a.filter(p=>p.group);if(F.appr.length)a=a.filter(p=>(p.approvals||[]).some(x=>F.appr.includes(x)));if(F.dev)a=a.filter(p=>F.dev==="~"?!p.dev:p.dev===F.dev);if(F.city)a=a.filter(p=>cityName(p.city)===F.city);
 if(F.beds.length)a=a.filter(bedsOk);if(F.poss.length&&F.listing!=="Rent")a=a.filter(possOk);if(F.bud){const[l,h]=F.bud.split("-").map(Number);a=a.filter(p=>pmax(p)>=l&&p.price<=h)}
 if(F.rent&&F.listing!=="Rent")a=a.filter(p=>{const r=rentEst(p);return r&&r.mid>=+F.rent});
 a.sort((x,y)=>F.sort==="lo"?x.price-y.price:F.sort==="hi"?y.price-x.price:(y.t||0)-(x.t||0));return a}
@@ -962,7 +974,8 @@ document.addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);
 if(!g(".dd"))document.querySelectorAll("details.dd[open]").forEach(d=>d.open=false);else document.querySelectorAll("details.dd[open]").forEach(d=>{if(d!==g(".dd"))d.open=false}); // only one filter list open at a time
 if(!g(".q"))sugHide();
 if(g(".locclr")){locSet(g(".loc"),[]);return}
-if(g(".locok")){g(".loc").open=false;return}
+if(g("[data-lx]")){const d=g(".loc"),it=locItems(locNames(d)).find(x=>x.t===g("[data-lx]").dataset.lx);if(it)locSet(d,locNames(d).filter(n=>!it.names.includes(n)));return}
+if(g(".locok")){const d=g(".loc");d.open=false;if(d.id==="locF"&&VIEW==="all"){F.areas=locNames(d);render();if(!wideScr())showRes()}return}
 if(g("[data-fv]")){e.preventDefault();if(window.MVP){MVP.toggleFav(g("[data-fv]").dataset.fv);favCount();render()}}
 else if(g(".sug [data-si]"))sugPick(+g(".sug [data-si]").dataset.si);
 else if(g("[data-open]")){e.preventDefault();openPage(g("[data-open]").dataset.open)}
@@ -971,7 +984,7 @@ else if(g("#navp")){goBuy();goSearch=true;if(location.hash==="#properties"){rend
 // Buy/Rent: on the home page it only switches the search form; on the listing pages it shows the results straight away
 else if(g(".tabs button")){document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));t.classList.add("on");F.listing=t.dataset.l;F.dev="";F.bud="";F.city="";setup();if(isStageTab(F.listing)){if(VIEW==="all"){render();showRes()}else location.hash="#properties"}else if(VIEW==="dev")location.hash="#properties";else if(VIEW==="all")render()}
 else if(g("#go")){F.dev="";placeQ($("#q").value);F.types=ddVals("#type");F.appr=[...document.querySelectorAll("#apprF input:checked")].map(x=>x.value);document.querySelectorAll("details.dd").forEach(d=>d.open=false);F.bud=$("#bud").value;F.rent=$("#rentF").value;F.beds=ddVals("#beds").map(Number);F.poss=ddVals("#poss");goSearch=wideScr();if(location.hash!=="#properties")location.hash="#properties";else{render();if(goSearch)showSearch();else showRes();goSearch=false}}
-else if(g(".fch")){const b=g(".fch"),k=b.dataset.rk,v=b.dataset.rv;if(Array.isArray(F[k]))F[k]=F[k].filter(x=>String(x)!==v);else F[k]="";fSync();render()}
+else if(g(".fch")){const b=g(".fch"),k=b.dataset.rk,v=b.dataset.rv;if(k==="areas"){const it=locItems(F.areas).find(x=>x.t===v);F.areas=F.areas.filter(n=>!it||!it.names.includes(n))}else if(Array.isArray(F[k]))F[k]=F[k].filter(x=>String(x)!==v);else F[k]="";fSync();render()}
 else if(g("#fclr")){const l=F.listing,s=F.sort;goBuy();F.listing=l;F.sort=s;fSync();render()}
 else if(g("#fmod")||g(".fsmod"))showSearch();
 else if(g(".fshare"))await fShare(g(".fshare"));
@@ -1070,14 +1083,16 @@ const all=demo?SAMPLE:props,hit=s=>{const h=normPlace(s);return w.every(x=>h.inc
 all.forEach(p=>{if(hit(p.title))out.push({k:"p",i:"🏢",t:p.title,s:[p.loc,p.city].filter(Boolean).join(", "),id:p.id})});
 const places=new Map();all.forEach(p=>{[[p.loc,cityName(p.city)],[cityName(p.city),""]].forEach(([a,b])=>{if(!a)return;const key=(a+"|"+b).toLowerCase();if(!places.has(key))places.set(key,{a,b,n:0});places.get(key).n++})});
 [...places.values()].filter(x=>hit(x.a+" "+x.b)).sort((x,y)=>y.n-x.n).forEach(x=>{const k=x.a.toLowerCase();if(seen.has(k))return;seen.add(k);out.push({k:"l",i:"📍",t:x.a+(x.b?", "+x.b:""),q:x.a,s:x.n+" propert"+(x.n==1?"y":"ies")})});
+const tab=all.filter(inTab),A=ZONES.map(z=>({t:zoneName(z),names:zoneAreas(z),h:zoneName(z)})).concat((window.MV_AREAS||[]).map(a=>({t:a.n,names:[a.n],h:a.n+" "+(a.k||[]).join(" ")}))).filter(x=>hit(x.h)).map(x=>({k:"a",i:"📍",t:x.t,names:x.names,n:tab.filter(p=>inAreas(p,x.names)).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n).slice(0,3).map(x=>({...x,s:x.n+" propert"+(x.n==1?"y":"ies")}));
 DEV.forEach(d=>{const n=all.filter(p=>p.dev===d).length;if(n&&hit(d))out.push({k:"d",i:"🏗️",t:d,s:n+" project"+(n==1?"":"s")})});
-const P=out.filter(x=>x.k==="p"),L=out.filter(x=>x.k==="l"),D=out.filter(x=>x.k==="d");sugL=[...D.slice(0,2),...L.slice(0,3),...P.slice(0,5)];sugI=-1;
+const P=out.filter(x=>x.k==="p"),L=out.filter(x=>x.k==="l"),D=out.filter(x=>x.k==="d");sugL=[...D.slice(0,2),...A,...L.filter(x=>!A.some(a=>a.t.toLowerCase()===String(x.q).toLowerCase())).slice(0,A.length?1:3),...P.slice(0,5)];sugI=-1;
 if(!sugL.length){sugHide();return}
 $("#sug").innerHTML=sugL.map((x,i)=>`<div data-si="${i}" role="option" id="sg${i}"><i>${x.i}</i><span>${esc(x.t)}</span><small>${esc(x.s)}</small></div>`).join("");$("#sug").hidden=false;$("#q").setAttribute("aria-expanded","true")}
 function sugMark(){document.querySelectorAll("#sug [data-si]").forEach((d,i)=>d.classList.toggle("on",i===sugI));if(sugI>=0){$("#q").setAttribute("aria-activedescendant","sg"+sugI);$("#sg"+sugI).scrollIntoView({block:"nearest"})}else $("#q").removeAttribute("aria-activedescendant")}
 function sugPick(i){const x=sugL[i];sugHide();if(!x)return;
 if(x.k==="p"){$("#q").value=x.t;openPage(x.id)}
 else if(x.k==="d"){$("#q").value="";const h="#developer/"+devSlug(x.t);if(location.hash===h)showRes();else location.hash=h}
+else if(x.k==="a"){locSet($("#locF"),[...locNames($("#locF")),...x.names]);$("#q").value="";$("#go").click()}
 else{locSet($("#locF"),[]);$("#q").value=x.q;$("#go").click()}}
 $("#q").addEventListener("input",sugBuild);$("#q").addEventListener("focus",sugBuild);
 $("#q").addEventListener("keydown",e=>{const open=!$("#sug").hidden;
@@ -1089,9 +1104,13 @@ function goBuy(){document.querySelectorAll(".tabs button").forEach(x=>x.classLis
 F={listing:"Buy",types:[],bud:"",beds:[],poss:[],q:"",areas:[],sort:"new",city:"",dev:"",appr:[],group:false,rent:""};setup();
 $("#q").value="";$("#sort").value="new";
 document.querySelectorAll("#apprF input").forEach(c=>c.checked=false);ddLabel($("#apprF"));locSet($("#locF"),[])}
-// A typed area or side ("Whitefield", "East Bengaluru") ticks it in the location picker; anything else is a text search
-function placeQ(v){v=String(v||"").trim();const l=v.toLowerCase(),a=(window.MV_AREAS||[]).find(a=>a.n.toLowerCase()===l),z=ZONES.find(z=>zoneName(z).toLowerCase()===l);
-if(a||z){locSet($("#locF"),a?[a.n]:zoneAreas(z));$("#q").value="";F.q=""}else F.q=v;
+// A typed area or side ("Whitefield", "East Bengaluru"), or several ("Whitefield, Hebbal"), is added to the location picker; anything else is a text search
+function placeFind(s,loose){const l=normPlace(s).trim(),A=window.MV_AREAS||[],a=A.find(a=>a.n.toLowerCase()===l),z=ZONES.find(z=>[z,zoneName(z)].some(x=>x.toLowerCase()===l));
+if(a)return[a.n];if(z)return zoneAreas(z);if(!loose||l.length<3)return null;const L=A.filter(a=>(a.k||[]).some(k=>k===l||l.includes(k)||(l.length>3&&k.startsWith(l))));return L.length?L.map(a=>a.n):null}
+function placeQ(v){v=String(v||"").trim();let hit=v?placeFind(v):null;
+if(v&&!hit){const parts=v.split(/\s*[,;]\s*|\s+and\s+/i).filter(x=>x&&normPlace(x)!=="bengaluru"),R=parts.map(x=>placeFind(x,parts.length>1));if(R.length&&R.every(Boolean))hit=R.flat();
+else if(!loading){const w=normPlace(v).split(/[\s,]+/).filter(Boolean),any=(demo?SAMPLE:props).some(p=>{const h=normPlace([p.title,p.city,p.loc,p.dev].join(" "));return w.every(x=>h.includes(x))});if(!any)hit=placeFind(v,true)}} // no project says "HSR", but Central Bengaluru covers it
+if(hit){locSet($("#locF"),[...locNames($("#locF")),...hit]);$("#q").value="";F.q=""}else F.q=v;
 F.areas=locNames($("#locF"))}
 // Home page quick search (4 fields) opens the Properties page with the full filters
 function qsGo(){const st=$("#qsS").value,sel=locNames($("#qsL"));goBuy();F.listing=st||"Buy";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.l===F.listing));setup();
@@ -1104,7 +1123,7 @@ let qsKey="";function qsFill(){if(qsKey||!(window.MV_AREAS||[]).length)return;qs
 let wasAway=false,pendingJoin="";
 function tryJoin(){if(!pendingJoin)return;const p=props.find(x=>x.id===pendingJoin);if(p){pendingJoin="";joinView(p.id)}}
 const jumpTo=el=>{if(el)el.scrollIntoView({behavior:Math.abs(el.getBoundingClientRect().top)>innerHeight*2.5?"instant":"smooth",block:"start"})}; // far away: jump at once (a long smooth scroll takes seconds on phones)
-document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.dd")&&d.open)document.querySelectorAll("details.dd[open]").forEach(x=>{if(x!==d)x.open=false})},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.dd")&&d.open)document.querySelectorAll("details.dd[open]").forEach(x=>{if(x!==d)x.open=false});if(d.matches&&d.matches("details.loc")&&d.open)locCount(d)},true);
 const showRes=()=>jumpTo($("#home .main>.bar")); // lands on "13 properties for sale", not on the group-deal panels above it on phones
 // "Properties" in the top menu opens the search box (Buy / Rent tabs and filters), not the results list
 let goSearch=false;const showSearch=()=>jumpTo($("#home .hero .sx"));
@@ -1117,7 +1136,7 @@ s.style.top=Math.max(0,Math.round(h))+"px";s.classList.toggle("show",on)}
 addEventListener("scroll",fStick,{passive:true});addEventListener("resize",fStick);
 // The filters the visitor applied, as [key, value, label] for the "Your search" chips above the results
 function fChips(){const c=[],dl=(id,v)=>{const i=[...document.querySelectorAll(id+" input")].find(x=>x.value===String(v));return i?i.parentNode.textContent.trim():String(v)};
-if(F.q)c.push(["q","","“"+F.q+"”"]);if(F.areas.length)c.push(["areas","",locLabel(F.areas)]);F.types.forEach(v=>c.push(["types",v,dl("#type",v)]));
+if(F.q)c.push(["q","","“"+F.q+"”"]);locItems(F.areas).forEach(x=>c.push(["areas",x.t,x.t]));F.types.forEach(v=>c.push(["types",v,dl("#type",v)]));
 if(F.bud)c.push(["bud","",((BUD[F.listing]||[]).find(b=>b[0]===F.bud)||[0,F.bud])[1]]);if(F.rent&&F.listing!=="Rent")c.push(["rent","","Rent "+(RENTF.find(b=>b[0]===F.rent)||[0,F.rent])[1]]);F.beds.forEach(v=>c.push(["beds",v,dl("#beds",v)]));
 if(F.listing!=="Rent")F.poss.forEach(v=>c.push(["poss",v,dl("#poss",v)]));F.appr.forEach(v=>c.push(["appr",v,v+" approved"]));return c}
 // Put the filters in F back into the search box (after removing a chip, or when coming back from a project page)
